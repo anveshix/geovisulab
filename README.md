@@ -1,5 +1,9 @@
 # GeoVisuLab
 
+> An interactive geography and history atlas for CBSE Class XI–XII: a 3D globe and a historical atlas of the Ganga–Magadha corridor, in English and Hindi.
+
+**Live:** this is a Next.js server app (API routes and an optional Postgres database), so it is not published as a static page. Run it locally with the commands below, or deploy it to Vercel using `vercel.json`.
+
 One app, two modes (toggle in the top bar, remembered via `?view=` and localStorage):
 
 | Mode | What it is |
@@ -22,3 +26,23 @@ Full-corridor boundaries (`shapes-corridor.geojson`, 24.6 MB) are committed, so 
 
 ## API
 `/api/health` · `/api/atlas/snapshot?astronomical=-260` (or `year=261&era=BCE`, `edtf=1765-08-12`) · `/api/atlas/timeline` · `/api/atlas/event?event=<id>` · `/api/atlas/basemap`
+
+## Folder structure
+
+| Path | Contents |
+|---|---|
+| `src/app/` | Next.js routes, pages and API handlers (`api/atlas`, `api/quizzes`, `api/auth`, …) |
+| `src/components/` | UI: globe, atlas view, notes, bookmarks, quiz and inspector panels |
+| `atlas/` | Historical data pipeline: fetch, import, validate and curated pilot data |
+| `public/` | Static assets, including Earth textures for the globe |
+| `scripts/` | Build and verification scripts (`resources.js` bundle, curriculum checks) |
+| `docs/` | Coverage, testing and visual-architecture notes |
+| `resources.js` | Generated resources bundle loaded by `index.html` |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately as described in [SECURITY.md](SECURITY.md). Bundled third-party data is listed in [NOTICE.md](NOTICE.md) and must keep its attribution.
+
+## Author
+
+**anveshix** — [github.com/anveshix](https://github.com/anveshix)
