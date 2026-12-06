@@ -21,7 +21,22 @@ export async function GET(req: Request) {
       store.listProgress(userId),
       store.listBookmarks(userId),
     ]);
-    return NextResponse.json({ success: true, annotations, quizzes, progress, bookmarks });
+    // Quizzes a teacher assigned to this student's classes (authored by someone else).
+    const known = new Set(quizzes.map((q) => q.id));
+    const assigned = [];
+    if (auth.user.role === "student") {
+      for (const c of await store.listClassesForStudent(userId)) {
+        for (const a of await store.listAssignments(c.id)) {
+          if (known.has(a.quizId)) continue;
+          const q = await store.findQuiz(a.quizId);
+          if (q) {
+            known.add(q.id);
+            assigned.push({ ...q, assignedClassId: c.id, dueAt: a.dueAt ?? null });
+          }
+        }
+      }
+    }
+    return NextResponse.json({ success: true, annotations, quizzes: [...assigned, ...quizzes], progress, bookmarks });
   } catch (error) {
     console.error("GET /api/bootstrap error:", error);
     return NextResponse.json(

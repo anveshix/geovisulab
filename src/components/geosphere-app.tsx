@@ -13,6 +13,7 @@ import ElevationProfileModal from "@/components/elevation-profile-modal";
 import QuizModal from "@/components/quiz-modal";
 import AnnotationModal from "@/components/annotation-modal";
 import BookmarksModal from "@/components/bookmarks-modal";
+import ClassesModal from "@/components/classes-modal";
 import AuthModal from "@/components/auth-modal";
 import ExamTipsModal from "@/components/exam-tips-modal";
 import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simulator";
@@ -91,6 +92,7 @@ export default function GeosphereApp() {
   const [isAnnotationModalOpen, setIsAnnotationModalOpen] = useState(false);
   const [annotationToEdit, setAnnotationToEdit] = useState<any | null>(null);
   const [isBookmarksModalOpen, setIsBookmarksModalOpen] = useState(false);
+  const [isClassesOpen, setIsClassesOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [examTipsTopic, setExamTipsTopic] = useState<SyllabusTopic | null>(null);
 
@@ -213,6 +215,7 @@ export default function GeosphereApp() {
           setIsAnnotationModalOpen(true);
         }}
         onOpenBookmarks={() => setIsBookmarksModalOpen(true)}
+        onOpenClasses={() => setIsClassesOpen(true)}
         onToggleElevationModal={() => setIsElevationModalOpen(true)}
         onOpenEarthInterior={() => setIsEarthInteriorOpen(true)}
         onOpenHeatBudget={() => setIsHeatBudgetOpen(true)}
@@ -481,6 +484,13 @@ export default function GeosphereApp() {
       />
 
       {/* Bookmarks Modal */}
+      <ClassesModal
+        isOpen={isClassesOpen}
+        onClose={() => setIsClassesOpen(false)}
+        currentUser={currentUser}
+        quizzes={quizzes}
+        onJoined={() => void reload()}
+      />
       <BookmarksModal
         isOpen={isBookmarksModalOpen}
         onClose={() => setIsBookmarksModalOpen(false)}

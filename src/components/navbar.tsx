@@ -21,6 +21,7 @@ import {
   Sun,
   Ruler,
   Compass,
+  Users,
 } from "lucide-react";
 
 interface NavbarProps {
@@ -33,6 +34,7 @@ interface NavbarProps {
   onOpenQuiz: () => void;
   onOpenAddAnnotation: () => void;
   onOpenBookmarks: () => void;
+  onOpenClasses: () => void;
   onToggleElevationModal: () => void;
   onOpenEarthInterior: () => void;
   onOpenHeatBudget: () => void;
@@ -57,6 +59,7 @@ export default function Navbar({
   onOpenQuiz,
   onOpenAddAnnotation,
   onOpenBookmarks,
+  onOpenClasses,
   onToggleElevationModal,
   onOpenEarthInterior,
   onOpenHeatBudget,
@@ -223,9 +226,19 @@ export default function Navbar({
           </span>
         </button>
 
+        <button
+          onClick={onOpenClasses}
+          aria-label="Classes"
+          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          title={currentUser?.role === "teacher" ? "My Classes" : "Join a Class"}
+        >
+          <Users className="w-4 h-4 text-emerald-400" />
+        </button>
+
         {/* Bookmarks */}
         <button
           onClick={onOpenBookmarks}
+          aria-label="Bookmarks"
           className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
           title="My Bookmarked Features"
         >

@@ -19,6 +19,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     try {
       const quiz = await store.findQuiz(id);
       if (!quiz) return NextResponse.json({ success: false, error: "Quiz not found" }, { status: 404 });
+      if (!quiz.isOfficial && quiz.userId !== userId) {
+        const classes = await store.listClassesForStudent(userId);
+        const lists = await Promise.all(classes.map((c) => store.listAssignments(c.id)));
+        if (!lists.flat().some((a) => a.quizId === id)) {
+          return NextResponse.json({ success: false, error: "Quiz not available to you" }, { status: 403 });
+        }
+      }
       const questions = Array.isArray(quiz.questions) ? (quiz.questions as QuizQuestion[]) : [];
       const { score, maxScore } = scoreAnswers(questions, body?.answers);
       if (maxScore <= 0) return NextResponse.json({ success: false, error: "Quiz has no questions" }, { status: 400 });
