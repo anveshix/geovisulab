@@ -12,6 +12,7 @@ const uniq = Date.now().toString(36);
 fs.mkdirSync("e2e/screens", { recursive: true });
 
 async function test(name, fn) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
   const t0 = Date.now();
   try {
     await fn();
@@ -438,9 +439,10 @@ await test("presenter shortcuts do NOT fire while typing in a text field", async
 await test("fullscreen button toggles the Fullscreen API", async () => {
   const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "fs");
   await p.goto(BASE); await p.getByTestId("presenter-bar").waitFor({ timeout: 30000 });
-  await p.getByRole("button", { name: /Fullscreen/ }).click(); await p.waitForTimeout(500);
-  const on = await p.evaluate(() => !!document.fullscreenElement); ok(on, "not fullscreen");
-  await p.keyboard.press("f"); await p.waitForTimeout(500); eq(await p.evaluate(() => !!document.fullscreenElement), false);
+  await p.getByRole("button", { name: /Fullscreen/ }).click();
+  await p.waitForFunction(() => !!document.fullscreenElement, null, { timeout: 5000 }).catch(() => { throw new Error("not fullscreen"); });
+  await p.keyboard.press("f");
+  await p.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 }).catch(() => { throw new Error("did not exit fullscreen"); });
   await c.close();
 });
 await test("touch (interactive flat panel): navbar + dialog buttons meet 44px touch size", async () => {
