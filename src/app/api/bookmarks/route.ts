@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
-import { withIdempotency } from "@/lib/idempotency";
+import { requireUser } from "@/lib/auth"; import { withIdempotency } from "@/lib/idempotency";
 
 export const dynamic = "force-dynamic";
 
 /** `GET /api/bookmarks?userId=...` */
 export async function GET(req: Request) {
-  const userId = new URL(req.url).searchParams.get("userId");
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   try {
     const bookmarks = await store.listBookmarks(userId);
     return NextResponse.json({ success: true, total: bookmarks.length, bookmarks });
@@ -24,9 +26,13 @@ export async function GET(req: Request) {
  * `action: "add" | "remove"` may be sent to make the intent explicit instead of toggling.
  */
 export async function POST(req: Request) {
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   return withIdempotency(
     req,
     {
+      userId,
       scope: "bookmark_toggle",
       // Deliberately NO fallbackKey. A toggle is not idempotent: the same (userId, featureId) pair
       // legitimately appears in both an "add" and a "remove" request with different payloads, so a
@@ -36,7 +42,6 @@ export async function POST(req: Request) {
     },
     async (body) => {
       try {
-        const userId = body?.userId != null ? String(body.userId) : null;
         const featureId = String(body?.featureId ?? "");
         if (!featureId) {
           return NextResponse.json({ success: false, error: "featureId is required" }, { status: 400 });
@@ -52,7 +57,7 @@ export async function POST(req: Request) {
         }
 
         const bookmark = await store.createBookmark({
-          id: `bm-${userId ?? "anon"}-${featureId}`,
+          id: `bm-${userId}-${featureId}`,
           userId,
           featureId,
           title: String(body.title ?? featureId),

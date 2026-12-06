@@ -23,6 +23,11 @@ function Loading({ label }: { label: string }) {
 /** Single entry point: one toggle switches between the CBSE visualiser and the historical atlas. */
 export default function AppShell() {
   const [view, setView] = useState<View>("geosphere");
+  const [demoStore, setDemoStore] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/health").then((r) => r.json()).then((h) => setDemoStore(h?.storage === "file")).catch(() => {});
+  }, []);
 
   useEffect(() => {
     try {
@@ -68,6 +73,11 @@ export default function AppShell() {
           {tab("geosphere", "GeoSphere 3D · CBSE", Globe2)}
           {tab("atlas", "Historical Atlas · Ganga–Magadha", Landmark)}
         </div>
+        {demoStore && (
+          <span className="ml-auto text-[11px] text-amber-300" title="No DATABASE_URL: accounts, notes and quizzes are stored temporarily">
+            Demo mode · saved data resets periodically
+          </span>
+        )}
       </div>
       {view === "geosphere" ? <GeosphereApp /> : <AtlasView />}
     </div>

@@ -4,6 +4,7 @@ import { store } from "@/db/store";
 
 export interface IdempotencyOptions {
   scope: string;
+  /** Authenticated caller; prefixed onto the key so users can never replay each other's responses. */
   userId?: string | null;
   ttlSeconds?: number; // default: 86400 (24 hours)
   fallbackKey?: (body: any) => string | null;
@@ -89,6 +90,8 @@ export async function withIdempotency(
   if (!key && options.fallbackKey && body) {
     key = options.fallbackKey(body);
   }
+
+  if (key && options.userId) key = `${options.userId}:${key}`;
 
   // If no idempotency key is requested, proceed with normal execution
   // (Full backward compatibility for clients that don't send Idempotency-Key)
@@ -189,7 +192,7 @@ export async function withIdempotency(
         id: recordId,
         key,
         scope,
-        userId: options.userId || body?.userId || null,
+        userId: options.userId || null,
         requestHash,
         status: "in_progress",
         createdAt: now,

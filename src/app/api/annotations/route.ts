@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
-import { withIdempotency } from "@/lib/idempotency";
+import { requireUser } from "@/lib/auth"; import { withIdempotency } from "@/lib/idempotency";
 
 export const dynamic = "force-dynamic";
 
 /** `GET /api/annotations?userId=...` — list field-note pins. */
 export async function GET(req: Request) {
-  const userId = new URL(req.url).searchParams.get("userId");
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   try {
     const annotations = await store.listAnnotations(userId);
     return NextResponse.json({ success: true, total: annotations.length, annotations });
@@ -21,9 +23,12 @@ export async function GET(req: Request) {
  * Response `{ success, annotation }` is read directly by handleSaveAnnotation in page.tsx.
  */
 export async function POST(req: Request) {
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   return withIdempotency(
     req,
-    { scope: "create_annotation", fallbackKey: (body) => body?.id ?? null },
+    { userId, scope: "create_annotation", fallbackKey: (body) => body?.id ?? null },
     async (body) => {
       try {
         if (!body?.title || body.latitude === undefined || body.longitude === undefined) {
@@ -35,9 +40,9 @@ export async function POST(req: Request) {
         const now = new Date();
         const annotation = await store.createAnnotation({
           id: String(body.id ?? `annot-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`),
-          userId: body.userId ?? null,
-          title: String(body.title),
-          description: String(body.description ?? ""),
+          userId,
+          title: String(body.title).slice(0, 200),
+          description: String(body.description ?? "").slice(0, 5000),
           category: String(body.category ?? "general"),
           latitude: String(body.latitude),
           longitude: String(body.longitude),

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
+import { requireUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,9 @@ export const dynamic = "force-dynamic";
  * where `progress` is an ARRAY (page.tsx builds a map keyed by syllabusTopicId).
  */
 export async function GET(req: Request) {
-  const userId = new URL(req.url).searchParams.get("userId");
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   try {
     const [annotations, quizzes, progress, bookmarks] = await Promise.all([
       store.listAnnotations(userId),

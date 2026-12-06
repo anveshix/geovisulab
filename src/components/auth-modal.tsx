@@ -8,7 +8,7 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentUser: any;
-  onSwitchUser: (email: string) => Promise<void>;
+  onSwitchUser: (email: string, password?: string) => Promise<void>;
   onRegisterUser: (data: any) => Promise<void>;
 }
 
@@ -25,6 +25,10 @@ export default function AuthModal({
   const [regRole, setRegRole] = useState("student");
   const [regGrade, setRegGrade] = useState("11");
   const [regSchool, setRegSchool] = useState("Delhi Public School / Kendriya Vidyalaya");
+  const [regPassword, setRegPassword] = useState("");
+  const [regInvite, setRegInvite] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
@@ -78,6 +82,8 @@ export default function AuthModal({
       await onRegisterUser({
         name: regName.trim() || "CBSE Scholar",
         email: regEmail.trim(),
+        password: regPassword,
+        inviteCode: regInvite.trim() || undefined,
         role: regRole,
         classGrade: regGrade,
         schoolName: regSchool.trim(),
@@ -179,6 +185,31 @@ export default function AuthModal({
                   );
                 })}
               </div>
+              <form
+                className="mt-4 pt-4 border-t border-slate-800 space-y-2 text-xs"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setLoading(true);
+                  try {
+                    await onSwitchUser(loginEmail.trim(), loginPassword);
+                    onClose();
+                  } finally {
+                    setLoading(false);
+                  }
+                }}
+              >
+                <p className="text-slate-400 font-semibold">Sign in with your own account</p>
+                <input type="email" required placeholder="Email" autoComplete="username" value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100" />
+                <input type="password" required placeholder="Password" autoComplete="current-password" value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100" />
+                <button type="submit" disabled={loading}
+                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+                  {loading ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
             </div>
           ) : (
             <form onSubmit={handleRegister} className="space-y-3.5 text-xs">
@@ -203,6 +234,19 @@ export default function AuthModal({
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 placeholder:text-slate-600 focus:outline-hidden focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-semibold block mb-1">Password (min 8 characters)</label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={regPassword}
+                  onChange={(e) => setRegPassword(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-hidden focus:border-emerald-500"
                 />
               </div>
 
@@ -231,6 +275,19 @@ export default function AuthModal({
                   </select>
                 </div>
               </div>
+
+              {regRole === "teacher" && (
+                <div>
+                  <label className="text-slate-300 font-semibold block mb-1">Teacher invite code</label>
+                  <input
+                    type="text"
+                    required
+                    value={regInvite}
+                    onChange={(e) => setRegInvite(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-hidden focus:border-emerald-500"
+                  />
+                </div>
+              )}
 
               <div>
                 <label className="text-slate-300 font-semibold block mb-1">School / Institution</label>

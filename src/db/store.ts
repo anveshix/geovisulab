@@ -11,6 +11,8 @@ import {
 } from "@/db/schema";
 import { INITIAL_ANNOTATIONS, INITIAL_QUIZZES, INITIAL_USERS } from "@/db/seed-data";
 import { promises as fs } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { hashPassword } from "@/lib/password";
 import path from "node:path";
 
 /**
@@ -148,6 +150,7 @@ export interface Store {
   deleteBookmark(userId: string | null | undefined, featureId: string): Promise<boolean>;
 
   listQuizzes(userId?: string | null): Promise<QuizRow[]>;
+  findQuiz(id: string): Promise<QuizRow | null>;
   createQuiz(row: QuizRow): Promise<QuizRow>;
   recordAttempt(row: QuizAttemptRow): Promise<QuizAttemptRow>;
 
@@ -184,7 +187,7 @@ function createPostgresStore(): Store {
           id: user.id,
           name: user.name,
           email: user.email,
-          password: user.password ?? "demo-account",
+          password: user.password ?? hashPassword(randomBytes(12).toString("hex")),
           role: user.role,
           classGrade: user.classGrade,
           avatarUrl: user.avatarUrl ?? null,
@@ -281,6 +284,10 @@ function createPostgresStore(): Store {
     async listQuizzes(userId) {
       const q = userId ? d().select().from(customQuizzes).where(eq(customQuizzes.userId, userId)) : d().select().from(customQuizzes);
       return (await q) as QuizRow[];
+    },
+    async findQuiz(id) {
+      const rows = await d().select().from(customQuizzes).where(eq(customQuizzes.id, id)).limit(1);
+      return (rows[0] as QuizRow) ?? null;
     },
     async createQuiz(row) {
       await d().insert(customQuizzes).values(row as never).onConflictDoNothing();
@@ -429,7 +436,7 @@ function createFileStore(): Store {
   }
 
   const byUser = <T extends { userId?: string | null }>(rows: T[], userId?: string | null) =>
-    userId ? rows.filter((r) => r.userId === userId) : rows;
+    rows.filter((r) => !!userId && r.userId === userId);
 
   return {
     kind: "file",
@@ -554,6 +561,9 @@ function createFileStore(): Store {
       const official = doc.customQuizzes.filter((q) => q.isOfficial);
       const mine = byUser(doc.customQuizzes, userId).filter((q) => !q.isOfficial);
       return [...mine, ...official];
+    },
+    async findQuiz(id) {
+      return (await read()).customQuizzes.find((q) => q.id === id) ?? null;
     },
     async createQuiz(row) {
       return mutate((doc) => {
