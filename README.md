@@ -22,3 +22,9 @@ Full-corridor boundaries (`shapes-corridor.geojson`, 24.6 MB) are committed, so 
 
 ## API
 `/api/health` · `/api/atlas/snapshot?astronomical=-260` (or `year=261&era=BCE`, `edtf=1765-08-12`) · `/api/atlas/timeline` · `/api/atlas/event?event=<id>` · `/api/atlas/basemap`
+
+## Legacy
+`legacy/` holds the original single-file prototype (`index.html` + generated `resources.js`). It is not served by the app; `npm run build:data` regenerates `legacy/resources.js`.
+
+## Auth & classes
+Set `SESSION_SECRET`, `DATABASE_URL`, `TEACHER_INVITE_CODE` in production (see `.env.example`). Teachers create a class → share the 6-letter code → students join → teacher assigns quizzes → `/api/classes/:id/results[?format=csv]`.

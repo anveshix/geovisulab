@@ -1,6 +1,8 @@
 "use client";
 
+import { useEscape } from "@/hooks/use-escape";
 import React, { useState } from "react";
+import { initialsAvatar } from "@/lib/avatar";
 import Image from "next/image";
 import { X, User, GraduationCap, School, Check, ArrowRight } from "lucide-react";
 
@@ -31,6 +33,7 @@ export default function AuthModal({
   const [loginPassword, setLoginPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  useEscape(isOpen, onClose);
   if (!isOpen) return null;
 
   const demoAccounts = [
@@ -41,7 +44,7 @@ export default function AuthModal({
       classGrade: "11",
       school: "Delhi Public School, R.K. Puram",
       description: "Class 11 Student studying Physical Geography & Indian Environment",
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
+      avatar: initialsAvatar("Aarav Sharma"),
     },
     {
       name: "Priya Nair",
@@ -50,7 +53,7 @@ export default function AuthModal({
       classGrade: "12",
       school: "Kendriya Vidyalaya, IIT Powai",
       description: "Class 12 Student targeting Board Exam Map items (Mines, Ports, Oil)",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+      avatar: initialsAvatar("Priya Nair"),
     },
     {
       name: "Dr. Sunita Rao",
@@ -59,7 +62,7 @@ export default function AuthModal({
       classGrade: "11",
       school: "Kendriya Vidyalaya Sangathan",
       description: "Geography Teacher creating tests, curriculum notes, and spatial quizzes",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      avatar: initialsAvatar("Dr. Sunita Rao"),
     },
   ];
 
@@ -95,7 +98,7 @@ export default function AuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-1100 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-1100 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">

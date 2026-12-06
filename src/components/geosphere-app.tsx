@@ -13,6 +13,7 @@ import ElevationProfileModal from "@/components/elevation-profile-modal";
 import QuizModal from "@/components/quiz-modal";
 import AnnotationModal from "@/components/annotation-modal";
 import BookmarksModal from "@/components/bookmarks-modal";
+import { isLowEndDevice } from "@/lib/device";
 import ClassesModal from "@/components/classes-modal";
 import AuthModal from "@/components/auth-modal";
 import ExamTipsModal from "@/components/exam-tips-modal";
@@ -50,7 +51,7 @@ import {
 
 export default function GeosphereApp() {
   // Navigation & View Mode
-  const [currentMode, setCurrentMode] = useState<"globe" | "map" | "profile">("globe");
+  const [currentMode, setCurrentMode] = useState<"globe" | "map" | "profile">(isLowEndDevice() ? "map" : "globe");
   const [selectedGrade, setSelectedGrade] = useState<"11" | "12" | "all">("11");
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isZenMode, setIsZenMode] = useState(false);

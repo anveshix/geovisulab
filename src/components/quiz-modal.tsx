@@ -1,5 +1,6 @@
 "use client";
 
+import { useEscape } from "@/hooks/use-escape";
 import React, { useState } from "react";
 import {
   X,
@@ -60,6 +61,7 @@ export default function QuizModal({
     },
   ]);
 
+  useEscape(isOpen, onClose);
   if (!isOpen) return null;
 
   const activeQuiz = quizzes.find((q) => q.id === activeQuizId);
@@ -143,7 +145,7 @@ export default function QuizModal({
   };
 
   return (
-    <div className="fixed inset-0 z-1100 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-1100 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">

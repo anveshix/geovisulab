@@ -160,7 +160,7 @@ export default function Navbar({
         <div className="h-4 w-px bg-slate-800 mx-0.5" />
 
         {/* Visual Labs Dropdown/Buttons */}
-        <button
+        <button aria-label="Earth's Interior & Seismic Wave Shadow Zones (Class 11 Ch 3)"
           onClick={onOpenEarthInterior}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Earth's Interior & Seismic Wave Shadow Zones (Class 11 Ch 3)"
@@ -169,7 +169,7 @@ export default function Navbar({
           <span className="hidden lg:inline">{lang === "hi" ? "भूकंपीय छाया" : "Earth Interior"}</span>
         </button>
 
-        <button
+        <button aria-label="Insolation & Global Heat Budget Simulator (Class 11 Ch 8)"
           onClick={onOpenHeatBudget}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Insolation & Global Heat Budget Simulator (Class 11 Ch 8)"
@@ -178,7 +178,7 @@ export default function Navbar({
           <span className="hidden lg:inline">{lang === "hi" ? "ऊष्मा बजट" : "Heat Budget"}</span>
         </button>
 
-        <button
+        <button aria-label="Practical Geography & GIS Lab (Scale, Time, Contours, GIS Buffers)"
           onClick={onOpenPracticalLab}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Practical Geography & GIS Lab (Scale, Time, Contours, GIS Buffers)"
@@ -191,7 +191,7 @@ export default function Navbar({
       {/* Right: Map Practice, Language, Zen & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2">
         {/* CBSE Map Practice Engine Button */}
-        <button
+        <button aria-label="Prescribed CBSE Board Map Practice Engine"
           onClick={onOpenMapPractice}
           className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-semibold transition shadow-sm"
           title="Prescribed CBSE Board Map Practice Engine"
@@ -201,7 +201,7 @@ export default function Navbar({
         </button>
 
         {/* English / Hindi Language Toggle */}
-        <button
+        <button aria-label="Toggle Language (English / हिन्दी)"
           onClick={onToggleLang}
           className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:text-white transition"
           title="Toggle Language (English / हिन्दी)"
@@ -211,7 +211,7 @@ export default function Navbar({
         </button>
 
         {/* Add Pin / Field Note */}
-        <button
+        <button aria-label="Drop field note on map"
           onClick={onTogglePinDropping}
           className={`flex items-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold border transition ${
             isPinDroppingMode

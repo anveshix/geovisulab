@@ -1,5 +1,6 @@
 "use client";
 
+import { useEscape } from "@/hooks/use-escape";
 import React, { useCallback, useEffect, useState } from "react";
 import { X, Users, Download, Plus } from "lucide-react";
 import { request } from "@/lib/api-client";
@@ -36,6 +37,7 @@ export default function ClassesModal({ isOpen, onClose, currentUser, quizzes, on
     return () => clearTimeout(t);
   }, [isOpen, load, currentUser.id]);
 
+  useEscape(isOpen, onClose);
   if (!isOpen) return null;
 
   const run = async (fn: () => Promise<unknown>, ok: string) => {
