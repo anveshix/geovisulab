@@ -12,4 +12,7 @@ export const STUDIO_MODELS: StudioModelMeta[] = [
   { id: "sea-floor-spreading", title: "Sea-floor spreading (animated)", chapters: ["c11-phys-ch4"] },
   { id: "india-collision", title: "India–Eurasia collision (animated)", chapters: ["c11-ind-ch2"] },
   { id: "monsoon-onset", title: "Monsoon onset (animated)", chapters: ["c11-ind-ch4"] },
+  { id: "bigbang-planets", title: "Big Bang to the solar system (animated)", chapters: ["c11-phys-ch2"] },
+  { id: "earth-differentiation", title: "Differentiation of Earth (animated)", chapters: ["c11-phys-ch2"] },
+  { id: "atmosphere-ocean-life", title: "Atmosphere, oceans and life (animated)", chapters: ["c11-phys-ch2"] },
 ];

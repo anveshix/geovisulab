@@ -66,7 +66,7 @@ export const XI_PHYSICAL: LessonCapsule[] = [
           en: "Edwin Hubble (1920) showed galaxies are moving apart, so the universe expands. Run the expansion backwards: everything began from a tiny, extremely hot, dense state. The Big Bang is expansion of space itself, not a bomb going off in empty space.",
           hi: "एडविन हब्बल (1920) ने दिखाया कि आकाशगंगाएँ दूर जा रही हैं, यानी ब्रह्मांड फैल रहा है। इसे पीछे चलाएँ तो सब कुछ एक अति सूक्ष्म, अति तप्त और सघन अवस्था से शुरू हुआ। महाविस्फोट स्वयं अंतरिक्ष का फैलाव है, खाली अंतरिक्ष में बम फटना नहीं।",
         },
-        lab: "globe",
+        model: "bigbang-planets",
       },
       {
         title: { en: "Why inner planets are rocky, outer planets are gas", hi: "भीतरी ग्रह ठोस, बाहरी गैसीय क्यों" },
@@ -76,11 +76,20 @@ export const XI_PHYSICAL: LessonCapsule[] = [
         },
       },
       {
-        title: { en: "Earth's layers and three atmospheres", hi: "पृथ्वी की परतें और तीन वायुमंडल" },
+        title: { en: "Earth sorts itself: differentiation", hi: "पृथ्वी की छँटाई: विभेदन" },
         body: {
-          en: "Heat made Earth partly molten, so dense iron sank to the core and light silicates rose: differentiation. Stage 1: primordial hydrogen and helium were blown away. Stage 2: degassing from the interior gave water vapour, nitrogen, CO2, methane, ammonia; the cooling vapour became oceans. Stage 3: photosynthesis by early life added free oxygen.",
-          hi: "ताप से पृथ्वी आंशिक पिघली, भारी लोहा केंद्र में बैठा और हल्के सिलिकेट ऊपर आए: विभेदन। चरण 1: आदि हाइड्रोजन-हीलियम उड़ गई। चरण 2: भीतर से गैसें निकलीं (जलवाष्प, नाइट्रोजन, CO₂, मीथेन, अमोनिया); ठंडा होकर वाष्प महासागर बना। चरण 3: प्रारंभिक जीवन के प्रकाश-संश्लेषण से मुक्त ऑक्सीजन जुड़ी।",
+          en: "Heat made Earth partly molten, so dense iron and nickel sank to the core and light silicates rose to form the mantle and a thin crust. Watch the heavy and light blobs trade places.",
+          hi: "ताप से पृथ्वी आंशिक पिघली, भारी लोहा-निकल कोर में धँसे और हल्के सिलिकेट ऊपर आकर मैंटल व पतली भूपर्पटी बने। भारी और हल्के कणों का स्थान बदलना देखें।",
         },
+        model: "earth-differentiation",
+      },
+      {
+        title: { en: "Three atmospheres, the oceans and life", hi: "तीन वायुमंडल, महासागर और जीवन" },
+        body: {
+          en: "Stage 1: primordial hydrogen and helium were blown away. Stage 2: degassing from the interior gave water vapour, nitrogen, CO2, methane, ammonia; the cooling vapour became oceans. Stage 3: photosynthesis by early life (3.8 billion years ago) added free oxygen.",
+          hi: "चरण 1: आदि हाइड्रोजन-हीलियम उड़ गई। चरण 2: भीतर से गैसें निकलीं (जलवाष्प, नाइट्रोजन, CO₂, मीथेन, अमोनिया); ठंडा होकर वाष्प महासागर बना। चरण 3: प्रारंभिक जीवन (3.8 अरब वर्ष पूर्व) के प्रकाश-संश्लेषण से मुक्त ऑक्सीजन जुड़ी।",
+        },
+        model: "atmosphere-ocean-life",
       },
     ],
     traps: [
