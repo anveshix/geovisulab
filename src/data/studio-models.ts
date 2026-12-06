@@ -8,7 +8,4 @@ export const STUDIO_MODELS: StudioModelMeta[] = [
   { id: "three-cell", title: "Pressure belts, winds & Coriolis", chapters: ["c11-phys-ch9"] },
   { id: "dew-point", title: "Humidity, dew point & cloud base", chapters: ["c11-phys-ch10"] },
   { id: "tides", title: "Tides: spring & neap", chapters: ["c11-phys-ch13"] },
-  { id: "monsoon", title: "Indian monsoon through the year", chapters: ["c11-ind-ch4"] },
-  { id: "demographic-transition", title: "Demographic transition", chapters: ["c12-hum-ch2"] },
-  { id: "weber-location", title: "Industrial location (Weber)", chapters: ["c12-hum-ch5"] },
 ];

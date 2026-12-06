@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "coverage": "tsx scripts/coverage-report.ts",
     "test:watch": "vitest",
     "verify:legacy": "node scripts/verify-curriculum-system.ts",
     "build:data": "tsx scripts/generate-resources-bundle.mjs",

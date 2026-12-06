@@ -462,6 +462,20 @@ await test("logout clears the session", async () => {
   eq(r, 401);
 });
 
+await test("lesson player: teach a chapter, use a studio model, quick-check, close", async () => {
+  await page.goto(BASE); await page.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
+  await page.getByText("Distribution of Oceans and Continents", { exact: false }).first().click();
+  await page.getByTestId("teach-c11-phys-ch4").click();
+  const lp = page.getByTestId("lesson-player"); await lp.waitFor({ timeout: 5000 });
+  await page.getByRole("tab", { name: /^1\./ }).click();
+  for (let n = 0; n < 6 && !(await page.getByRole("tab", { name: "Divergent" }).count()); n++) await page.keyboard.press("ArrowRight");
+  await page.getByRole("tab", { name: "Ocean–Continent" }).click();
+  ok(/SUBDUCT/i.test(await lp.innerText()), "subduction text shown");
+  await page.getByRole("tab", { name: /Quick check/ }).click();
+  await page.getByTestId("qc-option").first().click({ timeout: 4000 }).catch(async (e) => { throw new Error((await lp.innerText()).slice(-60) + " || " + e.message.replace(/\n/g, " ").slice(0, 400)); });
+  await page.keyboard.press("Escape"); await lp.waitFor({ state: "detached" });
+});
+
 await test("no uncaught page errors / unexpected console errors during the whole run", async () => {
   ok(consoleErrors.length === 0, "\n   " + [...new Set(consoleErrors)].slice(0, 8).join("\n   "));
 });

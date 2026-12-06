@@ -1,4 +1,5 @@
 import { XI_PHYSICAL_Q } from "./question-bank/xi-physical";
+import { XI_INDIA_Q } from "./question-bank/xi-india";
 
 export interface BankQuestion {
   id: string;
@@ -12,5 +13,5 @@ export interface BankQuestion {
   explanation: string;
 }
 
-export const QUESTION_BANK: BankQuestion[] = [...XI_PHYSICAL_Q];
+export const QUESTION_BANK: BankQuestion[] = [...XI_PHYSICAL_Q, ...XI_INDIA_Q];
 export const questionsFor = (chapterId: string) => QUESTION_BANK.filter((q) => q.chapterId === chapterId);

@@ -1,4 +1,5 @@
 import { XI_PHYSICAL } from "./lessons/xi-physical";
+import { XI_INDIA } from "./lessons/xi-india";
 
 export interface Bi { en: string; hi: string }
 export type LabKey = "earth_interior" | "heat_budget" | "practical" | "map_practice" | "globe" | "map";
@@ -25,5 +26,5 @@ export interface LessonCapsule {
   draw?: string;
 }
 
-export const LESSON_CAPSULES: LessonCapsule[] = [...XI_PHYSICAL];
+export const LESSON_CAPSULES: LessonCapsule[] = [...XI_PHYSICAL, ...XI_INDIA];
 export const getLesson = (chapterId: string) => LESSON_CAPSULES.find((l) => l.chapterId === chapterId) ?? null;

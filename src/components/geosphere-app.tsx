@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Navbar from "@/components/navbar";
 import Globe3D from "@/components/globe-3d";
 import InteractiveMap from "@/components/interactive-map";
+import LessonPlayer from "@/components/lesson-player";
 import SyllabusSidebar from "@/components/syllabus-sidebar";
 import LayerControlPanel, { LayerState } from "@/components/layer-control-panel";
 import FeatureInspector from "@/components/feature-inspector";
@@ -103,6 +104,7 @@ export default function GeosphereApp() {
   const [isHeatBudgetOpen, setIsHeatBudgetOpen] = useState(false);
   const [isPracticalLabOpen, setIsPracticalLabOpen] = useState(false);
   const [isMapPracticeOpen, setIsMapPracticeOpen] = useState(false);
+  const [teachTopic, setTeachTopic] = useState<{ id: string; title: string } | null>(null);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -267,6 +269,7 @@ export default function GeosphereApp() {
             studyProgress={studyProgress}
             onUpdateProgress={handleUpdateProgress}
             onOpenExamTips={(topic) => setExamTipsTopic(topic)}
+            onTeach={(tp) => setTeachTopic({ id: tp.id, title: lang === "hi" && tp.chapterTitleHindi ? tp.chapterTitleHindi : tp.chapterTitle })}
             onOpenSimulator={(type) => {
               if (type === "earth_interior") setIsEarthInteriorOpen(true);
               else if (type === "heat_budget") setIsHeatBudgetOpen(true);
@@ -601,6 +604,22 @@ export default function GeosphereApp() {
       )}
 
       {/* 4. CBSE Prescribed Map Practice Engine Modal */}
+      {teachTopic && (
+        <LessonPlayer
+          chapterId={teachTopic.id}
+          chapterTitle={teachTopic.title}
+          lang={lang}
+          onClose={() => setTeachTopic(null)}
+          onOpenLab={(k) => {
+            setTeachTopic(null);
+            if (k === "earth_interior") setIsEarthInteriorOpen(true);
+            else if (k === "heat_budget") setIsHeatBudgetOpen(true);
+            else if (k === "practical") setIsPracticalLabOpen(true);
+            else if (k === "map_practice") setIsMapPracticeOpen(true);
+            else if (k === "globe" || k === "map") setCurrentMode(k);
+          }}
+        />
+      )}
       {isMapPracticeOpen && (
         <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
           <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
