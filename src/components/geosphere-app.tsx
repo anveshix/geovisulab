@@ -190,7 +190,7 @@ export default function GeosphereApp() {
 
 
   return (
-    <div className="flex flex-col h-[calc(100vh-44px)] w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans">
+    <div className="flex flex-col h-[calc(100vh-2.75rem)] w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans">
       {/* Top Navbar */}
       <Navbar
         currentMode={currentMode}

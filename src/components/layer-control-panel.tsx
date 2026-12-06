@@ -34,7 +34,8 @@ export default function LayerControlPanel({
   onChangeLayers,
   userAnnotationCount,
 }: LayerControlPanelProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // On smaller projectors (≤1400px) the layer list would cover the globe: start collapsed, teacher expands it.
+  const [isCollapsed, setIsCollapsed] = useState(() => typeof window !== "undefined" && window.innerWidth <= 1400);
 
   // Draggable position state
   const [pos, setPos] = useState({ x: 0, y: 0 });

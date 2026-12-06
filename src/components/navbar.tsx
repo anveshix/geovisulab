@@ -74,7 +74,7 @@ export default function Navbar({
   onToggleLang,
 }: NavbarProps) {
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between gap-3 sticky top-0 z-50 overflow-x-auto [&>*]:shrink-0">
+    <header className="min-h-16 flex-wrap py-1.5 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between gap-3 sticky top-0 z-50">
       {/* Left: Branding & Syllabus Grade Switcher */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 cursor-pointer">
@@ -229,29 +229,32 @@ export default function Navbar({
         <button
           onClick={onOpenQuiz}
           aria-label="Quizzes"
-          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
           title="Quizzes & Tests"
         >
           <GraduationCap className="w-4 h-4 text-amber-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Quizzes</span>
         </button>
 
         <button
           onClick={onOpenClasses}
           aria-label="Classes"
-          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
           title={currentUser?.role === "teacher" ? "My Classes" : "Join a Class"}
         >
           <Users className="w-4 h-4 text-emerald-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Classes</span>
         </button>
 
         {/* Bookmarks */}
         <button
           onClick={onOpenBookmarks}
           aria-label="Bookmarks"
-          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
           title="My Bookmarked Features"
         >
           <Bookmark className="w-4 h-4 text-sky-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Saved</span>
         </button>
 
         {/* Maximize / Zen Visualization Mode */}

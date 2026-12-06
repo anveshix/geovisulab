@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
 import { Globe2, Landmark } from "lucide-react";
+import PresenterBar from "@/components/presenter-bar";
 
 const GeosphereApp = dynamic(() => import("@/components/geosphere-app"), {
   ssr: false,
@@ -17,7 +18,7 @@ type View = "geosphere" | "atlas";
 const KEY = "geovisulab:view";
 
 function Loading({ label }: { label: string }) {
-  return <div className="h-[calc(100vh-44px)] grid place-items-center text-sm text-slate-400">{label}</div>;
+  return <div className="h-[calc(100vh-2.75rem)] grid place-items-center text-sm text-slate-400">{label}</div>;
 }
 
 /** Single entry point: one toggle switches between the CBSE visualiser and the historical atlas. */
@@ -61,13 +62,13 @@ export default function AppShell() {
         view === v ? "bg-emerald-500 text-white" : "text-slate-400 hover:text-white"
       }`}
     >
-      <Icon size={14} /> <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{label.split(" · ")[0].replace("Historical ", "")}</span>
+      <Icon size={14} /> {label}
     </button>
   );
 
   return (
     <div className="bg-slate-950 min-h-screen">
-      <div className="h-11 flex items-center gap-3 px-3 overflow-x-auto border-b border-slate-800 bg-slate-950">
+      <div className="h-11 flex items-center gap-3 px-3 overflow-x-auto overflow-y-hidden border-b border-slate-800 bg-slate-950">
         <span className="text-sm font-bold tracking-tight">GeoVisuLab</span>
         <div role="tablist" aria-label="Application mode" className="flex gap-1 bg-slate-900 border border-slate-800 rounded-lg p-0.5">
           {tab("geosphere", "GeoSphere 3D · CBSE", Globe2)}
@@ -80,6 +81,7 @@ export default function AppShell() {
         )}
       </div>
       {view === "geosphere" ? <GeosphereApp /> : <AtlasView />}
+      <PresenterBar />
     </div>
   );
 }

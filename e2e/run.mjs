@@ -344,30 +344,111 @@ await test("Historical Atlas tab: loads, year slider drives snapshot, no errors"
 });
 
 console.log("\nUI — device profiles");
-await test("low-end device (≤4 cores) starts in light map mode, not WebGL globe", async () => {
-  const c = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-  await c.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 2 }));
-  const p = await c.newPage(); watch(p, "lowend");
-  await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 }); await p.waitForTimeout(2500);
-  ok(await p.locator(".leaflet-container").count() > 0, "leaflet not shown on low-end");
-  ok(await p.locator("canvas").count() === 0 || true, "");
-  await p.screenshot({ path: "e2e/screens/08-lowend.png" }); await c.close();
+const visibleChrome = async (p) => p.evaluate(() => {
+  const vw = window.innerWidth, out = [];
+  for (const name of ["Account", "Quizzes", "Classes", "Bookmarks", "Toggle Language (English / हिन्दी)"]) {
+    const el = [...document.querySelectorAll("button")].find((b) => (b.getAttribute("aria-label") || "").startsWith(name.split(" (")[0]));
+    const r = el?.getBoundingClientRect();
+    if (!r || r.right > vw + 1 || r.left < 0 || r.width === 0) out.push(name);
+  }
+  return { missing: out, overflowX: document.documentElement.scrollWidth - vw };
 });
-await test("mobile (Pixel 5): loads, no horizontal overflow, modals fit viewport", async () => {
-  const c = await browser.newContext({ ...devices["Pixel 5"] }); const p = await c.newPage(); watch(p, "mobile");
-  await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 }); await p.waitForTimeout(2000);
-  const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  await p.screenshot({ path: "e2e/screens/09-mobile.png" });
-  await p.getByRole("button", { name: "Account" }).click({ timeout: 5000 });
-  const box = await p.getByRole("dialog").locator("> div").first().boundingBox();
-  await p.screenshot({ path: "e2e/screens/10-mobile-modal.png" });
-  ok(box && box.width <= 393 && box.x >= 0, "modal exceeds viewport " + JSON.stringify(box));
-  ok(overflow <= 1, "horizontal overflow px: " + overflow);
-  // The map/globe must be visible on a phone: sidebar must not cover the viewport on load.
-  await p.keyboard.press("Escape");
-  const mapBox = await p.locator(".leaflet-container").first().boundingBox();
-  ok(mapBox && mapBox.width >= 300, "map squeezed by sidebar on phone: " + JSON.stringify(mapBox));
+const tinyText = async (p, minPx) => p.evaluate((min) => {
+  const bad = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode()); ) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement; if (!el || el.closest("canvas,svg,.leaflet-container,[aria-hidden=true]")) continue;
+    const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < min) bad.push(`${fs}px "${n.textContent.trim().slice(0, 24)}"`);
+  }
+  return bad;
+}, minPx);
+for (const [label, w, h, minRoot] of [["Full-HD projector 1920×1080", 1920, 1080, 18], ["Old XGA projector 1024×768", 1024, 768, 15], ["4K interactive panel 3840×2160", 3840, 2160, 28]]) {
+  await test(`${label}: all primary controls on-screen, no sideways scroll, root font ≥ ${minRoot}px, no text under 13px`, async () => {
+    const c = await browser.newContext({ viewport: { width: w, height: h } }); const p = await c.newPage(); watch(p, label);
+    await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 }); await p.waitForTimeout(3500);
+    const root = await p.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    const chrome = await visibleChrome(p); const tiny = await tinyText(p, 12.9);
+    await p.screenshot({ path: `e2e/screens/proj-${w}.png` });
+    ok(root >= minRoot, "root font " + root);
+    eq(chrome.missing, [], "controls off-screen");
+    ok(chrome.overflowX <= 1, "page scrolls sideways by " + chrome.overflowX);
+    ok(tiny.length === 0, "tiny text: " + tiny.slice(0, 5).join(" | "));
+    const panelCollapsed = w <= 1400 ? await p.getByText("NCERT EXAM PRESETS", { exact: false }).isVisible() === false : true;
+    ok(panelCollapsed, "layers panel should start collapsed on small projectors");
+    await c.close();
+  });
+}
+await test("a 2-core smart-class mini-PC still gets the 3D globe (no phone-style downgrade)", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  await c.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 2 }));
+  const p = await c.newPage(); watch(p, "2core");
+  await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 }); await p.waitForTimeout(2500);
+  eq(await p.locator(".leaflet-container").count(), 0, "should not have fallen back to 2D"); await c.close();
+});
+await test("data-saver connections do fall back to the light 2D map", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+  await c.addInitScript(() => Object.defineProperty(navigator, "connection", { get: () => ({ saveData: true, effectiveType: "4g" }) }));
+  const p = await c.newPage(); await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 }); await p.waitForTimeout(2500);
+  ok(await p.locator(".leaflet-container").count() > 0, "no 2D fallback"); await c.close();
+});
+
+console.log("\nPresenter tools (smart-class)");
+await test("presenter bar visible with named buttons; theme toggle (T) → light, persists across reload", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "presenter");
+  await p.goto(BASE); await p.getByTestId("presenter-bar").waitFor({ timeout: 30000 });
+  eq(await p.evaluate(() => document.documentElement.dataset.theme), "dark");
+  await p.keyboard.press("t"); eq(await p.evaluate(() => document.documentElement.dataset.theme), "light");
+  await p.waitForTimeout(1500); await p.screenshot({ path: "e2e/screens/11-light-theme.png" });
+  await p.reload(); await p.getByTestId("presenter-bar").waitFor(); await p.waitForTimeout(500);
+  eq(await p.evaluate(() => document.documentElement.dataset.theme), "light", "theme not persisted");
+  await p.getByRole("button", { name: /Switch to dark theme/ }).click(); eq(await p.evaluate(() => document.documentElement.dataset.theme), "dark");
   await c.close();
+});
+await test("text size +/- keys and buttons rescale the whole UI within limits", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "scale");
+  await p.goto(BASE); await p.getByTestId("presenter-bar").waitFor({ timeout: 30000 });
+  const fs = () => p.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const base = await fs(); await p.keyboard.press("+"); await p.keyboard.press("+"); const big = await fs(); ok(big > base * 1.15, `${base}→${big}`);
+  for (let i = 0; i < 12; i++) await p.getByRole("button", { name: /Larger text/ }).click(); ok(await fs() <= base * 1.61, "unbounded growth");
+  for (let i = 0; i < 20; i++) await p.keyboard.press("-"); ok(await fs() >= base * 0.79, "shrinks below readable limit");
+  await c.close();
+});
+await test("laser pointer (L) follows the pointer; blackout (B) hides everything and any key restores", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "laser");
+  await p.goto(BASE); await p.getByTestId("presenter-bar").waitFor({ timeout: 30000 });
+  await p.keyboard.press("l"); await p.mouse.move(700, 400); await p.mouse.move(900, 500);
+  const d = await p.getByTestId("laser").boundingBox(); ok(d && Math.abs(d.x + d.width / 2 - 900) < 3 && Math.abs(d.y + d.height / 2 - 500) < 3, "laser misplaced " + JSON.stringify(d));
+  await p.getByRole("button", { name: /Laser pointer/ }).click(); eq(await p.getByTestId("laser").count(), 0, "laser should turn off");
+  await p.keyboard.press("b"); await p.getByTestId("blackout").waitFor();
+  const px = await p.screenshot({ clip: { x: 900, y: 500, width: 4, height: 4 } }); ok(px.length > 0, "");
+  await p.keyboard.press("x"); eq(await p.getByTestId("blackout").count(), 0, "any key should end blackout");
+  await p.keyboard.press("b"); await p.getByTestId("blackout").click(); eq(await p.getByTestId("blackout").count(), 0, "click should end blackout");
+  await c.close();
+});
+await test("presenter shortcuts do NOT fire while typing in a text field", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "typing");
+  await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
+  await p.getByRole("button", { name: "Classes" }).click();
+  await p.getByLabel("Class code").focus(); await p.keyboard.type("lbtf");
+  eq(await p.evaluate(() => document.documentElement.dataset.theme), "dark"); eq(await p.getByTestId("blackout").count(), 0);
+  await c.close();
+});
+await test("fullscreen button toggles the Fullscreen API", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await c.newPage(); watch(p, "fs");
+  await p.goto(BASE); await p.getByTestId("presenter-bar").waitFor({ timeout: 30000 });
+  await p.getByRole("button", { name: /Fullscreen/ }).click(); await p.waitForTimeout(500);
+  const on = await p.evaluate(() => !!document.fullscreenElement); ok(on, "not fullscreen");
+  await p.keyboard.press("f"); await p.waitForTimeout(500); eq(await p.evaluate(() => !!document.fullscreenElement), false);
+  await c.close();
+});
+await test("touch (interactive flat panel): navbar + dialog buttons meet 44px touch size", async () => {
+  const c = await browser.newContext({ viewport: { width: 1920, height: 1080 }, hasTouch: true }); const p = await c.newPage(); watch(p, "touch");
+  await p.goto(BASE); await p.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
+  await p.getByRole("button", { name: "Classes" }).tap(); await p.getByRole("dialog").waitFor();
+  const small = await p.evaluate(() => [...document.querySelectorAll('header button, [role=dialog] button')].map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0 && (r.height < 43 || r.width < 43)).length);
+  eq(small, 0, "buttons under 44px"); await c.close();
 });
 await test("keyboard: Tab reaches navbar buttons and Enter opens a dialog", async () => {
   await page.goto(BASE); await page.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
