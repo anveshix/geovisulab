@@ -1,4 +1,4 @@
-import { and, eq, inArray, lt } from "drizzle-orm";
+import { and, eq, inArray, lt, or } from "drizzle-orm";
 import { db, isDbConfigured, requireDb } from "@/db";
 import {
   annotations,
@@ -316,7 +316,7 @@ function createPostgresStore(): Store {
     },
 
     async listQuizzes(userId) {
-      const q = userId ? d().select().from(customQuizzes).where(eq(customQuizzes.userId, userId)) : d().select().from(customQuizzes);
+      const q = userId ? d().select().from(customQuizzes).where(or(eq(customQuizzes.userId, userId), eq(customQuizzes.isOfficial, true))) : d().select().from(customQuizzes);
       return (await q) as QuizRow[];
     },
     async findQuiz(id) {

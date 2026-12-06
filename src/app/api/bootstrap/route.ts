@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
 import { requireUser } from "@/lib/auth";
+import { seedOfficialContent } from "@/db/seed-official";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ export async function GET(req: Request) {
   if (auth.res) return auth.res;
   const userId = auth.user.id;
   try {
+    await seedOfficialContent();
     const [annotations, quizzes, progress, bookmarks] = await Promise.all([
       store.listAnnotations(userId),
       store.listQuizzes(userId),

@@ -126,6 +126,12 @@ await test("official quizzes visible; students cannot author quizzes", async () 
   eq((await A.c.post("/api/quizzes", J({ title: "x", questions: [] }))).status(), 403);
 });
 let tq;
+await test("per-chapter official practice sets are seeded and listed", async () => {
+  const b = await (await A.c.get("/api/bootstrap")).json();
+  const off = b.quizzes.filter((q) => q.id.startsWith("official-c1"));
+  ok(off.length >= 20, "official chapter quizzes: " + off.length);
+  ok(off.every((q) => q.questions.length >= 8));
+});
 await test("quiz authoring validation (teacher): bad shapes rejected, good quiz created", async () => {
   const bad = [[], [{ prompt: "", options: ["a", "b"], correctAnswer: "a" }], [{ prompt: "p", options: ["a"], correctAnswer: "a" }], [{ prompt: "p", options: ["a", "a"], correctAnswer: "a" }], [{ prompt: "p", options: ["a", "b"], correctAnswer: "z" }], Array(101).fill({ prompt: "p", options: ["a", "b"], correctAnswer: "a" })];
   for (const [i, questions] of bad.entries()) eq((await T1.c.post("/api/quizzes", J({ title: "t", questions }))).status(), 400, "bad#" + i);
@@ -474,6 +480,17 @@ await test("lesson player: teach a chapter, use a studio model, quick-check, clo
   await page.getByRole("tab", { name: /Quick check/ }).click();
   await page.getByTestId("qc-option").first().click({ timeout: 4000 }).catch(async (e) => { throw new Error((await lp.innerText()).slice(-60) + " || " + e.message.replace(/\n/g, " ").slice(0, 400)); });
   await page.keyboard.press("Escape"); await lp.waitFor({ state: "detached" });
+});
+
+await test("monsoon studio model: month slider changes season and rainfall", async () => {
+  await page.goto(BASE); await page.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
+  await page.getByText("Climate of India", { exact: false }).first().click();
+  await page.getByTestId("teach-c11-ind-ch4").click();
+  await page.getByRole("tab", { name: /Four seasons/ }).click();
+  const slider = page.getByRole("slider", { name: /Month|माह/ });
+  await slider.fill("6"); ok(/SW monsoon/.test(await page.getByTestId("lesson-player").innerText()), "July = SW monsoon");
+  await slider.fill("0"); ok(/Winter/.test(await page.getByTestId("lesson-player").innerText()), "January = winter");
+  await page.keyboard.press("Escape");
 });
 
 await test("no uncaught page errors / unexpected console errors during the whole run", async () => {

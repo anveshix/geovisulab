@@ -164,6 +164,7 @@ export const XI_INDIA: LessonCapsule[] = [
       },
       {
         title: { en: "Four seasons", hi: "चार ऋतुएँ" },
+        model: "monsoon",
         body: {
           en: "Winter (Dec–Feb): cold, dry, NE winds; western disturbances bring wheat-saving rain to the NW. Hot weather (Mar–May): loo, mango showers, Kalbaisakhi. SW monsoon (Jun–Sep): onset at Kerala about 1 June, Western Ghats windward rain, Mawsynram wettest. Retreating monsoon (Oct–Nov): clear skies, 'October heat', cyclones on the east coast.",
           hi: "शीत (दिस–फर): ठंडी, शुष्क, NE पवनें; पश्चिमी विक्षोभ से उत्तर-पश्चिम में गेहूँ-रक्षक वर्षा। ग्रीष्म (मार्च–मई): लू, आम्र वर्षा, काल बैसाखी। द.प. मानसून (जून–सित): केरल में लगभग 1 जून आगमन, पश्चिमी घाट पर पवनाभिमुख वर्षा, मॉसिनराम सबसे अधिक। लौटता मानसून (अक्टू–नव): साफ़ आकाश, 'कार्तिक की उमस', पूर्वी तट पर चक्रवात।",

@@ -2,7 +2,7 @@
 
 Run `npm run coverage`. Score per chapter = concepts(≥2) + deep-dive(≥1) + question bank(≥8) + lesson capsule + interactive visual/lab, each 20%.
 
-**Overall: 41%** across 43 chapters.
+**Overall: 63%** across 43 chapters.
 
 | Class | Book | Ch | Title | Concepts | Deep-dives | Map items | Questions | Capsule | Visuals/Labs | Score | Gaps |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -23,29 +23,29 @@ Run `npm run coverage`. Score per chapter = concepts(≥2) + deep-dive(≥1) + q
 | 11 | India: Physical Environment | 1 | India - Location & Space Relations | 1 | 0 | 10 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
 | 11 | India: Physical Environment | 2 | Structure and Physiography of India | 2 | 1 | 3 | 8 | ✓ | Elevation profile | 100% | — |
 | 11 | India: Physical Environment | 3 | Drainage System of India | 0 | 1 | 2 | 8 | ✓ | Map: rivers layer | 80% | concept explanations |
-| 11 | India: Physical Environment | 4 | Climate of India & The Monsoon | 1 | 0 | 7 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 11 | India: Physical Environment | 4 | Climate of India & The Monsoon | 1 | 0 | 7 | 8 | ✓ | Indian monsoon through the year | 60% | concept explanations, deep-dive |
 | 11 | India: Physical Environment | 5 | Natural Vegetation of India | 1 | 1 | 1 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
 | 11 | India: Physical Environment | 6 | Soils of India (ICAR Classification) | 1 | 1 | 5 | 8 | ✓ | Map: soils layer | 80% | concept explanations |
-| 11 | Practical Work in Geography Part I | 1 | Introduction to Maps and Map Scale | 0 | 0 | 2 | 0 | — | Practical lab › scale | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
-| 11 | Practical Work in Geography Part I | 3 | Latitude, Longitude and Time | 0 | 0 | 4 | 0 | — | Practical lab › time | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
-| 11 | Practical Work in Geography Part I | 4 | Map Projections | 0 | 0 | 3 | 0 | — | Practical lab › projections | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
-| 11 | Practical Work in Geography Part I | 5 | Topographical Maps & Contours | 0 | 0 | 2 | 0 | — | Practical lab › contours | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
-| 12 | Fundamentals of Human Geography | 1 | Human Geography: Nature & Scope | 2 | 1 | 0 | 0 | — | — | 40% | question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 2 | The World Population: Distribution, Density & Growth | 4 | 2 | 6 | 0 | — | — | 40% | question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 3 | Human Development | 5 | 1 | 4 | 0 | — | — | 40% | question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 4 | Primary Activities | 4 | 2 | 1 | 0 | — | — | 40% | question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 5 | Secondary Activities | 0 | 0 | 3 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 6 | Tertiary and Quaternary Activities | 0 | 0 | 0 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 7 | Transport and Communication | 1 | 0 | 3 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | Fundamentals of Human Geography | 8 | International Trade | 0 | 2 | 6 | 0 | — | — | 20% | concept explanations, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 1 | Population: Distribution, Density, Growth & Composition | 1 | 0 | 3 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 2 | Human Settlements | 2 | 1 | 4 | 0 | — | — | 40% | question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 3 | Land Resources and Agriculture | 0 | 1 | 7 | 0 | — | — | 20% | concept explanations, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 4 | Water Resources | 1 | 0 | 2 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 5 | Mineral and Energy Resources | 1 | 1 | 4 | 0 | — | — | 20% | concept explanations, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 6 | Planning and Sustainable Development | 1 | 1 | 3 | 0 | — | — | 20% | concept explanations, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 7 | Transport and Communication in India | 0 | 0 | 10 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 8 | International Trade & Major Sea Ports | 1 | 1 | 2 | 0 | — | — | 20% | concept explanations, question bank (0/8), lesson capsule, interactive visual |
-| 12 | India: People and Economy | 9 | Geographical Perspective on Selected Issues and Problems | 0 | 0 | 2 | 0 | — | — | 0% | concept explanations, deep-dive, question bank (0/8), lesson capsule, interactive visual |
-| 12 | Practical Work in Geography Part II | 1 | Processing of Data and Thematic Mapping | 0 | 0 | 2 | 0 | — | Practical lab › statistics/thematic | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
-| 12 | Practical Work in Geography Part II | 6 | Spatial Information Technology (GIS Lab) | 1 | 0 | 2 | 0 | — | Practical lab › GIS buffer | 20% | concept explanations, deep-dive, question bank (0/8), lesson capsule |
+| 11 | Practical Work in Geography Part I | 1 | Introduction to Maps and Map Scale | 0 | 0 | 2 | 8 | ✓ | Practical lab › scale | 60% | concept explanations, deep-dive |
+| 11 | Practical Work in Geography Part I | 3 | Latitude, Longitude and Time | 0 | 0 | 4 | 8 | ✓ | Practical lab › time | 60% | concept explanations, deep-dive |
+| 11 | Practical Work in Geography Part I | 4 | Map Projections | 0 | 0 | 3 | 8 | ✓ | Practical lab › projections | 60% | concept explanations, deep-dive |
+| 11 | Practical Work in Geography Part I | 5 | Topographical Maps & Contours | 0 | 0 | 2 | 8 | ✓ | Practical lab › contours | 60% | concept explanations, deep-dive |
+| 12 | Fundamentals of Human Geography | 1 | Human Geography: Nature & Scope | 2 | 1 | 0 | 8 | ✓ | — | 80% | interactive visual |
+| 12 | Fundamentals of Human Geography | 2 | The World Population: Distribution, Density & Growth | 4 | 2 | 6 | 8 | ✓ | — | 80% | interactive visual |
+| 12 | Fundamentals of Human Geography | 3 | Human Development | 5 | 1 | 4 | 8 | ✓ | — | 80% | interactive visual |
+| 12 | Fundamentals of Human Geography | 4 | Primary Activities | 4 | 2 | 1 | 8 | ✓ | — | 80% | interactive visual |
+| 12 | Fundamentals of Human Geography | 5 | Secondary Activities | 0 | 0 | 3 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | Fundamentals of Human Geography | 6 | Tertiary and Quaternary Activities | 0 | 0 | 0 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | Fundamentals of Human Geography | 7 | Transport and Communication | 1 | 0 | 3 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | Fundamentals of Human Geography | 8 | International Trade | 0 | 2 | 6 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
+| 12 | India: People and Economy | 1 | Population: Distribution, Density, Growth & Composition | 1 | 0 | 3 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | India: People and Economy | 2 | Human Settlements | 2 | 1 | 4 | 8 | ✓ | — | 80% | interactive visual |
+| 12 | India: People and Economy | 3 | Land Resources and Agriculture | 0 | 1 | 7 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
+| 12 | India: People and Economy | 4 | Water Resources | 1 | 0 | 2 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | India: People and Economy | 5 | Mineral and Energy Resources | 1 | 1 | 4 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
+| 12 | India: People and Economy | 6 | Planning and Sustainable Development | 1 | 1 | 3 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
+| 12 | India: People and Economy | 7 | Transport and Communication in India | 0 | 0 | 10 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | India: People and Economy | 8 | International Trade & Major Sea Ports | 1 | 1 | 2 | 8 | ✓ | — | 60% | concept explanations, interactive visual |
+| 12 | India: People and Economy | 9 | Geographical Perspective on Selected Issues and Problems | 0 | 0 | 2 | 8 | ✓ | — | 40% | concept explanations, deep-dive, interactive visual |
+| 12 | Practical Work in Geography Part II | 1 | Processing of Data and Thematic Mapping | 0 | 0 | 2 | 8 | ✓ | Practical lab › statistics/thematic | 60% | concept explanations, deep-dive |
+| 12 | Practical Work in Geography Part II | 6 | Spatial Information Technology (GIS Lab) | 1 | 0 | 2 | 8 | ✓ | Practical lab › GIS buffer | 60% | concept explanations, deep-dive |
