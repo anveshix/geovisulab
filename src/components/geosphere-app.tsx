@@ -53,7 +53,8 @@ export default function GeosphereApp() {
   // Navigation & View Mode
   const [currentMode, setCurrentMode] = useState<"globe" | "map" | "profile">(isLowEndDevice() ? "map" : "globe");
   const [selectedGrade, setSelectedGrade] = useState<"11" | "12" | "all">("11");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  // Phones start with the sidebar closed so the map/globe is visible; desktops start open.
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => typeof window === "undefined" || window.innerWidth >= 768);
   const [isZenMode, setIsZenMode] = useState(false);
 
   // Map Highlighter & Headquarters State
@@ -456,19 +457,22 @@ export default function GeosphereApp() {
       />
 
       {/* Map Skill Quiz Challenge Modal */}
-      <QuizModal
-        isOpen={isQuizModalOpen}
-        onClose={() => setIsQuizModalOpen(false)}
-        quizzes={quizzes}
-        currentUser={currentUser}
-        onAttemptComplete={handleAttemptComplete}
-        onCreateQuiz={handleCreateQuiz}
-        onFlyToLocation={(coords) => {
-          setIsQuizModalOpen(false);
-          setFocusLocation({ ...coords, zoom: 7 });
-          if (currentMode !== "map") setCurrentMode("map");
-        }}
-      />
+      {/* Mounted only while open so every visit starts at the quiz list, not the previous result screen. */}
+      {isQuizModalOpen && (
+        <QuizModal
+          isOpen={isQuizModalOpen}
+          onClose={() => setIsQuizModalOpen(false)}
+          quizzes={quizzes}
+          currentUser={currentUser}
+          onAttemptComplete={handleAttemptComplete}
+          onCreateQuiz={handleCreateQuiz}
+          onFlyToLocation={(coords) => {
+            setIsQuizModalOpen(false);
+            setFocusLocation({ ...coords, zoom: 7 });
+            if (currentMode !== "map") setCurrentMode("map");
+          }}
+        />
+      )}
 
       {/* Add / Edit Student Field Note Modal */}
       <AnnotationModal

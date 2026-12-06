@@ -61,20 +61,20 @@ export default function AppShell() {
         view === v ? "bg-emerald-500 text-white" : "text-slate-400 hover:text-white"
       }`}
     >
-      <Icon size={14} /> {label}
+      <Icon size={14} /> <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{label.split(" · ")[0].replace("Historical ", "")}</span>
     </button>
   );
 
   return (
     <div className="bg-slate-950 min-h-screen">
-      <div className="h-11 flex items-center gap-3 px-3 border-b border-slate-800 bg-slate-950">
+      <div className="h-11 flex items-center gap-3 px-3 overflow-x-auto border-b border-slate-800 bg-slate-950">
         <span className="text-sm font-bold tracking-tight">GeoVisuLab</span>
         <div role="tablist" aria-label="Application mode" className="flex gap-1 bg-slate-900 border border-slate-800 rounded-lg p-0.5">
           {tab("geosphere", "GeoSphere 3D · CBSE", Globe2)}
           {tab("atlas", "Historical Atlas · Ganga–Magadha", Landmark)}
         </div>
         {demoStore && (
-          <span className="ml-auto text-[11px] text-amber-300" title="No DATABASE_URL: accounts, notes and quizzes are stored temporarily">
+          <span className="ml-auto text-[11px] text-amber-300 whitespace-nowrap hidden sm:inline" title="No DATABASE_URL: accounts, notes and quizzes are stored temporarily">
             Demo mode · saved data resets periodically
           </span>
         )}

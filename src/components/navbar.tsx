@@ -74,7 +74,7 @@ export default function Navbar({
   onToggleLang,
 }: NavbarProps) {
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between sticky top-0 z-50">
+    <header className="h-16 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between gap-3 sticky top-0 z-50 overflow-x-auto [&>*]:shrink-0">
       {/* Left: Branding & Syllabus Grade Switcher */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 cursor-pointer">
@@ -227,6 +227,15 @@ export default function Navbar({
         </button>
 
         <button
+          onClick={onOpenQuiz}
+          aria-label="Quizzes"
+          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          title="Quizzes & Tests"
+        >
+          <GraduationCap className="w-4 h-4 text-amber-400" />
+        </button>
+
+        <button
           onClick={onOpenClasses}
           aria-label="Classes"
           className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
@@ -265,6 +274,7 @@ export default function Navbar({
         {/* User Account / Profile Switcher */}
         <button
           onClick={onOpenAuth}
+          aria-label="Account"
           className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs transition"
         >
           <div className="w-7 h-7 rounded-lg overflow-hidden bg-emerald-700 flex items-center justify-center text-white font-bold text-xs shrink-0">

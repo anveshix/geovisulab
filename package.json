@@ -15,7 +15,8 @@
     "atlas:import": "tsx atlas/scripts/import-cliopatria.ts",
     "atlas:validate": "tsx atlas/scripts/validate.ts",
     "atlas:build": "npm run atlas:import && npm run atlas:basemap && npm run atlas:validate",
-    "atlas:basemap": "node atlas/scripts/fetch-natural-earth.mjs"
+    "atlas:basemap": "node atlas/scripts/fetch-natural-earth.mjs",
+    "e2e": "node e2e/run.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

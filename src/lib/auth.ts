@@ -84,15 +84,21 @@ export function demoLoginAllowed(): boolean {
 export const isDemoEmail = (email: string) =>
   DEMO_ACCOUNTS.some((a) => a.email.toLowerCase() === email.toLowerCase());
 
-// Tiny in-memory limiter (per instance): 10 attempts / 15 min per key.
-const hits = new Map<string, { n: number; reset: number }>();
-export function rateLimited(key: string, max = 10, windowMs = 15 * 60_000): boolean {
+// Tiny in-memory limiter (per instance). Only FAILED attempts count: 10 failures / 15 min per key,
+// so a classroom behind one NAT signing in successfully is never throttled.
+const failures = new Map<string, { n: number; reset: number }>();
+const WINDOW_MS = 15 * 60_000;
+export function tooManyFailures(key: string, max = 10): boolean {
+  const f = failures.get(key);
+  return !!f && f.reset > Date.now() && f.n >= max;
+}
+export function noteFailure(key: string) {
   const now = Date.now();
-  const h = hits.get(key);
-  if (!h || h.reset < now) {
-    hits.set(key, { n: 1, reset: now + windowMs });
-    if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
-    return false;
-  }
-  return ++h.n > max;
+  const f = failures.get(key);
+  if (!f || f.reset < now) failures.set(key, { n: 1, reset: now + WINDOW_MS });
+  else f.n += 1;
+  if (failures.size > 5000) for (const [k, v] of failures) if (v.reset < now) failures.delete(k);
+}
+export function clearFailures(key: string) {
+  failures.delete(key);
 }

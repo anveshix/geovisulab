@@ -5,8 +5,10 @@ import {
   clearSessionCookie,
   demoLoginAllowed,
   getSessionUser,
+  clearFailures,
   isDemoEmail,
-  rateLimited,
+  noteFailure,
+  tooManyFailures,
   setSessionCookie,
 } from "@/lib/auth";
 
@@ -52,13 +54,18 @@ export async function POST(req: Request) {
   const password = typeof body.password === "string" ? body.password : "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("A valid email is required", 400);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (rateLimited(`${action}:${ip}:${email}`)) return fail("Too many attempts. Try again in 15 minutes.", 429);
+  const rlKey = `${action}:${ip}:${email}`;
+  if (tooManyFailures(rlKey)) return fail("Too many attempts. Try again in 15 minutes.", 429);
 
   try {
     if (action === "login") {
       const user = await store.findUserByEmail(email);
       const demoOk = !password && demoLoginAllowed() && isDemoEmail(email);
-      if (!user || !(demoOk || verifyPassword(password, user.password))) return fail("Wrong email or password", 401);
+      if (!user || !(demoOk || verifyPassword(password, user.password))) {
+        noteFailure(rlKey);
+        return fail("Wrong email or password", 401);
+      }
+      clearFailures(rlKey);
       return ok(user);
     }
 
