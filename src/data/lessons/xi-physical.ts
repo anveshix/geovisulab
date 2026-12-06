@@ -167,7 +167,7 @@ export const XI_PHYSICAL: LessonCapsule[] = [
           en: "Magma rises at mid-ocean ridges and makes new crust. Rocks get older away from the ridge and are symmetric in magnetic stripes on both sides. Since oceanic crust is youngest at ridges and is destroyed in trenches, the ocean floor is nowhere older than about 200 million years.",
           hi: "मध्य-महासागरीय कटकों पर मैग्मा ऊपर आकर नई भूपर्पटी बनाता है। चट्टानें कटक से दूर पुरानी होती जाती हैं और दोनों ओर चुंबकीय पट्टियाँ सममित हैं। महासागरीय पर्पटी कटक पर नई बनती और खाइयों में नष्ट होती है, इसलिए सागर-तल लगभग 20 करोड़ वर्ष से पुराना नहीं।",
         },
-        model: "plate-boundaries",
+        model: "sea-floor-spreading",
       },
       {
         title: { en: "Plate boundaries and the Indian plate", hi: "प्लेट सीमाएँ और भारतीय प्लेट" },

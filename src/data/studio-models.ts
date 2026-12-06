@@ -9,4 +9,7 @@ export const STUDIO_MODELS: StudioModelMeta[] = [
   { id: "dew-point", title: "Humidity, dew point & cloud base", chapters: ["c11-phys-ch10"] },
   { id: "tides", title: "Tides: spring & neap", chapters: ["c11-phys-ch13"] },
   { id: "monsoon", title: "Indian monsoon through the year", chapters: ["c11-ind-ch4"] },
+  { id: "sea-floor-spreading", title: "Sea-floor spreading (animated)", chapters: ["c11-phys-ch4"] },
+  { id: "india-collision", title: "India–Eurasia collision (animated)", chapters: ["c11-ind-ch2"] },
+  { id: "monsoon-onset", title: "Monsoon onset (animated)", chapters: ["c11-ind-ch4"] },
 ];

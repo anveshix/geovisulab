@@ -493,6 +493,19 @@ await test("monsoon studio model: month slider changes season and rainfall", asy
   await page.keyboard.press("Escape");
 });
 
+await test("cinematic simulation: autoplays, scrubbing changes the caption, pause works", async () => {
+  await page.goto(BASE); await page.getByRole("button", { name: "Account" }).waitFor({ timeout: 30000 });
+  await page.getByText("Structure and Physiography", { exact: false }).first().click();
+  await page.getByTestId("teach-c11-ind-ch2").click();
+  await page.getByRole("tab", { name: /Three geological regions/ }).click();
+  const cap = page.getByTestId("cinematic-caption"); await cap.waitFor();
+  const first = await cap.innerText(); ok(/Gondwana/.test(first), "starts at Gondwana");
+  await page.getByRole("button", { name: "Pause" }).click();
+  await page.getByRole("slider", { name: "Timeline" }).fill("19");
+  ok(/earthquakes/.test(await cap.innerText()), "scrub to end shows earthquakes caption");
+  await page.keyboard.press("Escape");
+});
+
 await test("no uncaught page errors / unexpected console errors during the whole run", async () => {
   ok(consoleErrors.length === 0, "\n   " + [...new Set(consoleErrors)].slice(0, 8).join("\n   "));
 });

@@ -63,6 +63,7 @@ export const XI_INDIA: LessonCapsule[] = [
     steps: [
       {
         title: { en: "Three geological regions", hi: "तीन भूवैज्ञानिक प्रदेश" },
+        model: "india-collision",
         body: {
           en: "Peninsular block: Archaean gneiss and granite, stable, rich in minerals. Himalaya and the Northeastern hills: Tertiary fold mountains still rising (earthquake-prone). Indo-Gangetic plain: Quaternary alluvium deposited by Indus, Ganga and Brahmaputra.",
           hi: "प्रायद्वीपीय खंड: आर्कियन नाइस व ग्रेनाइट, स्थिर, खनिज-संपन्न। हिमालय व पूर्वोत्तर पहाड़: टर्शियरी वलित पर्वत, अब भी उठ रहे (भूकंप-प्रवण)। सिंधु-गंगा मैदान: क्वाटरनरी जलोढ़, सिंधु, गंगा व ब्रह्मपुत्र द्वारा निक्षेपित।",
@@ -160,7 +161,7 @@ export const XI_INDIA: LessonCapsule[] = [
           en: "Latitude, altitude, pressure and winds, distance from sea, ocean currents, relief. In summer the land heats, a low forms over NW India and the ITCZ shifts to ~25°N; SE trades cross the equator, turn right (Coriolis) and become the SW monsoon. The Himalaya blocks cold Central Asian air in winter.",
           hi: "अक्षांश, ऊँचाई, दाब व पवनें, सागर से दूरी, महासागरीय धाराएँ, उच्चावच। गर्मी में भूमि तपती है, उत्तर-पश्चिम भारत पर निम्न दाब बनता है और ITCZ ~25°उ खिसकता है; दक्षिण-पूर्वी व्यापारिक पवनें विषुवत पार कर दाएँ मुड़ती हैं (कोरिओलिस) और दक्षिण-पश्चिम मानसून बनती हैं। हिमालय सर्दी में मध्य एशिया की ठंडी हवा रोकता है।",
         },
-        model: "three-cell",
+        model: "monsoon-onset",
       },
       {
         title: { en: "Four seasons", hi: "चार ऋतुएँ" },

@@ -56,8 +56,8 @@ export default function LessonPlayer({ chapterId, chapterTitle, lang, onClose, o
   const go = (d: number) => setI((x) => Math.max(0, Math.min(slides.length - 1, x + d)));
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { onClose(); return; }
       if ((e.target as HTMLElement)?.tagName === "INPUT") return;
-      if (e.key === "Escape") onClose();
       else if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
       else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
     };
