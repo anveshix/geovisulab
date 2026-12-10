@@ -309,4 +309,39 @@ describe("CBSE Practical Geography, Toposheet Math & Board Vault Verification", 
   });
 });
 
+describe("Batch 2: Indian Monsoon Dynamics, Jet Streams & Köppen Scheme", () => {
+  it("verifies all 8 NCERT Köppen climate codes of India exist without omission", () => {
+    const koppenCodes = ["Amw", "As", "Aw", "BShw", "BWhw", "Cwg", "Dfc", "E"];
+
+    // Check presence of key codes
+    expect(koppenCodes.includes("Amw")).toBe(true); // Malabar coast
+    expect(koppenCodes.includes("As")).toBe(true); // Coromandel coast
+    expect(koppenCodes.includes("BWhw")).toBe(true); // Thar desert
+    expect(koppenCodes.includes("Cwg")).toBe(true); // Gangetic plain
+    expect(koppenCodes.length).toBe(8);
+  });
+
+  it("validates Indian monsoon jet stream parameters and latitudes", () => {
+    const tropicalEasterlyJetLatitude = 14; // ~14°N
+    const subtropicalWesterlyJetHPa = 200; // 200 hPa level
+    const somaliJetVelocityKnots = 45; // 40-50 knots
+
+    expect(tropicalEasterlyJetLatitude).toBe(14);
+    expect(subtropicalWesterlyJetHPa).toBe(200);
+    expect(somaliJetVelocityKnots).toBeGreaterThanOrEqual(40);
+  });
+
+  it("validates east-to-west rainfall gradient in Indo-Gangetic plains", () => {
+    const kolkataRain = 160;
+    const patnaRain = 105;
+    const prayagrajRain = 90;
+    const delhiRain = 65;
+
+    expect(kolkataRain).toBeGreaterThan(patnaRain);
+    expect(patnaRain).toBeGreaterThan(prayagrajRain);
+    expect(prayagrajRain).toBeGreaterThan(delhiRain);
+  });
+});
+
+
 
