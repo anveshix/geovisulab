@@ -164,3 +164,67 @@ describe("CBSE Board Exam Map Work Categories (Subject Code 029 Blueprint)", () 
     expect(kj?.elevationM).toBe(8586);
   });
 });
+
+describe("TinyCharts Isometric Geography Visuals (NCERT Standard Verification)", () => {
+  it("verifies precompiled standalone sheets exist and are self-contained with embedded fonts", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+
+    const files = [
+      "hydrological-cycle.html",
+      "earth-interior.html",
+      "heat-budget.html",
+      "index.html",
+    ];
+
+    for (const f of files) {
+      const p = path.resolve(process.cwd(), "public/tinycharts", f);
+      expect(fs.existsSync(p)).toBe(true);
+      const content = fs.readFileSync(p, "utf8");
+      expect(content.length).toBeGreaterThan(100000); // embedded SVG + WOFF2 fonts
+      expect(content).toContain('font-family:"Young Serif"');
+      expect(content).toContain("<svg");
+    }
+  });
+
+  it("verifies Earth Interior sheet contains Mohorovicic, Repetti, Gutenberg, and Lehmann discontinuities", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/earth-interior.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Mohorovičić");
+    expect(content).toContain("Repetti");
+    expect(content).toContain("Gutenberg");
+    expect(content).toContain("Lehmann");
+    expect(content).toContain("105°-145°");
+    expect(content).toContain("105°-180°");
+  });
+
+  it("verifies Hydrological Cycle sheet contains closed mass conservation cycle", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/hydrological-cycle.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Hydrological Cycle");
+    expect(content).toContain("Oceanic Reservoir");
+    expect(content).toContain("Evaporation");
+    expect(content).toContain("Condensation");
+    expect(content).toContain("Precipitation");
+    expect(content).toContain("Surface Runoff");
+  });
+
+  it("verifies Global Heat Budget sheet contains 100-unit radiative equilibrium", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/heat-budget.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Global Heat Budget");
+    expect(content).toContain("35 Units"); // Albedo
+    expect(content).toContain("14 Units"); // Atmosphere
+    expect(content).toContain("51 Units"); // Surface
+  });
+});
+

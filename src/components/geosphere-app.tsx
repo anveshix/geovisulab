@@ -18,6 +18,7 @@ import ExamTipsModal from "@/components/exam-tips-modal";
 import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simulator";
 import InsolationHeatBudgetSimulator from "@/components/visual-labs/insolation-heat-budget-simulator";
 import PracticalGeographyLab from "@/components/visual-labs/practical-geography-lab";
+import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
 import CbseMapPracticeEngine from "@/components/map-practice/cbse-map-practice-engine";
 import NcertConceptModal from "@/components/ncert-concept-modal";
 import CharacteristicDeepDiveModal from "@/components/characteristic-deep-dive-modal";
@@ -99,6 +100,7 @@ export default function GeosphereApp() {
   const [isHeatBudgetOpen, setIsHeatBudgetOpen] = useState(false);
   const [isPracticalLabOpen, setIsPracticalLabOpen] = useState(false);
   const [isMapPracticeOpen, setIsMapPracticeOpen] = useState(false);
+  const [isTinyChartsOpen, setIsTinyChartsOpen] = useState(false);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -218,6 +220,7 @@ export default function GeosphereApp() {
         onOpenHeatBudget={() => setIsHeatBudgetOpen(true)}
         onOpenPracticalLab={() => setIsPracticalLabOpen(true)}
         onOpenMapPractice={() => setIsMapPracticeOpen(true)}
+        onOpenTinyCharts={() => setIsTinyChartsOpen(true)}
         activeAnnotationCount={annotations.length}
         isPinDroppingMode={isPinDroppingMode}
         onTogglePinDropping={() => {
@@ -267,6 +270,7 @@ export default function GeosphereApp() {
               else if (type === "heat_budget") setIsHeatBudgetOpen(true);
               else if (type === "practical") setIsPracticalLabOpen(true);
               else if (type === "map_practice") setIsMapPracticeOpen(true);
+              else if (type === "tinycharts") setIsTinyChartsOpen(true);
             }}
             onOpenConceptExplanation={(term) => {
               const explanation = getConceptExplanation(term);
@@ -581,6 +585,22 @@ export default function GeosphereApp() {
               <X className="w-5 h-5" />
             </button>
             <PracticalGeographyLab onClose={() => setIsPracticalLabOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* TinyCharts Isometric Geography Visuals Modal */}
+      {isTinyChartsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-6xl h-[94vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <button
+              onClick={() => setIsTinyChartsOpen(false)}
+              className="absolute top-3 right-3 z-50 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600 transition"
+              title="Close TinyCharts"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <TinyChartsVisualLab onClose={() => setIsTinyChartsOpen(false)} lang={lang} />
           </div>
         </div>
       )}

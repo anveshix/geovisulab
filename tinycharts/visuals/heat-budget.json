@@ -1,0 +1,21 @@
+{
+ "title": "Global Heat Budget of the Earth (पृथ्वी का ऊष्मा बजट - 100 Units)",
+ "checked": "Every reachable state checked (7 states, 9 with their data, 9 steps). 2 of 3 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 7 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Stuck at space_equilibrium after: atmospheric reflection, instantaneous reflection."
+  },
+  {
+   "rule": "Insolation absorption equilibrium",
+   "says": "The sum of reflected albedo (35) and total absorbed energy (14 + 51 = 65) equals exactly 100 solar units.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Surface heat balance",
+   "says": "The 51 units absorbed by Earth surface are fully re-radiated as 17 units direct to space and 34 units to atmosphere.",
+   "path": "Holds on every path."
+  }
+ ]
+}

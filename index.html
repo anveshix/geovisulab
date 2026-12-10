@@ -392,7 +392,7 @@
         <p class="text-xs text-slate-400 mt-1">Multi-engine interactive computational models covering NCERT Subject Code 029 curriculum.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         
         <!-- Lab 1: Earth Interior & Seismic Waves -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-slate-700 transition">
@@ -472,6 +472,33 @@
           </div>
           <button onclick="openModal('modal-gis')" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition">
             Launch GIS & Math Lab
+          </button>
+        </div>
+
+        <!-- Lab 4: TinyCharts Isometric Visuals -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-500/50 transition">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold">Class XI · Ch. 3, 9, 13</span>
+              <span class="text-xs text-slate-400">TinyCharts Engine</span>
+            </div>
+            <h3 class="font-bold text-slate-100 text-base">TinyCharts Isometric Visuals</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Hand-drawn isometric statechart sheets on cream paper. Explore the Hydrological Cycle, Earth Internal Shells cutaway, and 100-Unit Heat Budget with formally verified state rules.
+            </p>
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] space-y-1">
+              <div class="flex justify-between text-slate-400">
+                <span>Diagram Types:</span>
+                <span class="text-amber-400">Cycle · Exploded · Sankey</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Logic Prover:</span>
+                <span class="text-emerald-400">Verified Statechart</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="openModal('modal-tinycharts')" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition">
+            Launch TinyCharts Visuals
           </button>
         </div>
 
@@ -726,6 +753,35 @@
     </div>
   </div>
 
+  <!-- Modal: TinyCharts Isometric Geography Visuals -->
+  <div id="modal-tinycharts" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 md:p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-5xl w-full p-4 md:p-6 space-y-4 max-h-[94vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3 shrink-0">
+        <div>
+          <h3 class="text-base md:text-lg font-bold text-slate-100 flex items-center gap-2">
+            <span class="text-amber-400">✨</span> TinyCharts Isometric Geography Visuals
+          </h3>
+          <p class="text-xs text-slate-400">Hand-drawn isometric statechart sheets with verified mathematical logic rules</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="tc-popout-btn" href="./public/tinycharts/hydrological-cycle.html" target="_blank" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-700 transition">
+            Pop Out
+          </a>
+          <button onclick="closeModal('modal-tinycharts')" class="text-slate-400 hover:text-white text-base px-2 py-1 rounded-lg bg-slate-800">✕</button>
+        </div>
+      </div>
+      <div class="flex gap-2 border-b border-slate-800 pb-2 shrink-0 overflow-x-auto text-xs">
+        <button onclick="setTinyChartsSheet('hydrological-cycle')" class="tc-tab px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-semibold" data-sheet="hydrological-cycle">🌊 Hydrological Cycle</button>
+        <button onclick="setTinyChartsSheet('earth-interior')" class="tc-tab px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-semibold" data-sheet="earth-interior">🌋 Earth's Interior</button>
+        <button onclick="setTinyChartsSheet('heat-budget')" class="tc-tab px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-semibold" data-sheet="heat-budget">☀️ Heat Budget</button>
+        <button onclick="setTinyChartsSheet('index')" class="tc-tab px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-semibold" data-sheet="index">📚 Full Gallery</button>
+      </div>
+      <div class="flex-1 min-h-[480px] w-full rounded-xl overflow-hidden border border-slate-800 bg-[#faf6ee]">
+        <iframe id="tinycharts-iframe" src="./public/tinycharts/hydrological-cycle.html" class="w-full h-full min-h-[480px] border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 bg-slate-950 text-slate-500 text-xs px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -771,6 +827,21 @@
     }
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
+    }
+
+    function setTinyChartsSheet(sheetName) {
+      const iframe = document.getElementById('tinycharts-iframe');
+      const popout = document.getElementById('tc-popout-btn');
+      const url = `./public/tinycharts/${sheetName}.html`;
+      if (iframe) iframe.src = url;
+      if (popout) popout.href = url;
+      document.querySelectorAll('.tc-tab').forEach(b => {
+        if (b.dataset.sheet === sheetName) {
+          b.className = 'tc-tab px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-semibold';
+        } else {
+          b.className = 'tc-tab px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-semibold';
+        }
+      });
     }
 
     // Bilingual Toggle

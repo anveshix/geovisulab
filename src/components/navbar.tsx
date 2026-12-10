@@ -38,6 +38,7 @@ interface NavbarProps {
   onOpenHeatBudget: () => void;
   onOpenPracticalLab: () => void;
   onOpenMapPractice: () => void;
+  onOpenTinyCharts?: () => void;
   activeAnnotationCount: number;
   isPinDroppingMode: boolean;
   onTogglePinDropping: () => void;
@@ -62,6 +63,7 @@ export default function Navbar({
   onOpenHeatBudget,
   onOpenPracticalLab,
   onOpenMapPractice,
+  onOpenTinyCharts,
   activeAnnotationCount,
   isPinDroppingMode,
   onTogglePinDropping,
@@ -183,6 +185,17 @@ export default function Navbar({
           <Ruler className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden md:inline">{lang === "hi" ? "प्रयोगात्मक लैब" : "Practical Lab"}</span>
         </button>
+
+        {onOpenTinyCharts && (
+          <button
+            onClick={onOpenTinyCharts}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-amber-500/15 border border-amber-500/30 transition"
+            title="TinyCharts Hand-Drawn Isometric Geography Visuals (Hydrological Cycle, Earth Shells, Heat Budget)"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "आइसोमेट्रिक" : "TinyCharts"}</span>
+          </button>
+        )}
       </div>
 
       {/* Right: Map Practice, Language, Zen & Profile */}
