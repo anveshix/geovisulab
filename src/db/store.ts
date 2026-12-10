@@ -1,16 +1,21 @@
-import { and, eq, lt } from "drizzle-orm";
+import { and, eq, inArray, lt, or } from "drizzle-orm";
 import { db, isDbConfigured, requireDb } from "@/db";
 import {
   annotations,
   bookmarks,
   customQuizzes,
   idempotencyKeys,
+  classes,
+  classMembers,
+  classAssignments,
   quizAttempts,
   studyProgress,
   users,
 } from "@/db/schema";
 import { INITIAL_ANNOTATIONS, INITIAL_QUIZZES, INITIAL_USERS } from "@/db/seed-data";
 import { promises as fs } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { hashPassword } from "@/lib/password";
 import path from "node:path";
 
 /**
@@ -108,6 +113,26 @@ export interface QuizAttemptRow {
   completedAt?: Date;
 }
 
+export interface ClassRow {
+  id: string;
+  teacherId: string;
+  name: string;
+  code: string;
+  createdAt?: Date;
+}
+export interface ClassMemberRow {
+  classId: string;
+  userId: string;
+  joinedAt?: Date;
+}
+export interface AssignmentRow {
+  id: string;
+  classId: string;
+  quizId: string;
+  dueAt?: Date | null;
+  createdAt?: Date;
+}
+
 export interface IdempotencyRow {
   id: string;
   key: string;
@@ -148,8 +173,20 @@ export interface Store {
   deleteBookmark(userId: string | null | undefined, featureId: string): Promise<boolean>;
 
   listQuizzes(userId?: string | null): Promise<QuizRow[]>;
+  findQuiz(id: string): Promise<QuizRow | null>;
   createQuiz(row: QuizRow): Promise<QuizRow>;
   recordAttempt(row: QuizAttemptRow): Promise<QuizAttemptRow>;
+
+  createClass(row: ClassRow): Promise<ClassRow>;
+  findClass(id: string): Promise<ClassRow | null>;
+  findClassByCode(code: string): Promise<ClassRow | null>;
+  listClassesForTeacher(teacherId: string): Promise<ClassRow[]>;
+  listClassesForStudent(userId: string): Promise<ClassRow[]>;
+  addClassMember(classId: string, userId: string): Promise<void>;
+  listClassMembers(classId: string): Promise<UserRow[]>;
+  assignQuiz(row: AssignmentRow): Promise<AssignmentRow>;
+  listAssignments(classId: string): Promise<AssignmentRow[]>;
+  listAttemptsForQuizzes(quizIds: string[]): Promise<QuizAttemptRow[]>;
 
   findIdempotency(key: string, scope: string): Promise<IdempotencyRow | null>;
   createIdempotency(row: IdempotencyRow): Promise<void>;
@@ -184,7 +221,7 @@ function createPostgresStore(): Store {
           id: user.id,
           name: user.name,
           email: user.email,
-          password: user.password ?? "demo-account",
+          password: user.password ?? hashPassword(randomBytes(12).toString("hex")),
           role: user.role,
           classGrade: user.classGrade,
           avatarUrl: user.avatarUrl ?? null,
@@ -279,8 +316,12 @@ function createPostgresStore(): Store {
     },
 
     async listQuizzes(userId) {
-      const q = userId ? d().select().from(customQuizzes).where(eq(customQuizzes.userId, userId)) : d().select().from(customQuizzes);
+      const q = userId ? d().select().from(customQuizzes).where(or(eq(customQuizzes.userId, userId), eq(customQuizzes.isOfficial, true))) : d().select().from(customQuizzes);
       return (await q) as QuizRow[];
+    },
+    async findQuiz(id) {
+      const rows = await d().select().from(customQuizzes).where(eq(customQuizzes.id, id)).limit(1);
+      return (rows[0] as QuizRow) ?? null;
     },
     async createQuiz(row) {
       await d().insert(customQuizzes).values(row as never).onConflictDoNothing();
@@ -289,6 +330,52 @@ function createPostgresStore(): Store {
     async recordAttempt(row) {
       await d().insert(quizAttempts).values(row as never).onConflictDoNothing();
       return row;
+    },
+
+    async createClass(row) {
+      await d().insert(classes).values(row as never);
+      return row;
+    },
+    async findClass(id) {
+      const rows = await d().select().from(classes).where(eq(classes.id, id)).limit(1);
+      return (rows[0] as ClassRow) ?? null;
+    },
+    async findClassByCode(code) {
+      const rows = await d().select().from(classes).where(eq(classes.code, code)).limit(1);
+      return (rows[0] as ClassRow) ?? null;
+    },
+    async listClassesForTeacher(teacherId) {
+      return (await d().select().from(classes).where(eq(classes.teacherId, teacherId))) as ClassRow[];
+    },
+    async listClassesForStudent(userId) {
+      const rows = await d()
+        .select({ c: classes })
+        .from(classMembers)
+        .innerJoin(classes, eq(classes.id, classMembers.classId))
+        .where(eq(classMembers.userId, userId));
+      return rows.map((r) => r.c as ClassRow);
+    },
+    async addClassMember(classId, userId) {
+      await d().insert(classMembers).values({ classId, userId }).onConflictDoNothing();
+    },
+    async listClassMembers(classId) {
+      const rows = await d()
+        .select({ u: users })
+        .from(classMembers)
+        .innerJoin(users, eq(users.id, classMembers.userId))
+        .where(eq(classMembers.classId, classId));
+      return rows.map((r) => r.u as UserRow);
+    },
+    async assignQuiz(row) {
+      await d().insert(classAssignments).values(row as never).onConflictDoNothing();
+      return row;
+    },
+    async listAssignments(classId) {
+      return (await d().select().from(classAssignments).where(eq(classAssignments.classId, classId))) as AssignmentRow[];
+    },
+    async listAttemptsForQuizzes(quizIds) {
+      if (quizIds.length === 0) return [];
+      return (await d().select().from(quizAttempts).where(inArray(quizAttempts.quizId, quizIds))) as QuizAttemptRow[];
     },
 
     async findIdempotency(key, scope) {
@@ -325,6 +412,9 @@ interface FileDocument {
   customQuizzes: QuizRow[];
   quizAttempts: QuizAttemptRow[];
   idempotencyKeys: IdempotencyRow[];
+  classes: ClassRow[];
+  classMembers: ClassMemberRow[];
+  classAssignments: AssignmentRow[];
 }
 
 // Serverless filesystems (Vercel) are read-only except /tmp, so the demo file adapter lives there.
@@ -336,7 +426,7 @@ const FILE_PATH = process.env.VERCEL
 function reviveDates<T>(row: T): T {
   if (!row || typeof row !== "object") return row;
   const out = { ...(row as Record<string, unknown>) };
-  for (const key of ["createdAt", "updatedAt", "lastStudiedAt", "lockedAt", "expiresAt", "completedAt"]) {
+  for (const key of ["createdAt", "updatedAt", "lastStudiedAt", "lockedAt", "expiresAt", "completedAt", "joinedAt", "dueAt"]) {
     const value = out[key];
     if (typeof value === "string") out[key] = new Date(value);
   }
@@ -353,6 +443,9 @@ function emptyDocument(): FileDocument {
     customQuizzes: INITIAL_QUIZZES.map((q) => ({ ...q })) as QuizRow[],
     quizAttempts: [],
     idempotencyKeys: [],
+    classes: [],
+    classMembers: [],
+    classAssignments: [],
   };
 }
 
@@ -381,6 +474,9 @@ function createFileStore(): Store {
         customQuizzes: (parsed.customQuizzes ?? []).map(reviveDates),
         quizAttempts: (parsed.quizAttempts ?? []).map(reviveDates),
         idempotencyKeys: (parsed.idempotencyKeys ?? []).map(reviveDates),
+        classes: (parsed.classes ?? []).map(reviveDates),
+        classMembers: (parsed.classMembers ?? []).map(reviveDates),
+        classAssignments: (parsed.classAssignments ?? []).map(reviveDates),
       };
     } catch {
       const fresh = emptyDocument();
@@ -429,7 +525,7 @@ function createFileStore(): Store {
   }
 
   const byUser = <T extends { userId?: string | null }>(rows: T[], userId?: string | null) =>
-    userId ? rows.filter((r) => r.userId === userId) : rows;
+    rows.filter((r) => !!userId && r.userId === userId);
 
   return {
     kind: "file",
@@ -555,6 +651,9 @@ function createFileStore(): Store {
       const mine = byUser(doc.customQuizzes, userId).filter((q) => !q.isOfficial);
       return [...mine, ...official];
     },
+    async findQuiz(id) {
+      return (await read()).customQuizzes.find((q) => q.id === id) ?? null;
+    },
     async createQuiz(row) {
       return mutate((doc) => {
         const record: QuizRow = { ...row, isOfficial: row.isOfficial ?? false, createdAt: row.createdAt ?? new Date() };
@@ -568,6 +667,56 @@ function createFileStore(): Store {
         doc.quizAttempts.unshift(record);
         return record;
       });
+    },
+
+    async createClass(row) {
+      return mutate((doc) => {
+        const rec = { ...row, createdAt: row.createdAt ?? new Date() };
+        doc.classes.push(rec);
+        return rec;
+      });
+    },
+    async findClass(id) {
+      return (await read()).classes.find((c) => c.id === id) ?? null;
+    },
+    async findClassByCode(code) {
+      return (await read()).classes.find((c) => c.code === code) ?? null;
+    },
+    async listClassesForTeacher(teacherId) {
+      return (await read()).classes.filter((c) => c.teacherId === teacherId);
+    },
+    async listClassesForStudent(userId) {
+      const doc = await read();
+      const ids = new Set(doc.classMembers.filter((m) => m.userId === userId).map((m) => m.classId));
+      return doc.classes.filter((c) => ids.has(c.id));
+    },
+    async addClassMember(classId, userId) {
+      await mutate((doc) => {
+        if (!doc.classMembers.some((m) => m.classId === classId && m.userId === userId)) {
+          doc.classMembers.push({ classId, userId, joinedAt: new Date() });
+        }
+      });
+    },
+    async listClassMembers(classId) {
+      const doc = await read();
+      const ids = new Set(doc.classMembers.filter((m) => m.classId === classId).map((m) => m.userId));
+      return doc.users.filter((u) => ids.has(u.id));
+    },
+    async assignQuiz(row) {
+      return mutate((doc) => {
+        const existing = doc.classAssignments.find((a) => a.classId === row.classId && a.quizId === row.quizId);
+        if (existing) return existing;
+        const rec = { ...row, createdAt: row.createdAt ?? new Date() };
+        doc.classAssignments.push(rec);
+        return rec;
+      });
+    },
+    async listAssignments(classId) {
+      return (await read()).classAssignments.filter((a) => a.classId === classId);
+    },
+    async listAttemptsForQuizzes(quizIds) {
+      const set = new Set(quizIds);
+      return (await read()).quizAttempts.filter((a) => a.quizId && set.has(a.quizId));
     },
 
     async findIdempotency(key, scope) {

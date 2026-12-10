@@ -291,7 +291,7 @@ export default function AtlasView() {
   }, [snap, entityName]);
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-44px)] bg-slate-950 text-slate-100">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-2.75rem)] bg-slate-950 text-slate-100">
       <div className="flex-1 flex flex-col min-h-0">
         <div className="flex flex-wrap items-center gap-3 px-4 py-2 border-b border-slate-800 bg-slate-900/80">
           <button

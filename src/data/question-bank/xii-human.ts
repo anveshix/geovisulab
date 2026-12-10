@@ -1,0 +1,78 @@
+import type { BankQuestion } from "../question-bank";
+import { ar, cs, mcq } from "./helpers";
+
+/** Class XII — Fundamentals of Human Geography. 8 items per chapter. */
+export const XII_HUMAN_Q: BankQuestion[] = [
+  // Ch1
+  mcq("c12-hum-ch1", 1, "'Possibilism' is associated with:", ["Ratzel", "Vidal de la Blache", "Ellen Semple", "Humboldt"], 1, "Vidal de la Blache and the French school."),
+  mcq("c12-hum-ch1", 1, "Neo-determinism, or 'stop and go determinism', was proposed by:", ["Griffith Taylor", "Carl Ritter", "Ptolemy", "Ratzel"], 0, "Griffith Taylor's middle path."),
+  mcq("c12-hum-ch1", 2, "Naturalisation of humans describes:", ["Humans modifying nature", "Primitive humans adapting entirely to nature", "Use of GIS", "Colonial plantation"], 1, "Early people were shaped by nature (e.g., Bushman, Eskimo)."),
+  mcq("c12-hum-ch1", 2, "The quantitative revolution of the 1950s–60s led to which approach?", ["Regional description", "Spatial organisation", "Exploration", "Radical"], 1, "It emphasised models and statistics."),
+  mcq("c12-hum-ch1", 1, "Human geography is a branch of:", ["Only natural science", "A discipline linking physical and human worlds", "Only economics", "Only history"], 1, "It integrates the natural and human."),
+  ar("c12-hum-ch1", 2, "Technology has reduced the control of nature over humans.", "Humans can irrigate deserts and build homes in cold regions.", 0, "Both true; R illustrates how technology expands choices."),
+  ar("c12-hum-ch1", 3, "Neo-determinism accepts both determinism and possibilism fully.", "It describes a conditional path, like a traffic signal with 'stop and go'.", 3, "A is false: it is a middle way that rejects extremes. R is true."),
+  cs("c12-hum-ch1", 3, "Farmers in a dry region build tube-wells and grow rice using canal water, while tribes in a nearby rainforest still gather forest produce.", "Which concept best fits the farmers' behaviour?", ["Environmental determinism", "Possibilism", "Naturalisation", "Barter economy"], 1, "Humans modify the environment to suit their needs."),
+  // Ch2
+  mcq("c12-hum-ch2", 1, "Arithmetic density is:", ["Population ÷ net cultivated area", "Population ÷ total area", "Agricultural population ÷ area", "Births − deaths"], 1, "Total population per km²."),
+  mcq("c12-hum-ch2", 1, "Which stage of the demographic transition has high birth AND high death rates?", ["Stage 1", "Stage 2", "Stage 3", "Stage 4"], 0, "Stage 1: slow growth."),
+  mcq("c12-hum-ch2", 2, "Rapid population growth occurs in stage 2 because:", ["Birth rate falls fast", "Death rate falls while birth rate stays high", "Migration rises", "Both rates are high"], 1, "Medical advances cut mortality first."),
+  mcq("c12-hum-ch2", 2, "Which is a PUSH factor for migration?", ["Better jobs elsewhere", "Unemployment at origin", "Good schools at destination", "Safety at destination"], 1, "Push factors operate at the place of origin."),
+  mcq("c12-hum-ch2", 2, "Population change = natural change + ?", ["Births", "Net migration", "Density", "Sex ratio"], 1, "Natural increase + net migration = actual change."),
+  ar("c12-hum-ch2", 2, "River valleys and plains are densely populated.", "Flat land, fertile soil and water support agriculture.", 0, "Both true; R explains A."),
+  ar("c12-hum-ch2", 3, "Physiological density is a better measure of pressure on land than arithmetic density.", "It relates people to net cultivated land, not the total area.", 0, "Both true: a desert nation may have low arithmetic but high physiological density."),
+  cs("c12-hum-ch2", 3, "A country has 120 million people on 600,000 km² with 200,000 km² net cultivated area.", "Arithmetic and physiological densities are:", ["200 and 600 per km²", "600 and 200 per km²", "120 and 200", "200 and 200"], 0, "120 million ÷ 600,000 = 200; 120 million ÷ 200,000 = 600."),
+  // Ch3
+  mcq("c12-hum-ch3", 1, "The idea of human development was pioneered by:", ["Adam Smith", "Mahbub ul Haq and Amartya Sen", "Malthus", "Keynes"], 1, "Haq and Sen."),
+  mcq("c12-hum-ch3", 1, "HDI is published by:", ["World Bank", "UNDP", "IMF", "WTO"], 1, "UNDP Human Development Report."),
+  mcq("c12-hum-ch3", 1, "Which is NOT one of the three HDI dimensions?", ["Health", "Education", "Standard of living", "Political freedom"], 3, "HDI includes health, education, income."),
+  mcq("c12-hum-ch3", 2, "'Very high' human development means HDI of at least:", ["0.550", "0.700", "0.800", "0.900"], 2, "≥ 0.800."),
+  mcq("c12-hum-ch3", 2, "Equity as a pillar of human development means:", ["Equal access to opportunities", "Using only renewable resources", "Maximum output", "Voting rights only"], 0, "Equal access for all."),
+  ar("c12-hum-ch3", 2, "Economic growth alone does not ensure human development.", "Benefits of growth may not reach education and health.", 0, "Both true."),
+  ar("c12-hum-ch3", 3, "Kerala has a high HDI despite modest per-capita income.", "Public investment in health and education improves capabilities.", 0, "Both true; the capability approach."),
+  cs("c12-hum-ch3", 3, "Country X has high GNI but low literacy and life expectancy; Country Y has lower GNI but high literacy and life expectancy.", "On HDI:", ["X must rank higher", "Y may rank higher", "They must be equal", "HDI ignores literacy"], 1, "HDI weighs health and education too."),
+  // Ch4
+  mcq("c12-hum-ch4", 1, "Jhum cultivation is practised in:", ["Punjab", "North-east India", "Kerala", "Gujarat"], 1, "Slash-and-burn farming in NE India."),
+  mcq("c12-hum-ch4", 1, "Seasonal movement of herders between plains and mountains is:", ["Nomadism", "Transhumance", "Plantation", "Ranching"], 1, "Gujjar and Bakarwal examples."),
+  mcq("c12-hum-ch4", 2, "A feature of plantation agriculture is:", ["Small plots", "Single cash crop on large estates", "Subsistence output", "No capital"], 1, "Monocrop, capital-intensive."),
+  mcq("c12-hum-ch4", 2, "Milpa is shifting cultivation in:", ["Central America and Mexico", "Indonesia", "Africa", "India"], 0, "Ladang is Indonesia, jhum is India."),
+  mcq("c12-hum-ch4", 1, "Intensive subsistence agriculture is dominant in:", ["Monsoon Asia", "Prairies", "Sahara", "Antarctica"], 0, "Rice-farming regions of monsoon Asia."),
+  ar("c12-hum-ch4", 2, "Shifting cultivation is unsustainable under high population pressure.", "Fallow periods become too short for soil recovery.", 0, "Both true."),
+  ar("c12-hum-ch4", 3, "Commercial grain farming is extensive and highly mechanised.", "Farms are large and population density is low.", 0, "Both true; R explains A."),
+  cs("c12-hum-ch4", 3, "A farm of 500 ha grows only tea, has its own factory and exports through a port; labour is migrant.", "This is:", ["Subsistence farm", "Plantation", "Mixed farm", "Market garden"], 1, "Single crop, estate, on-site processing, export."),
+  // Ch5
+  mcq("c12-hum-ch5", 1, "Industries that use agricultural products as raw materials are:", ["Mineral-based", "Agro-based", "Chemical", "Footloose"], 1, "E.g., sugar, textiles, tea."),
+  mcq("c12-hum-ch5", 1, "Weber's theory is about:", ["Population", "Industrial location at least transport cost", "Urban growth", "Agricultural land use"], 1, "It finds the minimum-cost point."),
+  mcq("c12-hum-ch5", 2, "Which industry is typically located near iron ore and coal?", ["Iron and steel", "Bakery", "Software", "Newspaper"], 0, "Weight-losing raw materials."),
+  mcq("c12-hum-ch5", 2, "A footloose industry is:", ["Bound to raw material", "Not tied to raw material/location", "State-owned only", "Cottage industry"], 1, "E.g., IT and electronics."),
+  mcq("c12-hum-ch5", 1, "A jointly owned industry by government and private is:", ["Public", "Joint sector", "Cooperative", "Cottage"], 1, "Joint sector."),
+  ar("c12-hum-ch5", 2, "Sugar mills are located near sugarcane fields.", "Sugarcane loses weight and sucrose on transport.", 0, "Both true."),
+  ar("c12-hum-ch5", 3, "Cotton textile industry earlier concentrated in Mumbai.", "Mumbai had a humid climate, port, and capital.", 0, "Both true; those factors made it a hub."),
+  cs("c12-hum-ch5", 3, "An industry takes 4 tonnes of ore and 2 tonnes of coal to make 1 tonne of steel; both inputs are lost in weight.", "It will locate:", ["At the market", "Near raw material sources", "At a port only", "Anywhere"], 1, "Strong weight loss pulls it to inputs."),
+  // Ch6
+  mcq("c12-hum-ch6", 1, "Which is a tertiary activity?", ["Mining", "Banking", "Fishing", "Steel making"], 1, "Services."),
+  mcq("c12-hum-ch6", 1, "BPO belongs to which category?", ["Primary", "Quaternary", "Secondary", "None"], 1, "Knowledge/information-based services."),
+  mcq("c12-hum-ch6", 2, "Quinary activities include:", ["Farming", "Top-level decision making", "Retail", "Transport"], 1, "Senior executives and policy makers."),
+  mcq("c12-hum-ch6", 2, "Eco-tourism promotes:", ["Mass destruction", "Responsible travel to natural areas", "Only shopping", "Mining"], 1, "Sustainable tourism."),
+  mcq("c12-hum-ch6", 1, "The wholesale and retail trade comes under:", ["Primary", "Tertiary", "Quaternary", "Quinary"], 1, "Trade is a tertiary activity."),
+  ar("c12-hum-ch6", 2, "The share of tertiary employment rises as economies develop.", "Higher incomes increase demand for services.", 0, "Both true."),
+  ar("c12-hum-ch6", 3, "Quaternary activities need skilled labour.", "They involve research, IT and data processing.", 0, "Both true."),
+  cs("c12-hum-ch6", 3, "A company in Bengaluru analyses patient data for a hospital in Germany.", "This is a:", ["Primary activity", "Secondary activity", "Quaternary activity", "Subsistence activity"], 2, "Information processing outsourced."),
+  // Ch7
+  mcq("c12-hum-ch7", 1, "The longest railway line of the world is:", ["Trans-Canadian", "Trans-Siberian", "Australian Trans-Continental", "Orient Express"], 1, "Trans-Siberian."),
+  mcq("c12-hum-ch7", 1, "The Suez Canal was opened in:", ["1869", "1914", "1950", "1800"], 0, "1869."),
+  mcq("c12-hum-ch7", 1, "The Panama Canal links:", ["Atlantic and Pacific", "Red Sea and Mediterranean", "Indian and Pacific", "Black and Caspian"], 0, "Opened in 1914."),
+  mcq("c12-hum-ch7", 2, "The busiest sea route of the world is:", ["Cape route", "North Atlantic route", "Northern Sea route", "Indian Ocean route"], 1, "Between Europe and North America."),
+  mcq("c12-hum-ch7", 2, "Which transport is best for cheap bulk liquids like oil?", ["Air", "Pipeline", "Road", "Cycle"], 1, "Pipelines."),
+  ar("c12-hum-ch7", 2, "Air transport is used for perishable high-value goods.", "It is the fastest mode, though costly.", 0, "Both true."),
+  ar("c12-hum-ch7", 3, "Suez canal shortens the Europe–India route.", "Ships need not go around Africa.", 0, "Both true."),
+  cs("c12-hum-ch7", 3, "A ship from Mumbai to Liverpool uses a canal instead of going via the Cape of Good Hope.", "The canal is:", ["Panama", "Suez", "Kiel", "Welland"], 1, "Suez links the Red Sea and the Mediterranean."),
+  // Ch8
+  mcq("c12-hum-ch8", 1, "WTO was formed in:", ["1945", "1948", "1995", "2005"], 2, "1 Jan 1995."),
+  mcq("c12-hum-ch8", 1, "WTO headquarters is at:", ["New York", "Geneva", "Paris", "Brussels"], 1, "Geneva."),
+  mcq("c12-hum-ch8", 1, "WTO replaced:", ["GATT", "IMF", "UNCTAD", "OPEC"], 0, "General Agreement on Tariffs and Trade."),
+  mcq("c12-hum-ch8", 2, "Balance of trade is favourable when:", ["Imports > exports", "Exports > imports", "Both equal zero", "Tariffs are zero"], 1, "Surplus."),
+  mcq("c12-hum-ch8", 2, "Dumping means:", ["Selling goods abroad below cost", "Exporting waste", "Buying goods cheaply", "Smuggling"], 0, "Selling below cost to capture markets."),
+  ar("c12-hum-ch8", 2, "Countries trade with each other.", "Resources and skills are unevenly distributed.", 0, "Both true."),
+  ar("c12-hum-ch8", 3, "ASEAN is a regional trading bloc.", "It was formed by countries of South-East Asia.", 0, "Both true."),
+  cs("c12-hum-ch8", 3, "In a year, a country exports goods worth $90 billion and imports worth $110 billion.", "The balance of trade is:", ["$20 billion surplus", "$20 billion deficit", "Zero", "$200 billion"], 1, "Imports exceed exports: deficit."),
+];

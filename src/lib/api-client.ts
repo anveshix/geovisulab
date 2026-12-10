@@ -166,7 +166,7 @@ export type QuizDraft = Partial<Omit<QuizRow, "id" | "createdAt">> & { title: st
  * "demo-account", role to "student", classGrade to "11" and schoolName to a generic value, and assigns
  * `id` and `createdAt` itself. The type says so rather than forcing callers to invent values.
  */
-export type RegisterInput = Partial<Omit<UserRow, "id" | "createdAt">> & { email: string };
+export type RegisterInput = Partial<Omit<UserRow, "id" | "createdAt">> & { email: string; password: string; inviteCode?: string };
 
 export interface QuizAttemptInput {
   quizId: string;
@@ -194,21 +194,17 @@ export interface BootstrapPayload extends Json {
 export const api = {
   health: () => request<Json & { ok: boolean; storage: string }>("/api/health"),
 
-  bootstrap: (userId: string, signal?: AbortSignal) =>
-    request<BootstrapPayload>("/api/bootstrap", { query: { userId }, signal }),
+  bootstrap: (_userId: string, signal?: AbortSignal) => request<BootstrapPayload>("/api/bootstrap", { signal }),
 
-  login: (email: string) =>
-    request<Json & { user: UserRow }>("/api/auth", {
-      body: { action: "login", email },
-      idempotencyKey: `login_${email.toLowerCase().trim()}`,
-    }),
+  me: () => request<Json & { user: UserRow; demoLogin: boolean }>("/api/auth"),
+  logout: () => request<Json>("/api/auth", { body: { action: "logout" } }),
+
+  login: (email: string, password?: string) =>
+    request<Json & { user: UserRow }>("/api/auth", { body: { action: "login", email, password } }),
 
   register: (user: RegisterInput) =>
     request<Json & { user: UserRow; reused?: boolean }>("/api/auth", {
       body: { action: "register", ...user },
-      // Keyed on the email, not on Date.now(): registering the same address twice must replay the
-      // first result rather than create a second account.
-      idempotencyKey: `reg_${String(user.email).toLowerCase().trim()}`,
     }),
 
   curriculum: (classGrade: string) =>
@@ -285,7 +281,7 @@ export const api = {
 
   recordAttempt: (userId: string, attempt: QuizAttemptInput) =>
     request<Json & { attempt: QuizAttemptRow }>(`/api/quizzes/${encodeURIComponent(attempt.quizId)}/attempt`, {
-      body: { userId, score: attempt.score, maxScore: attempt.maxScore, answers: attempt.answers, timeSpentSeconds: attempt.timeSpentSeconds },
+      body: { answers: attempt.answers, timeSpentSeconds: attempt.timeSpentSeconds },
       idempotencyKey: `attempt_${attempt.quizId}_${userId}_${Date.now()}`,
     }),
 

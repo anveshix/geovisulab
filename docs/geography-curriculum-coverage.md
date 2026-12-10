@@ -1,3 +1,5 @@
+> **Superseded.** The "100% / Complete" figures below only counted that a chapter *exists* in the registry. They are not a measure of teaching quality. The measured, regenerated report is [`CHAPTER_COVERAGE.md`](./CHAPTER_COVERAGE.md) (`npm run coverage`): it scores each chapter on concept explanations, deep-dives, question bank, lesson capsule and interactive visual. The old claims are kept below for history only.
+
 # CBSE Geography Curriculum Coverage Report
 **Subject Code:** 029  
 **Session:** 2026–27  

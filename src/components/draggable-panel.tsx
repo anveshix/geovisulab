@@ -149,7 +149,7 @@ export default function DraggablePanel({
         </div>
 
         {(position.x !== initialX || position.y !== initialY) && (
-          <button
+          <button aria-label="Reset position"
             onClick={resetPosition}
             className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
             title="Reset position"

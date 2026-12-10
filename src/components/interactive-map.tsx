@@ -77,6 +77,7 @@ export default function InteractiveMap({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const layerGroupsRef = useRef<{ [key: string]: any }>({});
+  const [tilesBlocked, setTilesBlocked] = useState(false);
   const [basemap, setBasemap] = useState<"dark" | "topo" | "satellite">("dark");
   const [cursorCoords, setCursorCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -194,6 +195,14 @@ export default function InteractiveMap({
         maxZoom: 19,
       }).addTo(map);
       tileLayerRef.current = baseTile;
+      let tileFails = 0;
+      baseTile.on("tileload", () => {
+        tileFails = 0;
+        setTilesBlocked(false);
+      });
+      baseTile.on("tileerror", () => {
+        if (++tileFails >= 4) setTilesBlocked(true);
+      });
 
       // Create Layer Groups
       layerGroupsRef.current = {
@@ -761,6 +770,12 @@ export default function InteractiveMap({
           isPinDroppingMode ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing"
         }`}
       />
+
+      {tilesBlocked && (
+        <div role="alert" data-testid="tiles-blocked" className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000] max-w-sm text-center text-xs bg-amber-900/90 text-amber-100 border border-amber-600 rounded-xl px-3 py-2">
+          Map tiles can&apos;t load (network or school firewall may be blocking them). Overlays still work; try another basemap or network.
+        </div>
+      )}
 
       {/* Pin Dropping Mode Banner */}
       {isPinDroppingMode && (

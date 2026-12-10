@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
-import { withIdempotency } from "@/lib/idempotency";
+import { requireUser } from "@/lib/auth"; import { withIdempotency } from "@/lib/idempotency";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +13,13 @@ export const dynamic = "force-dynamic";
  */
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
   return withIdempotency(
     req,
     {
+      userId: auth.user.id,
       scope: "update_annotation",
-      fallbackKey: () => `update_annot_${id}`,
     },
     async (body) => {
       try {
@@ -26,6 +28,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
           return NextResponse.json({ success: false, error: "Annotation not found" }, { status: 404 });
         }
 
+        if (existing.userId !== auth.user.id) {
+          return NextResponse.json({ success: false, error: "Not your annotation" }, { status: 403 });
+        }
         const updated = await store.updateAnnotation(id, {
           title: body?.title ?? existing.title,
           description: body?.description ?? existing.description,
@@ -48,9 +53,15 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   );
 }
 
-export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
   try {
+    const existing = await store.findAnnotation(id);
+    if (existing && existing.userId !== auth.user.id) {
+      return NextResponse.json({ success: false, error: "Not your annotation" }, { status: 403 });
+    }
     const deleted = await store.deleteAnnotation(id);
     if (!deleted) {
       return NextResponse.json({ success: false, error: "Annotation not found" }, { status: 404 });

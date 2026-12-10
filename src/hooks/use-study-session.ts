@@ -67,7 +67,7 @@ export interface StudySession {
   /** Set when the bootstrap trip failed, so the UI can say so instead of showing an empty app. */
   bootstrapError: string | null;
   reload: () => Promise<void>;
-  switchUser: (email: string) => Promise<void>;
+  switchUser: (email: string, password?: string) => Promise<void>;
   registerUser: (input: RegisterInput) => Promise<void>;
   updateProgress: (topicId: string, status: ProgressStatus, notes?: string) => Promise<void>;
   saveAnnotation: (draft: AnnotationDraft) => Promise<void>;
@@ -158,6 +158,14 @@ export function useStudySession(options: StudySessionOptions): StudySession {
     const controller = new AbortController();
     void (async () => {
       try {
+        // Establish a server session first: reuse the cookie, else fall back to the demo profile (when allowed).
+        try {
+          const me = await api.me();
+          if (me.user && me.user.id !== currentUser.id) setCurrentUser(me.user);
+        } catch (e) {
+          if ((e as Error)?.name === "AbortError") return;
+          await api.login(DEMO_ACCOUNTS[0].email);
+        }
         const data = await api.bootstrap(currentUser.id, controller.signal);
         setAnnotations(Array.isArray(data.annotations) ? data.annotations : []);
         setQuizzes(Array.isArray(data.quizzes) ? data.quizzes : []);
@@ -179,9 +187,9 @@ export function useStudySession(options: StudySessionOptions): StudySession {
   }, [currentUser.id]);
 
   const switchUser = useCallback(
-    async (email: string) => {
+    async (email: string, password?: string) => {
       try {
-        const data = await api.login(email);
+        const data = await api.login(email, password);
         if (data.user) {
           setCurrentUser(data.user);
           // Clear the outgoing user's data immediately: otherwise their notes stay on the map for the
@@ -215,7 +223,7 @@ export function useStudySession(options: StudySessionOptions): StudySession {
           setIsBooting(true);
           setBootstrapError(null);
           await reload(data.user);
-          toast.show(data.reused ? `Welcome back, ${data.user.name}` : `Account created for ${data.user.name}`);
+          toast.show(`Account created for ${data.user.name}`);
         }
       } catch (err) {
         toast.show(describeError(err, "Could not create the account"));

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { store } from "@/db/store";
-import { withIdempotency } from "@/lib/idempotency";
+import { requireUser } from "@/lib/auth"; import { withIdempotency } from "@/lib/idempotency";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,9 @@ const VALID_STATUS = new Set(["not_started", "in_progress", "mastered"]);
 
 /** `GET /api/study-progress?userId=...` — topic mastery rows. */
 export async function GET(req: Request) {
-  const userId = new URL(req.url).searchParams.get("userId");
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   try {
     const progress = await store.listProgress(userId);
     return NextResponse.json({ success: true, total: progress.length, progress });
@@ -25,18 +27,22 @@ export async function GET(req: Request) {
  * file adapter's upsert path.
  */
 export async function POST(req: Request) {
+  const auth = await requireUser(req);
+  if (auth.res) return auth.res;
+  const userId = auth.user.id;
   return withIdempotency(
     req,
     {
+      userId,
       scope: "study_progress",
       fallbackKey: (body) =>
-        body?.userId && body?.syllabusTopicId ? `${body.userId}:${body.syllabusTopicId}:${body.status}` : null,
+        body?.syllabusTopicId ? `${userId}:${body.syllabusTopicId}:${body.status}` : null,
     },
     async (body) => {
       try {
         const status = String(body?.status ?? "not_started");
-        if (!body?.userId || !body?.syllabusTopicId) {
-          return NextResponse.json({ success: false, error: "userId and syllabusTopicId are required" }, { status: 400 });
+        if (!body?.syllabusTopicId) {
+          return NextResponse.json({ success: false, error: "syllabusTopicId is required" }, { status: 400 });
         }
         if (!VALID_STATUS.has(status)) {
           return NextResponse.json(
@@ -46,7 +52,7 @@ export async function POST(req: Request) {
         }
         const confidence = Number(body.confidence ?? 3);
         const row = await store.upsertProgress({
-          userId: String(body.userId),
+          userId,
           syllabusTopicId: String(body.syllabusTopicId),
           classGrade: String(body.classGrade ?? "11"),
           status,

@@ -133,6 +133,40 @@ export const quizAttempts = pgTable(
   ]
 );
 
+export const classes = pgTable(
+  "classes",
+  {
+    id: text("id").primaryKey(),
+    teacherId: text("teacher_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    code: text("code").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("classes_code_unique_idx").on(table.code), index("classes_teacher_idx").on(table.teacherId)]
+);
+
+export const classMembers = pgTable(
+  "class_members",
+  {
+    classId: text("class_id").notNull().references(() => classes.id, { onDelete: "cascade" }),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    joinedAt: timestamp("joined_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("class_members_unique_idx").on(table.classId, table.userId), index("class_members_user_idx").on(table.userId)]
+);
+
+export const classAssignments = pgTable(
+  "class_assignments",
+  {
+    id: text("id").primaryKey(),
+    classId: text("class_id").notNull().references(() => classes.id, { onDelete: "cascade" }),
+    quizId: text("quiz_id").notNull().references(() => customQuizzes.id, { onDelete: "cascade" }),
+    dueAt: timestamp("due_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("class_assignments_unique_idx").on(table.classId, table.quizId)]
+);
+
 export const idempotencyKeys = pgTable(
   "idempotency_keys",
   {

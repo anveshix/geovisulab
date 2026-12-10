@@ -54,9 +54,9 @@ async function generateBundle() {
 window.GEOVISULAB_DATA = ${JSON.stringify(data, null, 2)};
 `;
 
-  const outputPath = path.join(root, "resources.js");
+  const outputPath = path.join(root, "legacy", "resources.js");
   fs.writeFileSync(outputPath, outputJs, "utf8");
-  console.log(`[build:data] Written ${Buffer.byteLength(outputJs)} bytes to resources.js`);
+  console.log(`[build:data] Written ${Buffer.byteLength(outputJs)} bytes to legacy/resources.js`);
 }
 
 generateBundle().catch((err) => {
