@@ -21,7 +21,10 @@ import {
   Sun,
   Ruler,
   Compass,
+  Bot,
   Users,
+  Wind,
+  FileText,
 } from "lucide-react";
 
 interface NavbarProps {
@@ -40,6 +43,13 @@ interface NavbarProps {
   onOpenHeatBudget: () => void;
   onOpenPracticalLab: () => void;
   onOpenMapPractice: () => void;
+  onOpenTinyCharts?: () => void;
+  onOpenAiCopilot?: () => void;
+  onOpenLandforms?: () => void;
+  onOpenDemographics?: () => void;
+  onOpenMonsoon?: () => void;
+  onOpenBoardVault?: () => void;
+  onOpenToposheet?: () => void;
   activeAnnotationCount: number;
   isPinDroppingMode: boolean;
   onTogglePinDropping: () => void;
@@ -65,6 +75,13 @@ export default function Navbar({
   onOpenHeatBudget,
   onOpenPracticalLab,
   onOpenMapPractice,
+  onOpenTinyCharts,
+  onOpenAiCopilot,
+  onOpenLandforms,
+  onOpenDemographics,
+  onOpenMonsoon,
+  onOpenBoardVault,
+  onOpenToposheet,
   activeAnnotationCount,
   isPinDroppingMode,
   onTogglePinDropping,
@@ -186,10 +203,88 @@ export default function Navbar({
           <Ruler className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden md:inline">{lang === "hi" ? "प्रयोगात्मक लैब" : "Practical Lab"}</span>
         </button>
+
+        {onOpenLandforms && (
+          <button
+            onClick={onOpenLandforms}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Landforms & Geomorphic Cycle Lab (Davisian Erosion, Fluvial, Glacial, Karst, Aeolian)"
+          >
+            <Mountain className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "भूरूप" : "Landforms"}</span>
+          </button>
+        )}
+
+        {onOpenDemographics && (
+          <button
+            onClick={onOpenDemographics}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Demographic Transition Model & Population Pyramids (Class 12 Ch 2)"
+          >
+            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "जनांकिकी" : "Demographics"}</span>
+          </button>
+        )}
+
+        {onOpenMonsoon && (
+          <button
+            onClick={onOpenMonsoon}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Indian Monsoon Mechanism & Jet Streams Lab (Class 11 India Ch 4)"
+          >
+            <Wind className="w-3.5 h-3.5 text-sky-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "मानसून" : "Monsoon"}</span>
+          </button>
+        )}
+
+        {onOpenToposheet && (
+          <button
+            onClick={onOpenToposheet}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-500/15 border border-emerald-500/30 transition"
+            title="Survey of India 1:50,000 Toposheet Master Sandbox (Contours, Profiles, Grid Ref, Intervisibility)"
+          >
+            <Map className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "टोपोशीट" : "Toposheet"}</span>
+          </button>
+        )}
+
+        {onOpenBoardVault && (
+          <button
+            onClick={onOpenBoardVault}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-slate-800 transition"
+            title="CBSE Board Solved Questions & Official Marking Keys (Subject Code 029)"
+          >
+            <FileText className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "प्रश्न कोष" : "Board Vault"}</span>
+          </button>
+        )}
+
+        {onOpenTinyCharts && (
+          <button
+            onClick={onOpenTinyCharts}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-amber-500/15 border border-amber-500/30 transition"
+            title="TinyCharts Hand-Drawn Isometric Geography Visuals (Hydrological Cycle, Earth Shells, Heat Budget)"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "आइसोमेट्रिक" : "TinyCharts"}</span>
+          </button>
+        )}
       </div>
 
-      {/* Right: Map Practice, Language, Zen & Profile */}
+      {/* Right: GuruGeo AI Copilot, Map Practice, Language, Zen & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* GuruGeo AI Copilot Button */}
+        {onOpenAiCopilot && (
+          <button
+            onClick={onOpenAiCopilot}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition shadow-md shadow-purple-900/30"
+            title="GuruGeo AI - 20-Year CBSE Geography PGT Copilot & Marking Evaluator"
+          >
+            <Bot className="w-4 h-4 animate-bounce" />
+            <span className="hidden sm:inline">GuruGeo AI</span>
+          </button>
+        )}
+
         {/* CBSE Map Practice Engine Button */}
         <button aria-label="Prescribed CBSE Board Map Practice Engine"
           onClick={onOpenMapPractice}

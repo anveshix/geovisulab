@@ -13,6 +13,8 @@
     "test:watch": "vitest",
     "verify:legacy": "node scripts/verify-curriculum-system.ts",
     "build:data": "tsx scripts/generate-resources-bundle.mjs",
+    "tinycharts:build": "bun scripts/build-tinycharts-visuals.mjs",
+    "tinycharts:new": "bun tinycharts/build/new.mjs",
     "atlas:fetch": "node atlas/scripts/fetch-cliopatria.mjs",
     "atlas:import": "tsx atlas/scripts/import-cliopatria.ts",
     "atlas:validate": "tsx atlas/scripts/validate.ts",

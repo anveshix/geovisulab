@@ -1,0 +1,21 @@
+---
+title: "The Global Hydrological Cycle (वैश्विक जल चक्र)"
+---
+stateDiagram-v2
+  [*] --> ocean
+  ocean: Oceanic Reservoir (97.25% of Earth's water)
+  evaporation: Atmospheric Vapor & Evapotranspiration
+  clouds: Condensation & Cloud Formation
+  precipitation: Orographic & Convective Precipitation
+  runoff: Surface Runoff & River Drainage
+  groundwater: Sub-surface Infiltration & Aquifers
+  state storage <<choice>>
+  ocean --> evaporation: solar insolation
+  evaporation --> clouds: adiabatic cooling
+  clouds --> precipitation: droplet coalescing [condensation nuclei active]
+  precipitation --> storage: gravity drainage
+  storage --> runoff: [overland flow]
+  storage --> groundwater: [permeable strata]
+  runoff --> ocean: discharge to sea
+  groundwater --> ocean: baseflow seepage
+  clouds --> evaporation: cloud dispersal

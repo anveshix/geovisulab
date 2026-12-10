@@ -21,6 +21,13 @@ import ExamTipsModal from "@/components/exam-tips-modal";
 import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simulator";
 import InsolationHeatBudgetSimulator from "@/components/visual-labs/insolation-heat-budget-simulator";
 import PracticalGeographyLab from "@/components/visual-labs/practical-geography-lab";
+import ToposheetMasterSandbox from "@/components/visual-labs/toposheet-master-sandbox";
+import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
+import LandformEvolutionLab from "@/components/visual-labs/landform-evolution-lab";
+import DemographicTransitionLab from "@/components/visual-labs/demographic-transition-lab";
+import MonsoonCirculationLab from "@/components/visual-labs/monsoon-circulation-lab";
+import AiGeographyCopilot from "@/components/ai-geography-copilot";
+import BoardExamVaultModal from "@/components/board-exam-vault-modal";
 import CbseMapPracticeEngine from "@/components/map-practice/cbse-map-practice-engine";
 import NcertConceptModal from "@/components/ncert-concept-modal";
 import CharacteristicDeepDiveModal from "@/components/characteristic-deep-dive-modal";
@@ -104,6 +111,13 @@ export default function GeosphereApp() {
   const [isHeatBudgetOpen, setIsHeatBudgetOpen] = useState(false);
   const [isPracticalLabOpen, setIsPracticalLabOpen] = useState(false);
   const [isMapPracticeOpen, setIsMapPracticeOpen] = useState(false);
+  const [isTinyChartsOpen, setIsTinyChartsOpen] = useState(false);
+  const [isAiCopilotOpen, setIsAiCopilotOpen] = useState(false);
+  const [isLandformsOpen, setIsLandformsOpen] = useState(false);
+  const [isDemographicsOpen, setIsDemographicsOpen] = useState(false);
+  const [isMonsoonOpen, setIsMonsoonOpen] = useState(false);
+  const [isBoardVaultOpen, setIsBoardVaultOpen] = useState(false);
+  const [isToposheetOpen, setIsToposheetOpen] = useState(false);
   const [teachTopic, setTeachTopic] = useState<{ id: string; title: string } | null>(null);
 
   // NCERT Key Concept Detailed Modal
@@ -225,6 +239,13 @@ export default function GeosphereApp() {
         onOpenHeatBudget={() => setIsHeatBudgetOpen(true)}
         onOpenPracticalLab={() => setIsPracticalLabOpen(true)}
         onOpenMapPractice={() => setIsMapPracticeOpen(true)}
+        onOpenTinyCharts={() => setIsTinyChartsOpen(true)}
+        onOpenAiCopilot={() => setIsAiCopilotOpen(true)}
+        onOpenLandforms={() => setIsLandformsOpen(true)}
+        onOpenDemographics={() => setIsDemographicsOpen(true)}
+        onOpenMonsoon={() => setIsMonsoonOpen(true)}
+        onOpenBoardVault={() => setIsBoardVaultOpen(true)}
+        onOpenToposheet={() => setIsToposheetOpen(true)}
         activeAnnotationCount={annotations.length}
         isPinDroppingMode={isPinDroppingMode}
         onTogglePinDropping={() => {
@@ -275,6 +296,7 @@ export default function GeosphereApp() {
               else if (type === "heat_budget") setIsHeatBudgetOpen(true);
               else if (type === "practical") setIsPracticalLabOpen(true);
               else if (type === "map_practice") setIsMapPracticeOpen(true);
+              else if (type === "tinycharts") setIsTinyChartsOpen(true);
             }}
             onOpenConceptExplanation={(term) => {
               const explanation = getConceptExplanation(term);
@@ -599,6 +621,72 @@ export default function GeosphereApp() {
               <X className="w-5 h-5" />
             </button>
             <PracticalGeographyLab onClose={() => setIsPracticalLabOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* TinyCharts Isometric Geography Visuals Modal */}
+      {isTinyChartsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-6xl h-[94vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <button
+              onClick={() => setIsTinyChartsOpen(false)}
+              className="absolute top-3 right-3 z-50 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600 transition"
+              title="Close TinyCharts"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <TinyChartsVisualLab onClose={() => setIsTinyChartsOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* GuruGeo AI Copilot & Board Marking Evaluator Modal */}
+      {isAiCopilotOpen && (
+        <div className="fixed inset-0 z-[1200] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-purple-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <AiGeographyCopilot onClose={() => setIsAiCopilotOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* Landforms & Davisian Geomorphic Cycle Evolution Lab Modal */}
+      {isLandformsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <LandformEvolutionLab onClose={() => setIsLandformsOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* Demographic Transition Model & Population Pyramids Lab Modal */}
+      {isDemographicsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <DemographicTransitionLab onClose={() => setIsDemographicsOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* Indian Monsoon Mechanism & Jet Stream Lab Modal */}
+      {isMonsoonOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <MonsoonCirculationLab onClose={() => setIsMonsoonOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* CBSE Board Exam Solved Question Vault Modal */}
+      {isBoardVaultOpen && (
+        <BoardExamVaultModal onClose={() => setIsBoardVaultOpen(false)} lang={lang} />
+      )}
+
+      {/* Survey of India 1:50,000 Toposheet Master Sandbox Modal */}
+      {isToposheetOpen && (
+        <div className="fixed inset-0 z-[1200] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-6xl h-[94vh] bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <ToposheetMasterSandbox onClose={() => setIsToposheetOpen(false)} lang={lang} />
           </div>
         </div>
       )}

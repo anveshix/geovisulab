@@ -1,0 +1,21 @@
+---
+title: "Global Heat Budget of the Earth (पृथ्वी का ऊष्मा बजट - 100 Units)"
+---
+stateDiagram-v2
+  [*] --> incoming_insolation
+  incoming_insolation: 100 Units Incoming Shortwave Solar Radiation
+  albedo_reflection: 35 Units Albedo of Earth Reflected into Space
+  atmosphere_absorption: 14 Units Absorbed directly by Atmosphere
+  surface_absorption: 51 Units Absorbed by Earth's Surface (17 direct + 34 diffuse)
+  terrestrial_emission: 51 Units Terrestrial Longwave Radiation Emitted by Surface
+  atmosphere_reradiation: 48 Units Emitted to Space by Atmosphere (14 solar + 34 terrestrial)
+  space_equilibrium: 100 Units Total Equilibrium Radiated Back to Space
+  incoming_insolation --> albedo_reflection: atmospheric reflection
+  incoming_insolation --> atmosphere_absorption: direct absorption
+  incoming_insolation --> surface_absorption: surface reception
+  surface_absorption --> terrestrial_emission: heat emission
+  terrestrial_emission --> space_equilibrium: direct radiation to space
+  terrestrial_emission --> atmosphere_reradiation: atmospheric heat transfer
+  atmosphere_absorption --> atmosphere_reradiation: atmosphere cooling
+  atmosphere_reradiation --> space_equilibrium: space emission
+  albedo_reflection --> space_equilibrium: instantaneous reflection

@@ -1,0 +1,21 @@
+{
+ "title": "Earth's Internal Shells & Seismic Discontinuities (पृथ्वी की आंतरिक परतें)",
+ "checked": "Every reachable state checked (9 states, 9 with their data, 9 steps). 2 of 3 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 9 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Crust remains at surface",
+   "says": "The continental and oceanic crust sits at the top of the geosphere (0-35 km).",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Outer core liquid barrier for transverse S-waves",
+   "says": "Transverse S-waves cannot traverse the liquid outer core below the Gutenberg boundary at 2900 km.",
+   "path": "Breaks in 6 steps: descend probe, descend probe, descend probe, descend probe, descend probe, descend probe."
+  }
+ ]
+}

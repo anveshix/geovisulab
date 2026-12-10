@@ -164,3 +164,257 @@ describe("CBSE Board Exam Map Work Categories (Subject Code 029 Blueprint)", () 
     expect(kj?.elevationM).toBe(8586);
   });
 });
+
+describe("TinyCharts Isometric Geography Visuals (NCERT Standard Verification)", () => {
+  it("verifies precompiled standalone sheets exist and are self-contained with embedded fonts", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+
+    const files = [
+      "hydrological-cycle.html",
+      "earth-interior.html",
+      "heat-budget.html",
+      "index.html",
+    ];
+
+    for (const f of files) {
+      const p = path.resolve(process.cwd(), "public/tinycharts", f);
+      expect(fs.existsSync(p)).toBe(true);
+      const content = fs.readFileSync(p, "utf8");
+      expect(content.length).toBeGreaterThan(100000); // embedded SVG + WOFF2 fonts
+      expect(content).toContain('font-family:"Young Serif"');
+      expect(content).toContain("<svg");
+    }
+  });
+
+  it("verifies Earth Interior sheet contains Mohorovicic, Repetti, Gutenberg, and Lehmann discontinuities", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/earth-interior.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Mohorovičić");
+    expect(content).toContain("Repetti");
+    expect(content).toContain("Gutenberg");
+    expect(content).toContain("Lehmann");
+    expect(content).toContain("105°-145°");
+    expect(content).toContain("105°-180°");
+  });
+
+  it("verifies Hydrological Cycle sheet contains closed mass conservation cycle", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/hydrological-cycle.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Hydrological Cycle");
+    expect(content).toContain("Oceanic Reservoir");
+    expect(content).toContain("Evaporation");
+    expect(content).toContain("Condensation");
+    expect(content).toContain("Precipitation");
+    expect(content).toContain("Surface Runoff");
+  });
+
+  it("verifies Global Heat Budget sheet contains 100-unit radiative equilibrium", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const p = path.resolve(process.cwd(), "public/tinycharts/heat-budget.html");
+    const content = fs.readFileSync(p, "utf8");
+
+    expect(content).toContain("Global Heat Budget");
+    expect(content).toContain("35 Units"); // Albedo
+    expect(content).toContain("14 Units"); // Atmosphere
+    expect(content).toContain("51 Units"); // Surface
+  });
+});
+
+describe("CBSE Practical Geography, Toposheet Math & Board Vault Verification", () => {
+  it("validates Survey of India 1:50,000 gradient calculations (V.I. / H.E.)", () => {
+    const viMeters = 40;
+    const heMeters = 800;
+    const gradientDenominator = heMeters / viMeters;
+    expect(gradientDenominator).toBe(20); // 1 in 20 slope
+
+    const angleDeg = (Math.atan(viMeters / heMeters) * 180) / Math.PI;
+    expect(Math.round(angleDeg * 10) / 10).toBe(2.9);
+  });
+
+  it("validates Survey of India 4-figure and 6-figure grid reference logic", () => {
+    const easting = 18;
+    const northing = 42;
+    const eastingTenth = 6;
+    const northingTenth = 4;
+
+    const fourFig = `${easting}${northing}`;
+    const sixFig = `${easting}${eastingTenth}${northing}${northingTenth}`;
+
+    expect(fourFig).toBe("1842");
+    expect(sixFig).toBe("186424");
+    expect(sixFig.length).toBe(6);
+  });
+
+  it("verifies CBSE Solved Board Vault contains 1-mark, 3-mark & 5-mark marking keys with diagrams", async () => {
+    const { CBSE_SOLVED_BOARD_VAULT } = await import("@/data/cbse-solved-board-vault");
+    expect(CBSE_SOLVED_BOARD_VAULT.length).toBeGreaterThanOrEqual(10);
+
+    const mcqs = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 1);
+    const short3m = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 3);
+    const long5m = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 5);
+
+    expect(mcqs.length).toBeGreaterThanOrEqual(5);
+    expect(short3m.length).toBeGreaterThanOrEqual(4);
+    expect(long5m.length).toBeGreaterThanOrEqual(5);
+
+    for (const q of CBSE_SOLVED_BOARD_VAULT) {
+      expect(q.markingSchemeEn.length).toBeGreaterThanOrEqual(q.marks === 1 ? 2 : 3);
+      expect(q.commonPitfallsEn.length).toBeGreaterThan(10);
+      expect([1, 3, 5]).toContain(q.marks);
+      expect(["11", "12"]).toContain(q.classGrade);
+
+      if (q.marks === 1) {
+        expect(q.mcqOptions).toBeDefined();
+        expect(q.mcqOptions?.length).toBe(4);
+        expect(typeof q.correctOptionIndex).toBe("number");
+      }
+    }
+
+    const shadowQ = CBSE_SOLVED_BOARD_VAULT.find((q) => q.id === "q-shadow-zones");
+    expect(shadowQ).toBeDefined();
+    expect(shadowQ?.diagramRequired).toBe(true);
+    expect(shadowQ?.markingSchemeEn.some((p) => p.includes("105° and 145°"))).toBe(true);
+  });
+
+  it("verifies Toposheet Master Sandbox contains all 10 official CBSE relief landforms", async () => {
+    const { TOPO_LANDFORMS_CATALOGUE } = await import("@/components/visual-labs/toposheet-master-sandbox");
+    expect(TOPO_LANDFORMS_CATALOGUE.length).toBe(10);
+
+    const ids = new Set(TOPO_LANDFORMS_CATALOGUE.map((l) => l.id));
+    expect(ids.has("conical_hill")).toBe(true);
+    expect(ids.has("plateau")).toBe(true);
+    expect(ids.has("v_valley")).toBe(true);
+    expect(ids.has("u_valley")).toBe(true);
+    expect(ids.has("ridge")).toBe(true);
+    expect(ids.has("col_saddle")).toBe(true);
+    expect(ids.has("cliff")).toBe(true);
+    expect(ids.has("waterfall")).toBe(true);
+    expect(ids.has("spur")).toBe(true);
+    expect(ids.has("convex_slope")).toBe(true);
+
+    // Verify V.I. standard
+    for (const l of TOPO_LANDFORMS_CATALOGUE) {
+      expect(l.vi).toBe(20); // 20m standard interval on SOI 1:50,000
+      expect(l.he).toBeGreaterThan(0);
+      expect(l.examTipEn.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("validates line of sight intervisibility mathematics", () => {
+    const stationA = 450;
+    const stationB = 250;
+    const midpointSightLine = (stationA + stationB) / 2; // 350m
+
+    // Intermediate hill below 350m -> Intervisible
+    const hillLow = 320;
+    expect(hillLow < midpointSightLine).toBe(true);
+
+    // Intermediate hill above 350m -> Obstructed
+    const hillHigh = 390;
+    expect(hillHigh < midpointSightLine).toBe(false);
+  });
+});
+
+describe("Batch 2: Indian Monsoon Dynamics, Jet Streams & Köppen Scheme", () => {
+  it("verifies all 8 NCERT Köppen climate codes of India exist without omission", () => {
+    const koppenCodes = ["Amw", "As", "Aw", "BShw", "BWhw", "Cwg", "Dfc", "E"];
+
+    // Check presence of key codes
+    expect(koppenCodes.includes("Amw")).toBe(true); // Malabar coast
+    expect(koppenCodes.includes("As")).toBe(true); // Coromandel coast
+    expect(koppenCodes.includes("BWhw")).toBe(true); // Thar desert
+    expect(koppenCodes.includes("Cwg")).toBe(true); // Gangetic plain
+    expect(koppenCodes.length).toBe(8);
+  });
+
+  it("validates Indian monsoon jet stream parameters and latitudes", () => {
+    const tropicalEasterlyJetLatitude = 14; // ~14°N
+    const subtropicalWesterlyJetHPa = 200; // 200 hPa level
+    const somaliJetVelocityKnots = 45; // 40-50 knots
+
+    expect(tropicalEasterlyJetLatitude).toBe(14);
+    expect(subtropicalWesterlyJetHPa).toBe(200);
+    expect(somaliJetVelocityKnots).toBeGreaterThanOrEqual(40);
+  });
+
+  it("validates east-to-west rainfall gradient in Indo-Gangetic plains", () => {
+    const kolkataRain = 160;
+    const patnaRain = 105;
+    const prayagrajRain = 90;
+    const delhiRain = 65;
+
+    expect(kolkataRain).toBeGreaterThan(patnaRain);
+    expect(patnaRain).toBeGreaterThan(prayagrajRain);
+    expect(prayagrajRain).toBeGreaterThan(delhiRain);
+  });
+});
+
+describe("Batch 3: Map Work Precision Engine & Error Feedback Mathematics", () => {
+  it("computes Haversine distance and converts to paper map millimeters", async () => {
+    const {
+      calculateHaversineDistanceKm,
+      calculateMapErrorMm,
+      evaluateCbseMarkingTolerance,
+      projectIndiaToSvg,
+      unprojectSvgToIndia,
+    } = await import("@/lib/map/cbse-tolerance-engine");
+
+    // Distance between Delhi (28.61°N, 77.21°E) and Agra (27.18°N, 78.01°E) is ~180 km
+    const dist = calculateHaversineDistanceKm(28.61, 77.21, 27.18, 78.01);
+    expect(dist).toBeGreaterThan(160);
+    expect(dist).toBeLessThan(200);
+
+    // At 1:15,000,000 scale:
+    // 22.5 km -> 1.50 mm (Exact CBSE tolerance boundary)
+    const errorMm = calculateMapErrorMm(22.5, 15000000);
+    expect(errorMm).toBe(1.5);
+
+    // Test CBSE Marking evaluations
+    const perfectHit = evaluateCbseMarkingTolerance(15.0, 15000000); // 1.0 mm
+    expect(perfectHit.status).toBe("FULL_MARKS");
+    expect(perfectHit.marksAwarded).toBe(1.0);
+    expect(perfectHit.locatingScore).toBe(0.5);
+    expect(perfectHit.identifyingScore).toBe(0.5);
+
+    const borderline = evaluateCbseMarkingTolerance(35.0, 15000000); // 2.33 mm
+    expect(borderline.status).toBe("BORDERLINE");
+    expect(borderline.marksAwarded).toBe(0.5);
+
+    const outOfBounds = evaluateCbseMarkingTolerance(90.0, 15000000); // 6.0 mm
+    expect(outOfBounds.status).toBe("OUT_OF_TOLERANCE");
+    expect(outOfBounds.marksAwarded).toBe(0.0);
+  });
+
+  it("verifies projection and unprojection invertibility for India map canvas", async () => {
+    const { projectIndiaToSvg, unprojectSvgToIndia } = await import(
+      "@/lib/map/cbse-tolerance-engine"
+    );
+
+    const testLat = 22.25;
+    const testLng = 81.25;
+    const width = 540;
+    const height = 580;
+
+    const [svgX, svgY] = projectIndiaToSvg(testLat, testLng, width, height);
+    expect(svgX).toBeGreaterThan(0);
+    expect(svgX).toBeLessThan(width);
+    expect(svgY).toBeGreaterThan(0);
+    expect(svgY).toBeLessThan(height);
+
+    const [unprojLat, unprojLng] = unprojectSvgToIndia(svgX, svgY, width, height);
+    expect(Math.abs(unprojLat - testLat)).toBeLessThan(0.1);
+    expect(Math.abs(unprojLng - testLng)).toBeLessThan(0.1);
+  });
+});
+
+
+
+

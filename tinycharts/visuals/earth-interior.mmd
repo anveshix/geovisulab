@@ -1,0 +1,23 @@
+---
+title: "Earth's Internal Shells & Seismic Discontinuities (पृथ्वी की आंतरिक परतें)"
+---
+stateDiagram-v2
+  [*] --> crust
+  crust: Continental & Oceanic Crust (0-35 km)
+  moho: Mohorovičić Discontinuity (Crust-Mantle boundary, ~35 km)
+  asthenosphere: Asthenosphere (Plastic Upper Mantle, 100-400 km)
+  repetti: Repetti Discontinuity (Upper-Lower Mantle, ~700 km)
+  lower_mantle: Lower Mantle Mesosphere (700-2900 km)
+  gutenberg: Gutenberg Discontinuity (Mantle-Core boundary, ~2900 km)
+  outer_core: Outer Core (Liquid Fe-Ni, 2900-5150 km)
+  lehmann: Lehmann Discontinuity (Outer-Inner Core, ~5150 km)
+  inner_core: Inner Core (Solid NIFE Crystalline, 5150-6371 km)
+  crust --> moho: descend probe
+  moho --> asthenosphere: descend probe
+  asthenosphere --> repetti: descend probe
+  repetti --> lower_mantle: descend probe
+  lower_mantle --> gutenberg: descend probe
+  gutenberg --> outer_core: descend probe
+  outer_core --> lehmann: descend probe
+  lehmann --> inner_core: descend probe
+  inner_core --> crust: return to surface

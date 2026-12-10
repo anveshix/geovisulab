@@ -1,0 +1,26 @@
+{
+ "title": "The Global Hydrological Cycle (वैश्विक जल चक्र)",
+ "checked": "Every reachable state checked (6 states, 6 with their data, 8 steps). All 4 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 6 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Continuous water conservation",
+   "says": "The total global volume of water remains constant across atmospheric, oceanic and terrestrial phases.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Precipitation requires prior condensation",
+   "says": "Liquid and solid precipitation cannot occur without water vapor first reaching dew point and condensing.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Runoff and baseflow return to the global ocean",
+   "says": "Both overland river flow and unconfined groundwater seepage eventually discharge into the marine basin.",
+   "path": "Holds on every path."
+  }
+ ]
+}
