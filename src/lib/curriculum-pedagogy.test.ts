@@ -253,15 +253,29 @@ describe("CBSE Practical Geography, Toposheet Math & Board Vault Verification", 
     expect(sixFig.length).toBe(6);
   });
 
-  it("verifies CBSE Solved Board Vault contains 3-mark & 5-mark marking keys with diagrams", async () => {
+  it("verifies CBSE Solved Board Vault contains 1-mark, 3-mark & 5-mark marking keys with diagrams", async () => {
     const { CBSE_SOLVED_BOARD_VAULT } = await import("@/data/cbse-solved-board-vault");
-    expect(CBSE_SOLVED_BOARD_VAULT.length).toBeGreaterThanOrEqual(5);
+    expect(CBSE_SOLVED_BOARD_VAULT.length).toBeGreaterThanOrEqual(10);
+
+    const mcqs = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 1);
+    const short3m = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 3);
+    const long5m = CBSE_SOLVED_BOARD_VAULT.filter((q) => q.marks === 5);
+
+    expect(mcqs.length).toBeGreaterThanOrEqual(5);
+    expect(short3m.length).toBeGreaterThanOrEqual(4);
+    expect(long5m.length).toBeGreaterThanOrEqual(5);
 
     for (const q of CBSE_SOLVED_BOARD_VAULT) {
-      expect(q.markingSchemeEn.length).toBeGreaterThanOrEqual(3);
+      expect(q.markingSchemeEn.length).toBeGreaterThanOrEqual(q.marks === 1 ? 2 : 3);
       expect(q.commonPitfallsEn.length).toBeGreaterThan(10);
       expect([1, 3, 5]).toContain(q.marks);
       expect(["11", "12"]).toContain(q.classGrade);
+
+      if (q.marks === 1) {
+        expect(q.mcqOptions).toBeDefined();
+        expect(q.mcqOptions?.length).toBe(4);
+        expect(typeof q.correctOptionIndex).toBe("number");
+      }
     }
 
     const shadowQ = CBSE_SOLVED_BOARD_VAULT.find((q) => q.id === "q-shadow-zones");

@@ -1,5 +1,5 @@
 // Auto-generated standalone data bundle for GeoVisuLab
-// Generated on 2026-12-10T10:27:38.781Z
+// Generated on 2026-12-10T14:31:20.231Z
 window.GEOVISULAB_DATA = {
   "curriculum": [
     {
@@ -5209,7 +5209,21 @@ window.GEOVISULAB_DATA = {
         "Mariana Trench",
         "Java Trench",
         "East Pacific Rise"
-      ]
+      ],
+      "symbolType": "reserve",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "〰 S-Shaped Divergent Rift Line",
+        "symbolUnicode": "〰",
+        "stateNameEn": "Atlantic Ocean Basin",
+        "stateNameHi": "अटलांटिक महासागर बेसिन",
+        "markingRuleEn": "Ridge must be traced midway between the Americas and Europe/Africa along the oceanic spreading center.",
+        "markingRuleHi": "कटक को अमेरिका और यूरोप/अफ्रीका के ठीक मध्य अटलांटिक बेसिन में खींचा जाना चाहिए।",
+        "commonPitfallsEn": "Shifting the ridge too close to the North American continental shelf.",
+        "commonPitfallsHi": "कटक को अमेरिकी तट के बहुत निकट दर्शाना सामान्य त्रुटि है।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-w-2",
@@ -5230,7 +5244,21 @@ window.GEOVISULAB_DATA = {
         "Mariana Trench",
         "Puerto Rico Trench",
         "Aleutian Trench"
-      ]
+      ],
+      "symbolType": "trench",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "⌒ Crescent Subduction Arc",
+        "symbolUnicode": "⌒",
+        "stateNameEn": "Western Pacific Ocean (near Guam)",
+        "stateNameHi": "पश्चिमी प्रशांत महासागर (गुआम के समीप)",
+        "markingRuleEn": "Trench arc must be marked east of Mariana Islands in the western North Pacific.",
+        "markingRuleHi": "मारियाना द्वीप समूह के पूर्व में प्रशांत महासागर में अर्धचंद्राकार चाप के रूप में अंकित करें।",
+        "commonPitfallsEn": "Confusing with Java Trench in the eastern Indian Ocean.",
+        "commonPitfallsHi": "हिंद महासागर के जावा गर्त के साथ भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-w-3",
@@ -5251,7 +5279,21 @@ window.GEOVISULAB_DATA = {
         "Labrador Current",
         "Canaries Current",
         "Benguela Current"
-      ]
+      ],
+      "symbolType": "current",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "➔ Red Warm Directional Arrow",
+        "symbolUnicode": "➔",
+        "stateNameEn": "Western North Atlantic",
+        "stateNameHi": "पश्चिमी उत्तरी अटलांटिक",
+        "markingRuleEn": "Arrow must point northeastward starting from Florida Strait along eastern US seaboard.",
+        "markingRuleHi": "तीर को फ्लोरिडा जलडमरूमध्य से उत्तर-पूर्व की ओर निर्देशित होना चाहिए।",
+        "commonPitfallsEn": "Reversing current arrow direction southward or confusing with Labrador Current.",
+        "commonPitfallsHi": "तीर की दिशा दक्षिण की ओर उलटी कर देना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-w-4",
@@ -5272,7 +5314,21 @@ window.GEOVISULAB_DATA = {
         "Gulf Stream",
         "Oyashio Current",
         "Falkland Current"
-      ]
+      ],
+      "symbolType": "current",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "➔ Blue Cold Directional Arrow",
+        "symbolUnicode": "➔",
+        "stateNameEn": "North-West Atlantic (near Newfoundland)",
+        "stateNameHi": "उत्तर-पश्चिमी अटलांटिक (न्यूफ़ाउंडलैंड)",
+        "markingRuleEn": "Cold current arrow must flow southward from Baffin Bay and Labrador Sea towards Grand Banks.",
+        "markingRuleHi": "ठंडी धारा का तीर बैफिन खाड़ी से दक्षिण की ओर न्यूफ़ाउंडलैंड की ओर बहना चाहिए।",
+        "commonPitfallsEn": "Placing the current on the Pacific coast (confusing with California or Oyashio current).",
+        "commonPitfallsHi": "प्रशांत तट पर चिन्हित करना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-w-5",
@@ -5293,7 +5349,21 @@ window.GEOVISULAB_DATA = {
         "Equatorial Rainforest (Af)",
         "Hot Desert (BWh)",
         "Taiga (Dfc)"
-      ]
+      ],
+      "symbolType": "reserve",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "■ Shaded Coastal Climate Ribbon",
+        "symbolUnicode": "■",
+        "stateNameEn": "Mediterranean Basin (Southern Europe / North Africa)",
+        "stateNameHi": "भूमध्यसागरीय बेसिन (दक्षिणी यूरोप/उत्तरी अफ्रीका)",
+        "markingRuleEn": "Shade coastal margins surrounding the Mediterranean Sea (30°-45° latitudes).",
+        "markingRuleHi": "भूमध्य सागर के चारों ओर के तटीय क्षेत्रों (30°-45° अक्षांश) को छायांकित करें।",
+        "commonPitfallsEn": "Extending shading too deep into inland Saharan desert.",
+        "commonPitfallsHi": "छायांकन को सहारा मरुस्थल के अंदर तक फैला देना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-1",
@@ -5314,7 +5384,22 @@ window.GEOVISULAB_DATA = {
         "Kanchenjunga",
         "Nanda Devi",
         "Guru Shikhar"
-      ]
+      ],
+      "stateEn": "Ladakh (Karakoram Range)",
+      "symbolType": "peak",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "▲ Solid Triangle Mountain Peak",
+        "symbolUnicode": "▲",
+        "stateNameEn": "Ladakh (Karakoram Range)",
+        "stateNameHi": "लद्दाख (काराकोरम श्रेणी)",
+        "markingRuleEn": "Mark with triangle in Karakoram range north of Indus suture; label 'K2' or 'Godwin Austen'.",
+        "markingRuleHi": "सिंधु स्यूटर के उत्तर में काराकोरम श्रेणी में त्रिभुज बनाकर 'K2' या 'गॉडविन ऑस्टिन' लिखें।",
+        "commonPitfallsEn": "Confusing location with Nanga Parbat or placing in Pir Panjal range.",
+        "commonPitfallsHi": "पीर पंजाल श्रेणी में दर्शाना या नंगा पर्वत से भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-2",
@@ -5335,7 +5420,22 @@ window.GEOVISULAB_DATA = {
         "Mt. K2",
         "Anamudi",
         "Doda Betta"
-      ]
+      ],
+      "stateEn": "Sikkim",
+      "symbolType": "peak",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "▲ Solid Triangle Mountain Peak",
+        "symbolUnicode": "▲",
+        "stateNameEn": "Sikkim (Western Border)",
+        "stateNameHi": "सिक्किम (पश्चिमी सीमा)",
+        "markingRuleEn": "Mark peak on the western border crest of Sikkim adjacent to Nepal.",
+        "markingRuleHi": "सिक्किम की पश्चिमी सीमा पर नेपाल से सटे भाग पर त्रिभुज बनाएं।",
+        "commonPitfallsEn": "Placing the peak inside Bhutan or Arunachal Pradesh.",
+        "commonPitfallsHi": "भूटान या अरुणाचल प्रदेश में चिन्हित करना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-3",
@@ -5356,7 +5456,22 @@ window.GEOVISULAB_DATA = {
         "Doda Betta",
         "Mahendragiri",
         "Guru Shikhar"
-      ]
+      ],
+      "stateEn": "Kerala",
+      "symbolType": "peak",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "▲ Solid Triangle Mountain Peak",
+        "symbolUnicode": "▲",
+        "stateNameEn": "Kerala (Idukki District)",
+        "stateNameHi": "केरल (इडुक्की जिला)",
+        "markingRuleEn": "Mark at Anaimalai Hills nodal junction in central Kerala.",
+        "markingRuleHi": "मध्य केरल में अनाईमलाई पहाड़ियों के संगम स्थल पर त्रिभुज बनाएं।",
+        "commonPitfallsEn": "Confusing with Doda Betta (which is in Nilgiris, Tamil Nadu).",
+        "commonPitfallsHi": "दोदाबेट्टा (नीलगिरि, तमिलनाडु) के साथ भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-4",
@@ -5377,7 +5492,22 @@ window.GEOVISULAB_DATA = {
         "Tapi",
         "Godavari",
         "Mahanadi"
-      ]
+      ],
+      "stateEn": "Madhya Pradesh / Gujarat",
+      "symbolType": "river",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "〰 Blue Flow Line Westward",
+        "symbolUnicode": "〰",
+        "stateNameEn": "Madhya Pradesh to Gulf of Khambhat",
+        "stateNameHi": "मध्य प्रदेश से खंभात की खाड़ी तक",
+        "markingRuleEn": "Trace line between Vindhya (north) and Satpura (south) terminating at Gulf of Khambhat.",
+        "markingRuleHi": "विंध्य और सतपुड़ा के बीच रेखा खींचें जो खंभात की खाड़ी में गिरती है।",
+        "commonPitfallsEn": "Confusing with Tapi River which flows south of the Satpura Range.",
+        "commonPitfallsHi": "तापी नदी के साथ भ्रमित होना जो सतपुड़ा के दक्षिण में बहती है।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-5",
@@ -5398,7 +5528,22 @@ window.GEOVISULAB_DATA = {
         "Wular Lake",
         "Sambhar Lake",
         "Kolleru Lake"
-      ]
+      ],
+      "stateEn": "Odisha",
+      "symbolType": "reserve",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "⬡ Waterbody Lagoon Hatching",
+        "symbolUnicode": "⬡",
+        "stateNameEn": "Odisha Coast",
+        "stateNameHi": "ओडिशा तट",
+        "markingRuleEn": "Mark along coastal indentation south of Mahanadi delta mouth.",
+        "markingRuleHi": "महानदी डेल्टा के दक्षिण में तटीय खांच पर झील अंकित करें।",
+        "commonPitfallsEn": "Placing the lake too far inland or confusing with Pulicat Lake in Andhra Pradesh.",
+        "commonPitfallsHi": "आंध्र प्रदेश की पुलिकट झील के साथ भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxi-i-6",
@@ -5419,7 +5564,22 @@ window.GEOVISULAB_DATA = {
         "Nanda Devi Biosphere",
         "Gulf of Mannar",
         "Sunderbans"
-      ]
+      ],
+      "stateEn": "Tamil Nadu / Kerala / Karnataka",
+      "symbolType": "reserve",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "🌿 Green Boundary Polygon",
+        "symbolUnicode": "🌿",
+        "stateNameEn": "TN-Kerala-Karnataka Tri-junction",
+        "stateNameHi": "तमिलनाडु-केरल-कर्नाटक त्रि-संगम",
+        "markingRuleEn": "Mark at the geographic knot where Western and Eastern Ghats meet.",
+        "markingRuleHi": "पश्चिमी और पूर्वी घाट के मिलन स्थल नीलगिरि गांठ पर अंकित करें।",
+        "commonPitfallsEn": "Placing too far south in Agasthyamalai.",
+        "commonPitfallsHi": "अगस्त्यमलाई में बहुत दक्षिण में दर्शाना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-w-1",
@@ -5440,7 +5600,21 @@ window.GEOVISULAB_DATA = {
         "Trans-Canadian Railway",
         "Australian Trans-Continental",
         "Union Pacific"
-      ]
+      ],
+      "symbolType": "city",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "━ Railroad Track Line with Terminal Dots",
+        "symbolUnicode": "━",
+        "stateNameEn": "Russia (St. Petersburg to Vladivostok)",
+        "stateNameHi": "रूस (सेंट पीटर्सबर्ग से व्लादिवोस्तोक)",
+        "markingRuleEn": "Mark Moscow/St. Petersburg as western terminal and Vladivostok on Sea of Japan as eastern terminal.",
+        "markingRuleHi": "पश्चिम में मॉस्को/सेंट पीटर्सबर्ग और पूर्व में व्लादिवोस्तोक को चिह्नित कर रेखा जोड़ें।",
+        "commonPitfallsEn": "Ending railway line at Irkutsk/Lake Baikal instead of Pacific Ocean coast.",
+        "commonPitfallsHi": "प्रशांत तट के बजाय बैकाल झील पर समाप्त कर देना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-w-2",
@@ -5461,7 +5635,21 @@ window.GEOVISULAB_DATA = {
         "Panama Canal",
         "Kiel Canal",
         "St. Lawrence Seaway"
-      ]
+      ],
+      "symbolType": "canal",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "🚢 Canal Cut Line across Isthmus",
+        "symbolUnicode": "🚢",
+        "stateNameEn": "Egypt (Isthmus of Suez)",
+        "stateNameHi": "मिस्र (स्वेज का स्थलडमरूमध्य)",
+        "markingRuleEn": "Mark thin water cut linking Port Said on Mediterranean to Port Tewfik/Suez on Red Sea.",
+        "markingRuleHi": "पोर्ट सईद (भूमध्य सागर) और पोर्ट स्वेज (लाल सागर) को जोड़ने वाली रेखा बनाएं।",
+        "commonPitfallsEn": "Confusing with Bab-el-Mandeb strait at southern end of Red Sea.",
+        "commonPitfallsHi": "लाल सागर के दक्षिणी मुहाने (बाब-अल-मंदेब) से भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-w-3",
@@ -5482,7 +5670,21 @@ window.GEOVISULAB_DATA = {
         "Suez Canal",
         "Erie Canal",
         "Kiel Canal"
-      ]
+      ],
+      "symbolType": "canal",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "🚢 Lock System Canal across Isthmus",
+        "symbolUnicode": "🚢",
+        "stateNameEn": "Panama (Central America)",
+        "stateNameHi": "पनामा (मध्य अमेरिका)",
+        "markingRuleEn": "Cut across narrow Isthmus of Panama connecting Colon (Caribbean) to Panama City (Pacific).",
+        "markingRuleHi": "कोलोन (कैरेबियन) और पनामा सिटी (प्रशांत) को जोड़ने वाली रेखा खींचें।",
+        "commonPitfallsEn": "Placing canal in Nicaragua or Mexico (Isthmus of Tehuantepec).",
+        "commonPitfallsHi": "निकारागुआ या मेक्सिको में चिन्हित करना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-w-4",
@@ -5503,7 +5705,21 @@ window.GEOVISULAB_DATA = {
         "Pampas",
         "Steppes",
         "Downs"
-      ]
+      ],
+      "symbolType": "reserve",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "🌾 Grain Field Shading Pattern",
+        "symbolUnicode": "🌾",
+        "stateNameEn": "USA & Canada Interior Plains",
+        "stateNameHi": "संयुक्त राज्य अमेरिका और कनाडा के आंतरिक मैदान",
+        "markingRuleEn": "Shade interior temperate grassland zone east of Rocky Mountains in USA and Canadian Prairie provinces.",
+        "markingRuleHi": "रॉकी पर्वत के पूर्व में यूएसए और कनाडा के आंतरिक शीतोष्ण मैदानों को छायांकित करें।",
+        "commonPitfallsEn": "Confusing with Pampas of South America or Steppes of Eurasia.",
+        "commonPitfallsHi": "दक्षिण अमेरिका के पंपास या यूरेशिया के स्टेपी से भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-1",
@@ -5524,7 +5740,22 @@ window.GEOVISULAB_DATA = {
         "Mayurbhanj",
         "Ratnagiri",
         "Bellary"
-      ]
+      ],
+      "stateEn": "Chhattisgarh (Dantewada/Bastar)",
+      "symbolType": "mine",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "▲ Solid Black Triangle (Iron Ore Mine)",
+        "symbolUnicode": "▲",
+        "stateNameEn": "Chhattisgarh (Southern Bastar / Dantewada)",
+        "stateNameHi": "छत्तीसगढ़ (दक्षिणी बस्तर/दंतेवाड़ा)",
+        "markingRuleEn": "Mark with solid triangle in southern horn of Chhattisgarh (Dantewada). Write 'Bailadila' clearly.",
+        "markingRuleHi": "छत्तीसगढ़ के दक्षिणी सिरे (दंतेवाड़ा) में ठोस काले त्रिभुज से चिन्हित करें और 'बैलाडीला' लिखें।",
+        "commonPitfallsEn": "Confusing with Bellary (Karnataka) or Mayurbhanj (Odisha). Placing too close to Raipur.",
+        "commonPitfallsHi": "कर्नाटक के बेल्लारी या ओडिशा के मयूरभंज से भ्रमित होना। रायपुर के बहुत पास दर्शाना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-2",
@@ -5545,7 +5776,22 @@ window.GEOVISULAB_DATA = {
         "Raniganj",
         "Bokaro",
         "Neyveli"
-      ]
+      ],
+      "stateEn": "Jharkhand (Dhanbad)",
+      "symbolType": "mine",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "■ Solid Black Square (Coalfield)",
+        "symbolUnicode": "■",
+        "stateNameEn": "Jharkhand (Dhanbad District)",
+        "stateNameHi": "झारखंड (धनबाद जिला)",
+        "markingRuleEn": "Mark with black square in Damodar Valley, eastern Jharkhand near West Bengal border.",
+        "markingRuleHi": "दामोदर घाटी में पश्चिम बंगाल सीमा के निकट पूर्वी झारखंड में काले वर्ग से चिन्हित करें।",
+        "commonPitfallsEn": "Placing across the border into Raniganj (West Bengal) or down in Singrauli (MP).",
+        "commonPitfallsHi": "पश्चिम बंगाल के रानीगंज या म. प्र. के सिंगरौली में गलत चिन्हित करना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-3",
@@ -5566,7 +5812,22 @@ window.GEOVISULAB_DATA = {
         "Naharkatiya",
         "Mumbai High",
         "Ankleshwar"
-      ]
+      ],
+      "stateEn": "Assam (Tinsukia District)",
+      "symbolType": "oilfield",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "🛢 Oil Derrick / Circle Dot (Petroleum)",
+        "symbolUnicode": "🛢",
+        "stateNameEn": "Assam (Far North-East Tinsukia)",
+        "stateNameHi": "असम (सुदूर उत्तर-पूर्वी तिनसुकिया जिला)",
+        "markingRuleEn": "Mark at extreme north-eastern tip of Assam upper Brahmaputra valley near Arunachal border.",
+        "markingRuleHi": "असम के ऊपरी ब्रह्मपुत्र घाटी के सुदूर उत्तर-पूर्वी सिरे पर अरुणाचल सीमा के पास अंकित करें।",
+        "commonPitfallsEn": "Placing in Guwahati (lower Assam) or inside Meghalaya / Nagaland.",
+        "commonPitfallsHi": "गुवाहाटी में या मेघालय/नागालैंड के अंदर गलत स्थान पर दर्शाना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-4",
@@ -5587,7 +5848,22 @@ window.GEOVISULAB_DATA = {
         "Marmagao",
         "Mumbai",
         "JNPT"
-      ]
+      ],
+      "stateEn": "Gujarat (Gulf of Kachchh)",
+      "symbolType": "port",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "⚓ Marine Anchor (Major Sea Port)",
+        "symbolUnicode": "⚓",
+        "stateNameEn": "Gujarat (Gulf of Kachchh Creek)",
+        "stateNameHi": "गुजरात (कच्छ की खाड़ी क्रीक)",
+        "markingRuleEn": "Mark on the eastern inner head of the Gulf of Kachchh in Gujarat.",
+        "markingRuleHi": "गुजरात में कच्छ की खाड़ी के पूर्वी आंतरिक मुहाने पर एंकर चिन्ह बनाएं।",
+        "commonPitfallsEn": "Placing in Gulf of Khambhat near Surat or at Okha/Porbandar open coast.",
+        "commonPitfallsHi": "खंभात की खाड़ी या ओखा तट पर गलत दर्शाना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-5",
@@ -5608,7 +5884,22 @@ window.GEOVISULAB_DATA = {
         "Paradip",
         "Chennai",
         "Tuticorin"
-      ]
+      ],
+      "stateEn": "Andhra Pradesh",
+      "symbolType": "port",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "⚓ Marine Anchor (Major Sea Port)",
+        "symbolUnicode": "⚓",
+        "stateNameEn": "Andhra Pradesh Coast",
+        "stateNameHi": "आंध्र प्रदेश तट",
+        "markingRuleEn": "Mark on northern Andhra coast between Godavari delta and Odisha border.",
+        "markingRuleHi": "गोदावरी डेल्टा और ओडिशा सीमा के बीच उत्तरी आंध्र तट पर अंकित करें।",
+        "commonPitfallsEn": "Confusing with Paradip (Odisha) or Chennai (Tamil Nadu).",
+        "commonPitfallsHi": "पारादीप (ओडिशा) या चेन्नई (तमिलनाडु) के साथ भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     },
     {
       "id": "mxii-i-6",
@@ -5629,7 +5920,22 @@ window.GEOVISULAB_DATA = {
         "Rawatbhata",
         "Tarapur",
         "Kalpakkam"
-      ]
+      ],
+      "stateEn": "Uttar Pradesh (Bulandshahr)",
+      "symbolType": "plant",
+      "markingRubric": {
+        "locatingMarks": 0.5,
+        "symbolLabelMarks": 0.5,
+        "correctSymbol": "⚛ Atomic Orbit / Star (Nuclear Power Station)",
+        "symbolUnicode": "⚛",
+        "stateNameEn": "Western Uttar Pradesh (Bulandshahr)",
+        "stateNameHi": "पश्चिमी उत्तर प्रदेश (बुलंदशहर)",
+        "markingRuleEn": "Mark in western UP on bank of River Ganga, east of Delhi.",
+        "markingRuleHi": "दिल्ली के पूर्व में गंगा किनारे पश्चिमी उत्तर प्रदेश में परमाणु चिन्ह बनाएं।",
+        "commonPitfallsEn": "Confusing with Rawatbhata (near Kota, Rajasthan) or Tarapur (Maharashtra).",
+        "commonPitfallsHi": "रावतभाटा (राजस्थान) या तारापुर (महाराष्ट्र) से भ्रमित होना।",
+        "stencilToleranceMm": 1.5
+      }
     }
   ],
   "concepts": {
