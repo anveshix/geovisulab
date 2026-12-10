@@ -1,0 +1,52 @@
+name: Production Deploy
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Verify Build Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Test Production Standalone Build
+        run: NEXT_OUTPUT_STANDALONE=true npm run build
+
+  docker-build:
+    name: Docker Container Build
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image (dry-run / cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: geovisulab:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
