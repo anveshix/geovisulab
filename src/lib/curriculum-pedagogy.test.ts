@@ -343,5 +343,64 @@ describe("Batch 2: Indian Monsoon Dynamics, Jet Streams & Köppen Scheme", () =>
   });
 });
 
+describe("Batch 3: Map Work Precision Engine & Error Feedback Mathematics", () => {
+  it("computes Haversine distance and converts to paper map millimeters", async () => {
+    const {
+      calculateHaversineDistanceKm,
+      calculateMapErrorMm,
+      evaluateCbseMarkingTolerance,
+      projectIndiaToSvg,
+      unprojectSvgToIndia,
+    } = await import("@/lib/map/cbse-tolerance-engine");
+
+    // Distance between Delhi (28.61°N, 77.21°E) and Agra (27.18°N, 78.01°E) is ~180 km
+    const dist = calculateHaversineDistanceKm(28.61, 77.21, 27.18, 78.01);
+    expect(dist).toBeGreaterThan(160);
+    expect(dist).toBeLessThan(200);
+
+    // At 1:15,000,000 scale:
+    // 22.5 km -> 1.50 mm (Exact CBSE tolerance boundary)
+    const errorMm = calculateMapErrorMm(22.5, 15000000);
+    expect(errorMm).toBe(1.5);
+
+    // Test CBSE Marking evaluations
+    const perfectHit = evaluateCbseMarkingTolerance(15.0, 15000000); // 1.0 mm
+    expect(perfectHit.status).toBe("FULL_MARKS");
+    expect(perfectHit.marksAwarded).toBe(1.0);
+    expect(perfectHit.locatingScore).toBe(0.5);
+    expect(perfectHit.identifyingScore).toBe(0.5);
+
+    const borderline = evaluateCbseMarkingTolerance(35.0, 15000000); // 2.33 mm
+    expect(borderline.status).toBe("BORDERLINE");
+    expect(borderline.marksAwarded).toBe(0.5);
+
+    const outOfBounds = evaluateCbseMarkingTolerance(90.0, 15000000); // 6.0 mm
+    expect(outOfBounds.status).toBe("OUT_OF_TOLERANCE");
+    expect(outOfBounds.marksAwarded).toBe(0.0);
+  });
+
+  it("verifies projection and unprojection invertibility for India map canvas", async () => {
+    const { projectIndiaToSvg, unprojectSvgToIndia } = await import(
+      "@/lib/map/cbse-tolerance-engine"
+    );
+
+    const testLat = 22.25;
+    const testLng = 81.25;
+    const width = 540;
+    const height = 580;
+
+    const [svgX, svgY] = projectIndiaToSvg(testLat, testLng, width, height);
+    expect(svgX).toBeGreaterThan(0);
+    expect(svgX).toBeLessThan(width);
+    expect(svgY).toBeGreaterThan(0);
+    expect(svgY).toBeLessThan(height);
+
+    const [unprojLat, unprojLng] = unprojectSvgToIndia(svgX, svgY, width, height);
+    expect(Math.abs(unprojLat - testLat)).toBeLessThan(0.1);
+    expect(Math.abs(unprojLng - testLng)).toBeLessThan(0.1);
+  });
+});
+
+
 
 
