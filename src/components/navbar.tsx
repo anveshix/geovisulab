@@ -23,6 +23,8 @@ import {
   Compass,
   Bot,
   Users,
+  Wind,
+  FileText,
 } from "lucide-react";
 
 interface NavbarProps {
@@ -44,6 +46,8 @@ interface NavbarProps {
   onOpenAiCopilot?: () => void;
   onOpenLandforms?: () => void;
   onOpenDemographics?: () => void;
+  onOpenMonsoon?: () => void;
+  onOpenBoardVault?: () => void;
   activeAnnotationCount: number;
   isPinDroppingMode: boolean;
   onTogglePinDropping: () => void;
@@ -72,6 +76,8 @@ export default function Navbar({
   onOpenAiCopilot,
   onOpenLandforms,
   onOpenDemographics,
+  onOpenMonsoon,
+  onOpenBoardVault,
   activeAnnotationCount,
   isPinDroppingMode,
   onTogglePinDropping,
@@ -213,6 +219,28 @@ export default function Navbar({
           >
             <Users className="w-3.5 h-3.5 text-emerald-400" />
             <span className="hidden xl:inline">{lang === "hi" ? "जनांकिकी" : "Demographics"}</span>
+          </button>
+        )}
+
+        {onOpenMonsoon && (
+          <button
+            onClick={onOpenMonsoon}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Indian Monsoon Mechanism & Jet Streams Lab (Class 11 India Ch 4)"
+          >
+            <Wind className="w-3.5 h-3.5 text-sky-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "मानसून" : "Monsoon"}</span>
+          </button>
+        )}
+
+        {onOpenBoardVault && (
+          <button
+            onClick={onOpenBoardVault}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-slate-800 transition"
+            title="CBSE Board Solved Questions & Official Marking Keys (Subject Code 029)"
+          >
+            <FileText className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "प्रश्न कोष" : "Board Vault"}</span>
           </button>
         )}
 

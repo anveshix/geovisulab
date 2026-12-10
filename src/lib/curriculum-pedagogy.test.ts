@@ -228,3 +228,47 @@ describe("TinyCharts Isometric Geography Visuals (NCERT Standard Verification)",
   });
 });
 
+describe("CBSE Practical Geography, Toposheet Math & Board Vault Verification", () => {
+  it("validates Survey of India 1:50,000 gradient calculations (V.I. / H.E.)", () => {
+    const viMeters = 40;
+    const heMeters = 800;
+    const gradientDenominator = heMeters / viMeters;
+    expect(gradientDenominator).toBe(20); // 1 in 20 slope
+
+    const angleDeg = (Math.atan(viMeters / heMeters) * 180) / Math.PI;
+    expect(Math.round(angleDeg * 10) / 10).toBe(2.9);
+  });
+
+  it("validates Survey of India 4-figure and 6-figure grid reference logic", () => {
+    const easting = 18;
+    const northing = 42;
+    const eastingTenth = 6;
+    const northingTenth = 4;
+
+    const fourFig = `${easting}${northing}`;
+    const sixFig = `${easting}${eastingTenth}${northing}${northingTenth}`;
+
+    expect(fourFig).toBe("1842");
+    expect(sixFig).toBe("186424");
+    expect(sixFig.length).toBe(6);
+  });
+
+  it("verifies CBSE Solved Board Vault contains 3-mark & 5-mark marking keys with diagrams", async () => {
+    const { CBSE_SOLVED_BOARD_VAULT } = await import("@/data/cbse-solved-board-vault");
+    expect(CBSE_SOLVED_BOARD_VAULT.length).toBeGreaterThanOrEqual(5);
+
+    for (const q of CBSE_SOLVED_BOARD_VAULT) {
+      expect(q.markingSchemeEn.length).toBeGreaterThanOrEqual(3);
+      expect(q.commonPitfallsEn.length).toBeGreaterThan(10);
+      expect([1, 3, 5]).toContain(q.marks);
+      expect(["11", "12"]).toContain(q.classGrade);
+    }
+
+    const shadowQ = CBSE_SOLVED_BOARD_VAULT.find((q) => q.id === "q-shadow-zones");
+    expect(shadowQ).toBeDefined();
+    expect(shadowQ?.diagramRequired).toBe(true);
+    expect(shadowQ?.markingSchemeEn.some((p) => p.includes("105° and 145°"))).toBe(true);
+  });
+});
+
+

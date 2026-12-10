@@ -1,5 +1,5 @@
 // Auto-generated standalone data bundle for GeoVisuLab
-// Generated on 2026-12-10T05:40:20.849Z
+// Generated on 2026-12-10T10:27:38.781Z
 window.GEOVISULAB_DATA = {
   "curriculum": [
     {

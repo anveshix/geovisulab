@@ -21,7 +21,9 @@ import PracticalGeographyLab from "@/components/visual-labs/practical-geography-
 import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
 import LandformEvolutionLab from "@/components/visual-labs/landform-evolution-lab";
 import DemographicTransitionLab from "@/components/visual-labs/demographic-transition-lab";
+import MonsoonCirculationLab from "@/components/visual-labs/monsoon-circulation-lab";
 import AiGeographyCopilot from "@/components/ai-geography-copilot";
+import BoardExamVaultModal from "@/components/board-exam-vault-modal";
 import CbseMapPracticeEngine from "@/components/map-practice/cbse-map-practice-engine";
 import NcertConceptModal from "@/components/ncert-concept-modal";
 import CharacteristicDeepDiveModal from "@/components/characteristic-deep-dive-modal";
@@ -107,6 +109,8 @@ export default function GeosphereApp() {
   const [isAiCopilotOpen, setIsAiCopilotOpen] = useState(false);
   const [isLandformsOpen, setIsLandformsOpen] = useState(false);
   const [isDemographicsOpen, setIsDemographicsOpen] = useState(false);
+  const [isMonsoonOpen, setIsMonsoonOpen] = useState(false);
+  const [isBoardVaultOpen, setIsBoardVaultOpen] = useState(false);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -230,6 +234,8 @@ export default function GeosphereApp() {
         onOpenAiCopilot={() => setIsAiCopilotOpen(true)}
         onOpenLandforms={() => setIsLandformsOpen(true)}
         onOpenDemographics={() => setIsDemographicsOpen(true)}
+        onOpenMonsoon={() => setIsMonsoonOpen(true)}
+        onOpenBoardVault={() => setIsBoardVaultOpen(true)}
         activeAnnotationCount={annotations.length}
         isPinDroppingMode={isPinDroppingMode}
         onTogglePinDropping={() => {
@@ -639,6 +645,20 @@ export default function GeosphereApp() {
             <DemographicTransitionLab onClose={() => setIsDemographicsOpen(false)} lang={lang} />
           </div>
         </div>
+      )}
+
+      {/* Indian Monsoon Mechanism & Jet Stream Lab Modal */}
+      {isMonsoonOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <MonsoonCirculationLab onClose={() => setIsMonsoonOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* CBSE Board Exam Solved Question Vault Modal */}
+      {isBoardVaultOpen && (
+        <BoardExamVaultModal onClose={() => setIsBoardVaultOpen(false)} lang={lang} />
       )}
 
       {/* 4. CBSE Prescribed Map Practice Engine Modal */}
