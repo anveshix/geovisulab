@@ -70,7 +70,7 @@ export default function CharacteristicDeepDiveModal({
               <span>{activeLang === "en" ? "हिन्दी" : "EN"}</span>
             </button>
 
-            <button
+            <button aria-label="Close"
               onClick={onClose}
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
               title="Close"

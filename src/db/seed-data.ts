@@ -10,6 +10,7 @@
  * the server half of the graph.
  */
 
+import { hashPassword } from "@/lib/password";
 import { DEMO_ACCOUNTS, DEMO_ANNOTATIONS, DEMO_QUIZZES } from "@/data/demo-content";
 
 /**
@@ -19,7 +20,7 @@ import { DEMO_ACCOUNTS, DEMO_ANNOTATIONS, DEMO_QUIZZES } from "@/data/demo-conte
  * auth route accepts an email and returns the matching account. It is still kept out of the client
  * bundle, because "it is only a demo" is how a real secret ends up shipped later.
  */
-const SEED_PASSWORD = "password123";
+const SEED_PASSWORD = hashPassword(process.env.DEMO_PASSWORD ?? "password123");
 
 export const INITIAL_USERS = DEMO_ACCOUNTS.map((account) => ({
   ...account,

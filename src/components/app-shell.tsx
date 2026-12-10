@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
 import { Globe2, Landmark } from "lucide-react";
+import PresenterBar from "@/components/presenter-bar";
 
 const GeosphereApp = dynamic(() => import("@/components/geosphere-app"), {
   ssr: false,
@@ -17,12 +18,17 @@ type View = "geosphere" | "atlas";
 const KEY = "geovisulab:view";
 
 function Loading({ label }: { label: string }) {
-  return <div className="h-[calc(100vh-44px)] grid place-items-center text-sm text-slate-400">{label}</div>;
+  return <div className="h-[calc(100vh-2.75rem)] grid place-items-center text-sm text-slate-400">{label}</div>;
 }
 
 /** Single entry point: one toggle switches between the CBSE visualiser and the historical atlas. */
 export default function AppShell() {
   const [view, setView] = useState<View>("geosphere");
+  const [demoStore, setDemoStore] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/health").then((r) => r.json()).then((h) => setDemoStore(h?.storage === "file")).catch(() => {});
+  }, []);
 
   useEffect(() => {
     try {
@@ -62,14 +68,20 @@ export default function AppShell() {
 
   return (
     <div className="bg-slate-950 min-h-screen">
-      <div className="h-11 flex items-center gap-3 px-3 border-b border-slate-800 bg-slate-950">
+      <div className="h-11 flex items-center gap-3 px-3 overflow-x-auto overflow-y-hidden border-b border-slate-800 bg-slate-950">
         <span className="text-sm font-bold tracking-tight">GeoVisuLab</span>
         <div role="tablist" aria-label="Application mode" className="flex gap-1 bg-slate-900 border border-slate-800 rounded-lg p-0.5">
           {tab("geosphere", "GeoSphere 3D · CBSE", Globe2)}
           {tab("atlas", "Historical Atlas · Ganga–Magadha", Landmark)}
         </div>
+        {demoStore && (
+          <span className="ml-auto text-[11px] text-amber-300 whitespace-nowrap hidden sm:inline" title="No DATABASE_URL: accounts, notes and quizzes are stored temporarily">
+            Demo mode · saved data resets periodically
+          </span>
+        )}
       </div>
       {view === "geosphere" ? <GeosphereApp /> : <AtlasView />}
+      <PresenterBar />
     </div>
   );
 }

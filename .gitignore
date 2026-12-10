@@ -43,3 +43,8 @@ coverage
 # There is deliberately no `public/atlas/tiles` entry: vector tiling was evaluated and rejected. The
 # worst single-year payload in the pilot corridor is 12 shapes and about 0.36 MB, which does not
 # justify a tile server, so no such directory should ever exist.
+
+# e2e artefacts
+e2e/screens/
+e2e/last-run.json
+.data/

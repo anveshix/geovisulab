@@ -1,5 +1,6 @@
 "use client";
 
+import { getLesson } from "@/data/lessons";
 import React, { useState } from "react";
 import {
   BookOpen,
@@ -28,6 +29,7 @@ interface SyllabusSidebarProps {
   studyProgress: { [topicId: string]: any };
   onUpdateProgress: (topicId: string, status: "not_started" | "in_progress" | "mastered", notes?: string) => void;
   onOpenExamTips: (topic: SyllabusTopic) => void;
+  onTeach?: (topic: SyllabusTopic) => void;
   onOpenSimulator?: (type: "earth_interior" | "heat_budget" | "practical" | "map_practice") => void;
   onOpenConceptExplanation?: (conceptTerm: string) => void;
   onOpenCharacteristicDeepDive?: (charText: string, parentConcept?: string) => void;
@@ -41,6 +43,7 @@ export default function SyllabusSidebar({
   onUpdateProgress,
   onOpenExamTips,
   onOpenSimulator,
+  onTeach,
   onOpenConceptExplanation,
   onOpenCharacteristicDeepDive,
   lang = "en",
@@ -258,6 +261,16 @@ export default function SyllabusSidebar({
                           ))}
                         </div>
                       </div>
+                    )}
+
+                    {onTeach && getLesson(topic.id) && (
+                      <button
+                        data-testid={`teach-${topic.id}`}
+                        onClick={(e) => { e.stopPropagation(); onTeach(topic); }}
+                        className="w-full p-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 border border-emerald-300 font-bold text-[11px] transition"
+                      >
+                        {lang === "hi" ? "▶ यह अध्याय पढ़ाएँ" : "▶ Teach this chapter"}
+                      </button>
                     )}
 
                     {/* Dedicated Visual Simulator Shortcuts */}

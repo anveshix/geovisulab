@@ -188,7 +188,7 @@ export default function MapHighlighterPanel({
 
           {/* Reset position icon if moved */}
           {(pos.x !== 0 || pos.y !== 0) && (
-            <button
+            <button aria-label="Reset position to default"
               onClick={resetPos}
               className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition text-[10px]"
               title="Reset position to default"
@@ -199,7 +199,7 @@ export default function MapHighlighterPanel({
 
           {/* Quick Clear Button if item active */}
           {(highlightedHq || highlightAllCategory) && (
-            <button
+            <button aria-label="Clear active highlighter"
               onClick={handleClearHighlight}
               className="p-1.5 rounded-xl hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition text-xs"
               title="Clear active highlighter"
@@ -248,7 +248,7 @@ export default function MapHighlighterPanel({
 
             <div className="flex items-center gap-1">
               {(pos.x !== 0 || pos.y !== 0) && (
-                <button
+                <button aria-label="Reset position"
                   onClick={resetPos}
                   className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition"
                   title="Reset position"

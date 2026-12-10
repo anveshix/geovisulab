@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Navbar from "@/components/navbar";
 import Globe3D from "@/components/globe-3d";
 import InteractiveMap from "@/components/interactive-map";
+import LessonPlayer from "@/components/lesson-player";
 import SyllabusSidebar from "@/components/syllabus-sidebar";
 import LayerControlPanel, { LayerState } from "@/components/layer-control-panel";
 import FeatureInspector from "@/components/feature-inspector";
@@ -13,6 +14,8 @@ import ElevationProfileModal from "@/components/elevation-profile-modal";
 import QuizModal from "@/components/quiz-modal";
 import AnnotationModal from "@/components/annotation-modal";
 import BookmarksModal from "@/components/bookmarks-modal";
+import { isLowEndDevice } from "@/lib/device";
+import ClassesModal from "@/components/classes-modal";
 import AuthModal from "@/components/auth-modal";
 import ExamTipsModal from "@/components/exam-tips-modal";
 import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simulator";
@@ -56,9 +59,10 @@ import {
 
 export default function GeosphereApp() {
   // Navigation & View Mode
-  const [currentMode, setCurrentMode] = useState<"globe" | "map" | "profile">("globe");
+  const [currentMode, setCurrentMode] = useState<"globe" | "map" | "profile">(isLowEndDevice() ? "map" : "globe");
   const [selectedGrade, setSelectedGrade] = useState<"11" | "12" | "all">("11");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  // Phones start with the sidebar closed so the map/globe is visible; desktops start open.
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => typeof window === "undefined" || window.innerWidth >= 768);
   const [isZenMode, setIsZenMode] = useState(false);
 
   // Map Highlighter & Headquarters State
@@ -98,6 +102,7 @@ export default function GeosphereApp() {
   const [isAnnotationModalOpen, setIsAnnotationModalOpen] = useState(false);
   const [annotationToEdit, setAnnotationToEdit] = useState<any | null>(null);
   const [isBookmarksModalOpen, setIsBookmarksModalOpen] = useState(false);
+  const [isClassesOpen, setIsClassesOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [examTipsTopic, setExamTipsTopic] = useState<SyllabusTopic | null>(null);
 
@@ -113,6 +118,7 @@ export default function GeosphereApp() {
   const [isMonsoonOpen, setIsMonsoonOpen] = useState(false);
   const [isBoardVaultOpen, setIsBoardVaultOpen] = useState(false);
   const [isToposheetOpen, setIsToposheetOpen] = useState(false);
+  const [teachTopic, setTeachTopic] = useState<{ id: string; title: string } | null>(null);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -200,7 +206,7 @@ export default function GeosphereApp() {
 
 
   return (
-    <div className="flex flex-col h-[calc(100vh-44px)] w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans">
+    <div className="flex flex-col h-[calc(100vh-2.75rem)] w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans">
       {/* Top Navbar */}
       <Navbar
         currentMode={currentMode}
@@ -227,6 +233,7 @@ export default function GeosphereApp() {
           setIsAnnotationModalOpen(true);
         }}
         onOpenBookmarks={() => setIsBookmarksModalOpen(true)}
+        onOpenClasses={() => setIsClassesOpen(true)}
         onToggleElevationModal={() => setIsElevationModalOpen(true)}
         onOpenEarthInterior={() => setIsEarthInteriorOpen(true)}
         onOpenHeatBudget={() => setIsHeatBudgetOpen(true)}
@@ -283,6 +290,7 @@ export default function GeosphereApp() {
             studyProgress={studyProgress}
             onUpdateProgress={handleUpdateProgress}
             onOpenExamTips={(topic) => setExamTipsTopic(topic)}
+            onTeach={(tp) => setTeachTopic({ id: tp.id, title: lang === "hi" && tp.chapterTitleHindi ? tp.chapterTitleHindi : tp.chapterTitle })}
             onOpenSimulator={(type) => {
               if (type === "earth_interior") setIsEarthInteriorOpen(true);
               else if (type === "heat_budget") setIsHeatBudgetOpen(true);
@@ -474,19 +482,22 @@ export default function GeosphereApp() {
       />
 
       {/* Map Skill Quiz Challenge Modal */}
-      <QuizModal
-        isOpen={isQuizModalOpen}
-        onClose={() => setIsQuizModalOpen(false)}
-        quizzes={quizzes}
-        currentUser={currentUser}
-        onAttemptComplete={handleAttemptComplete}
-        onCreateQuiz={handleCreateQuiz}
-        onFlyToLocation={(coords) => {
-          setIsQuizModalOpen(false);
-          setFocusLocation({ ...coords, zoom: 7 });
-          if (currentMode !== "map") setCurrentMode("map");
-        }}
-      />
+      {/* Mounted only while open so every visit starts at the quiz list, not the previous result screen. */}
+      {isQuizModalOpen && (
+        <QuizModal
+          isOpen={isQuizModalOpen}
+          onClose={() => setIsQuizModalOpen(false)}
+          quizzes={quizzes}
+          currentUser={currentUser}
+          onAttemptComplete={handleAttemptComplete}
+          onCreateQuiz={handleCreateQuiz}
+          onFlyToLocation={(coords) => {
+            setIsQuizModalOpen(false);
+            setFocusLocation({ ...coords, zoom: 7 });
+            if (currentMode !== "map") setCurrentMode("map");
+          }}
+        />
+      )}
 
       {/* Add / Edit Student Field Note Modal */}
       <AnnotationModal
@@ -503,6 +514,13 @@ export default function GeosphereApp() {
       />
 
       {/* Bookmarks Modal */}
+      <ClassesModal
+        isOpen={isClassesOpen}
+        onClose={() => setIsClassesOpen(false)}
+        currentUser={currentUser}
+        quizzes={quizzes}
+        onJoined={() => void reload()}
+      />
       <BookmarksModal
         isOpen={isBookmarksModalOpen}
         onClose={() => setIsBookmarksModalOpen(false)}
@@ -674,6 +692,22 @@ export default function GeosphereApp() {
       )}
 
       {/* 4. CBSE Prescribed Map Practice Engine Modal */}
+      {teachTopic && (
+        <LessonPlayer
+          chapterId={teachTopic.id}
+          chapterTitle={teachTopic.title}
+          lang={lang}
+          onClose={() => setTeachTopic(null)}
+          onOpenLab={(k) => {
+            setTeachTopic(null);
+            if (k === "earth_interior") setIsEarthInteriorOpen(true);
+            else if (k === "heat_budget") setIsHeatBudgetOpen(true);
+            else if (k === "practical") setIsPracticalLabOpen(true);
+            else if (k === "map_practice") setIsMapPracticeOpen(true);
+            else if (k === "globe" || k === "map") setCurrentMode(k);
+          }}
+        />
+      )}
       {isMapPracticeOpen && (
         <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
           <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">

@@ -1,5 +1,6 @@
 import { CBSE_CURRICULUM_REGISTRY, CurriculumTopic } from "./cbse-curriculum-registry";
 
+/** NOTE: despite the name, one SyllabusTopic is a whole **Chapter** (see GLOSSARY.md). A **Topic** is an item in its keyConcepts/subtopics. Name kept for API/DB compatibility (syllabusTopicId). */
 export interface SyllabusTopic {
   id: string;
   classGrade: "11" | "12";

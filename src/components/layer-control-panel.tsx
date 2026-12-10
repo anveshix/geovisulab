@@ -34,7 +34,8 @@ export default function LayerControlPanel({
   onChangeLayers,
   userAnnotationCount,
 }: LayerControlPanelProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // On smaller projectors (≤1400px) the layer list would cover the globe: start collapsed, teacher expands it.
+  const [isCollapsed, setIsCollapsed] = useState(() => typeof window !== "undefined" && window.innerWidth <= 1400);
 
   // Draggable position state
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -261,7 +262,7 @@ export default function LayerControlPanel({
 
           {/* Reset button if moved */}
           {(pos.x !== 0 || pos.y !== 0) && (
-            <button
+            <button aria-label="Reset position to default"
               onClick={resetPos}
               className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition text-[10px]"
               title="Reset position to default"
@@ -301,7 +302,7 @@ export default function LayerControlPanel({
                 {Object.values(layers).filter(Boolean).length} Active
               </span>
               {(pos.x !== 0 || pos.y !== 0) && (
-                <button
+                <button aria-label="Reset position"
                   onClick={resetPos}
                   className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-700 transition"
                   title="Reset position"

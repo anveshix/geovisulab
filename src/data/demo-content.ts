@@ -1,3 +1,4 @@
+import { initialsAvatar } from "@/lib/avatar";
 /**
  * DEMO CONTENT — the seeded accounts, field notes and quizzes, WITHOUT CREDENTIALS.
  *
@@ -18,7 +19,7 @@ export const DEMO_ACCOUNTS = [
     email: "aarav.sharma@cbse.student.in",
     role: "student",
     classGrade: "11",
-    avatarUrl: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
+    avatarUrl: initialsAvatar("Aarav Sharma"),
     schoolName: "Delhi Public School, R.K. Puram",
   },
   {
@@ -27,7 +28,7 @@ export const DEMO_ACCOUNTS = [
     email: "priya.nair@cbse.student.in",
     role: "student",
     classGrade: "12",
-    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+    avatarUrl: initialsAvatar("Priya Nair"),
     schoolName: "Kendriya Vidyalaya, IIT Powai",
   },
   {
@@ -36,7 +37,7 @@ export const DEMO_ACCOUNTS = [
     email: "sunita.rao@kv.gov.in",
     role: "teacher",
     classGrade: "11",
-    avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+    avatarUrl: initialsAvatar("Dr. Sunita Rao (Senior Geography Faculty)"),
     schoolName: "Kendriya Vidyalaya Sangathan",
   },
 ];

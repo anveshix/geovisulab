@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-postgresql-template",
+  "name": "geovisulab",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "coverage": "tsx scripts/coverage-report.ts",
+    "topics": "tsx scripts/topic-map.ts",
     "test:watch": "vitest",
     "verify:legacy": "node scripts/verify-curriculum-system.ts",
     "build:data": "tsx scripts/generate-resources-bundle.mjs",
@@ -17,7 +19,8 @@
     "atlas:import": "tsx atlas/scripts/import-cliopatria.ts",
     "atlas:validate": "tsx atlas/scripts/validate.ts",
     "atlas:build": "npm run atlas:import && npm run atlas:basemap && npm run atlas:validate",
-    "atlas:basemap": "node atlas/scripts/fetch-natural-earth.mjs"
+    "atlas:basemap": "node atlas/scripts/fetch-natural-earth.mjs",
+    "e2e": "node e2e/run.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",

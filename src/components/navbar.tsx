@@ -37,6 +37,7 @@ interface NavbarProps {
   onOpenQuiz: () => void;
   onOpenAddAnnotation: () => void;
   onOpenBookmarks: () => void;
+  onOpenClasses: () => void;
   onToggleElevationModal: () => void;
   onOpenEarthInterior: () => void;
   onOpenHeatBudget: () => void;
@@ -68,6 +69,7 @@ export default function Navbar({
   onOpenQuiz,
   onOpenAddAnnotation,
   onOpenBookmarks,
+  onOpenClasses,
   onToggleElevationModal,
   onOpenEarthInterior,
   onOpenHeatBudget,
@@ -89,7 +91,7 @@ export default function Navbar({
   onToggleLang,
 }: NavbarProps) {
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between sticky top-0 z-50">
+    <header className="min-h-16 flex-wrap py-1.5 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between gap-3 sticky top-0 z-50">
       {/* Left: Branding & Syllabus Grade Switcher */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 cursor-pointer">
@@ -175,7 +177,7 @@ export default function Navbar({
         <div className="h-4 w-px bg-slate-800 mx-0.5" />
 
         {/* Visual Labs Dropdown/Buttons */}
-        <button
+        <button aria-label="Earth's Interior & Seismic Wave Shadow Zones (Class 11 Ch 3)"
           onClick={onOpenEarthInterior}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Earth's Interior & Seismic Wave Shadow Zones (Class 11 Ch 3)"
@@ -184,7 +186,7 @@ export default function Navbar({
           <span className="hidden lg:inline">{lang === "hi" ? "भूकंपीय छाया" : "Earth Interior"}</span>
         </button>
 
-        <button
+        <button aria-label="Insolation & Global Heat Budget Simulator (Class 11 Ch 8)"
           onClick={onOpenHeatBudget}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Insolation & Global Heat Budget Simulator (Class 11 Ch 8)"
@@ -193,7 +195,7 @@ export default function Navbar({
           <span className="hidden lg:inline">{lang === "hi" ? "ऊष्मा बजट" : "Heat Budget"}</span>
         </button>
 
-        <button
+        <button aria-label="Practical Geography & GIS Lab (Scale, Time, Contours, GIS Buffers)"
           onClick={onOpenPracticalLab}
           className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           title="Practical Geography & GIS Lab (Scale, Time, Contours, GIS Buffers)"
@@ -284,7 +286,7 @@ export default function Navbar({
         )}
 
         {/* CBSE Map Practice Engine Button */}
-        <button
+        <button aria-label="Prescribed CBSE Board Map Practice Engine"
           onClick={onOpenMapPractice}
           className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-semibold transition shadow-sm"
           title="Prescribed CBSE Board Map Practice Engine"
@@ -294,7 +296,7 @@ export default function Navbar({
         </button>
 
         {/* English / Hindi Language Toggle */}
-        <button
+        <button aria-label="Toggle Language (English / हिन्दी)"
           onClick={onToggleLang}
           className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:text-white transition"
           title="Toggle Language (English / हिन्दी)"
@@ -304,7 +306,7 @@ export default function Navbar({
         </button>
 
         {/* Add Pin / Field Note */}
-        <button
+        <button aria-label="Drop field note on map"
           onClick={onTogglePinDropping}
           className={`flex items-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-semibold border transition ${
             isPinDroppingMode
@@ -319,13 +321,35 @@ export default function Navbar({
           </span>
         </button>
 
+        <button
+          onClick={onOpenQuiz}
+          aria-label="Quizzes"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          title="Quizzes & Tests"
+        >
+          <GraduationCap className="w-4 h-4 text-amber-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Quizzes</span>
+        </button>
+
+        <button
+          onClick={onOpenClasses}
+          aria-label="Classes"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          title={currentUser?.role === "teacher" ? "My Classes" : "Join a Class"}
+        >
+          <Users className="w-4 h-4 text-emerald-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Classes</span>
+        </button>
+
         {/* Bookmarks */}
         <button
           onClick={onOpenBookmarks}
-          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          aria-label="Bookmarks"
+          className="p-2 flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
           title="My Bookmarked Features"
         >
           <Bookmark className="w-4 h-4 text-sky-400" />
+          <span className="hidden xl:inline text-xs font-semibold">Saved</span>
         </button>
 
         {/* Maximize / Zen Visualization Mode */}
@@ -348,6 +372,7 @@ export default function Navbar({
         {/* User Account / Profile Switcher */}
         <button
           onClick={onOpenAuth}
+          aria-label="Account"
           className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs transition"
         >
           <div className="w-7 h-7 rounded-lg overflow-hidden bg-emerald-700 flex items-center justify-center text-white font-bold text-xs shrink-0">
