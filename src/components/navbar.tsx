@@ -21,6 +21,8 @@ import {
   Sun,
   Ruler,
   Compass,
+  Bot,
+  Users,
 } from "lucide-react";
 
 interface NavbarProps {
@@ -39,6 +41,9 @@ interface NavbarProps {
   onOpenPracticalLab: () => void;
   onOpenMapPractice: () => void;
   onOpenTinyCharts?: () => void;
+  onOpenAiCopilot?: () => void;
+  onOpenLandforms?: () => void;
+  onOpenDemographics?: () => void;
   activeAnnotationCount: number;
   isPinDroppingMode: boolean;
   onTogglePinDropping: () => void;
@@ -64,6 +69,9 @@ export default function Navbar({
   onOpenPracticalLab,
   onOpenMapPractice,
   onOpenTinyCharts,
+  onOpenAiCopilot,
+  onOpenLandforms,
+  onOpenDemographics,
   activeAnnotationCount,
   isPinDroppingMode,
   onTogglePinDropping,
@@ -186,6 +194,28 @@ export default function Navbar({
           <span className="hidden md:inline">{lang === "hi" ? "प्रयोगात्मक लैब" : "Practical Lab"}</span>
         </button>
 
+        {onOpenLandforms && (
+          <button
+            onClick={onOpenLandforms}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Landforms & Geomorphic Cycle Lab (Davisian Erosion, Fluvial, Glacial, Karst, Aeolian)"
+          >
+            <Mountain className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "भूरूप" : "Landforms"}</span>
+          </button>
+        )}
+
+        {onOpenDemographics && (
+          <button
+            onClick={onOpenDemographics}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            title="Demographic Transition Model & Population Pyramids (Class 12 Ch 2)"
+          >
+            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "जनांकिकी" : "Demographics"}</span>
+          </button>
+        )}
+
         {onOpenTinyCharts && (
           <button
             onClick={onOpenTinyCharts}
@@ -198,8 +228,20 @@ export default function Navbar({
         )}
       </div>
 
-      {/* Right: Map Practice, Language, Zen & Profile */}
+      {/* Right: GuruGeo AI Copilot, Map Practice, Language, Zen & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* GuruGeo AI Copilot Button */}
+        {onOpenAiCopilot && (
+          <button
+            onClick={onOpenAiCopilot}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition shadow-md shadow-purple-900/30"
+            title="GuruGeo AI - 20-Year CBSE Geography PGT Copilot & Marking Evaluator"
+          >
+            <Bot className="w-4 h-4 animate-bounce" />
+            <span className="hidden sm:inline">GuruGeo AI</span>
+          </button>
+        )}
+
         {/* CBSE Map Practice Engine Button */}
         <button
           onClick={onOpenMapPractice}

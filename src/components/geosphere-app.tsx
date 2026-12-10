@@ -19,6 +19,9 @@ import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simu
 import InsolationHeatBudgetSimulator from "@/components/visual-labs/insolation-heat-budget-simulator";
 import PracticalGeographyLab from "@/components/visual-labs/practical-geography-lab";
 import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
+import LandformEvolutionLab from "@/components/visual-labs/landform-evolution-lab";
+import DemographicTransitionLab from "@/components/visual-labs/demographic-transition-lab";
+import AiGeographyCopilot from "@/components/ai-geography-copilot";
 import CbseMapPracticeEngine from "@/components/map-practice/cbse-map-practice-engine";
 import NcertConceptModal from "@/components/ncert-concept-modal";
 import CharacteristicDeepDiveModal from "@/components/characteristic-deep-dive-modal";
@@ -101,6 +104,9 @@ export default function GeosphereApp() {
   const [isPracticalLabOpen, setIsPracticalLabOpen] = useState(false);
   const [isMapPracticeOpen, setIsMapPracticeOpen] = useState(false);
   const [isTinyChartsOpen, setIsTinyChartsOpen] = useState(false);
+  const [isAiCopilotOpen, setIsAiCopilotOpen] = useState(false);
+  const [isLandformsOpen, setIsLandformsOpen] = useState(false);
+  const [isDemographicsOpen, setIsDemographicsOpen] = useState(false);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -221,6 +227,9 @@ export default function GeosphereApp() {
         onOpenPracticalLab={() => setIsPracticalLabOpen(true)}
         onOpenMapPractice={() => setIsMapPracticeOpen(true)}
         onOpenTinyCharts={() => setIsTinyChartsOpen(true)}
+        onOpenAiCopilot={() => setIsAiCopilotOpen(true)}
+        onOpenLandforms={() => setIsLandformsOpen(true)}
+        onOpenDemographics={() => setIsDemographicsOpen(true)}
         activeAnnotationCount={annotations.length}
         isPinDroppingMode={isPinDroppingMode}
         onTogglePinDropping={() => {
@@ -601,6 +610,33 @@ export default function GeosphereApp() {
               <X className="w-5 h-5" />
             </button>
             <TinyChartsVisualLab onClose={() => setIsTinyChartsOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* GuruGeo AI Copilot & Board Marking Evaluator Modal */}
+      {isAiCopilotOpen && (
+        <div className="fixed inset-0 z-[1200] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-purple-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <AiGeographyCopilot onClose={() => setIsAiCopilotOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* Landforms & Davisian Geomorphic Cycle Evolution Lab Modal */}
+      {isLandformsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <LandformEvolutionLab onClose={() => setIsLandformsOpen(false)} lang={lang} />
+          </div>
+        </div>
+      )}
+
+      {/* Demographic Transition Model & Population Pyramids Lab Modal */}
+      {isDemographicsOpen && (
+        <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-5xl h-[92vh] bg-slate-900 border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <DemographicTransitionLab onClose={() => setIsDemographicsOpen(false)} lang={lang} />
           </div>
         </div>
       )}
