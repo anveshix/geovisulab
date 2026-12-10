@@ -18,6 +18,7 @@ import ExamTipsModal from "@/components/exam-tips-modal";
 import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simulator";
 import InsolationHeatBudgetSimulator from "@/components/visual-labs/insolation-heat-budget-simulator";
 import PracticalGeographyLab from "@/components/visual-labs/practical-geography-lab";
+import ToposheetMasterSandbox from "@/components/visual-labs/toposheet-master-sandbox";
 import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
 import LandformEvolutionLab from "@/components/visual-labs/landform-evolution-lab";
 import DemographicTransitionLab from "@/components/visual-labs/demographic-transition-lab";
@@ -111,6 +112,7 @@ export default function GeosphereApp() {
   const [isDemographicsOpen, setIsDemographicsOpen] = useState(false);
   const [isMonsoonOpen, setIsMonsoonOpen] = useState(false);
   const [isBoardVaultOpen, setIsBoardVaultOpen] = useState(false);
+  const [isToposheetOpen, setIsToposheetOpen] = useState(false);
 
   // NCERT Key Concept Detailed Modal
   const [selectedNcertConcept, setSelectedNcertConcept] = useState<ConceptExplanation | null>(null);
@@ -236,6 +238,7 @@ export default function GeosphereApp() {
         onOpenDemographics={() => setIsDemographicsOpen(true)}
         onOpenMonsoon={() => setIsMonsoonOpen(true)}
         onOpenBoardVault={() => setIsBoardVaultOpen(true)}
+        onOpenToposheet={() => setIsToposheetOpen(true)}
         activeAnnotationCount={annotations.length}
         isPinDroppingMode={isPinDroppingMode}
         onTogglePinDropping={() => {
@@ -659,6 +662,15 @@ export default function GeosphereApp() {
       {/* CBSE Board Exam Solved Question Vault Modal */}
       {isBoardVaultOpen && (
         <BoardExamVaultModal onClose={() => setIsBoardVaultOpen(false)} lang={lang} />
+      )}
+
+      {/* Survey of India 1:50,000 Toposheet Master Sandbox Modal */}
+      {isToposheetOpen && (
+        <div className="fixed inset-0 z-[1200] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+          <div className="relative w-full max-w-6xl h-[94vh] bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <ToposheetMasterSandbox onClose={() => setIsToposheetOpen(false)} lang={lang} />
+          </div>
+        </div>
       )}
 
       {/* 4. CBSE Prescribed Map Practice Engine Modal */}

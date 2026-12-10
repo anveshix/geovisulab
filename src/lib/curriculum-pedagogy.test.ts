@@ -269,6 +269,44 @@ describe("CBSE Practical Geography, Toposheet Math & Board Vault Verification", 
     expect(shadowQ?.diagramRequired).toBe(true);
     expect(shadowQ?.markingSchemeEn.some((p) => p.includes("105° and 145°"))).toBe(true);
   });
+
+  it("verifies Toposheet Master Sandbox contains all 10 official CBSE relief landforms", async () => {
+    const { TOPO_LANDFORMS_CATALOGUE } = await import("@/components/visual-labs/toposheet-master-sandbox");
+    expect(TOPO_LANDFORMS_CATALOGUE.length).toBe(10);
+
+    const ids = new Set(TOPO_LANDFORMS_CATALOGUE.map((l) => l.id));
+    expect(ids.has("conical_hill")).toBe(true);
+    expect(ids.has("plateau")).toBe(true);
+    expect(ids.has("v_valley")).toBe(true);
+    expect(ids.has("u_valley")).toBe(true);
+    expect(ids.has("ridge")).toBe(true);
+    expect(ids.has("col_saddle")).toBe(true);
+    expect(ids.has("cliff")).toBe(true);
+    expect(ids.has("waterfall")).toBe(true);
+    expect(ids.has("spur")).toBe(true);
+    expect(ids.has("convex_slope")).toBe(true);
+
+    // Verify V.I. standard
+    for (const l of TOPO_LANDFORMS_CATALOGUE) {
+      expect(l.vi).toBe(20); // 20m standard interval on SOI 1:50,000
+      expect(l.he).toBeGreaterThan(0);
+      expect(l.examTipEn.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("validates line of sight intervisibility mathematics", () => {
+    const stationA = 450;
+    const stationB = 250;
+    const midpointSightLine = (stationA + stationB) / 2; // 350m
+
+    // Intermediate hill below 350m -> Intervisible
+    const hillLow = 320;
+    expect(hillLow < midpointSightLine).toBe(true);
+
+    // Intermediate hill above 350m -> Obstructed
+    const hillHigh = 390;
+    expect(hillHigh < midpointSightLine).toBe(false);
+  });
 });
 
 

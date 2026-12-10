@@ -48,6 +48,7 @@ interface NavbarProps {
   onOpenDemographics?: () => void;
   onOpenMonsoon?: () => void;
   onOpenBoardVault?: () => void;
+  onOpenToposheet?: () => void;
   activeAnnotationCount: number;
   isPinDroppingMode: boolean;
   onTogglePinDropping: () => void;
@@ -78,6 +79,7 @@ export default function Navbar({
   onOpenDemographics,
   onOpenMonsoon,
   onOpenBoardVault,
+  onOpenToposheet,
   activeAnnotationCount,
   isPinDroppingMode,
   onTogglePinDropping,
@@ -230,6 +232,17 @@ export default function Navbar({
           >
             <Wind className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden xl:inline">{lang === "hi" ? "मानसून" : "Monsoon"}</span>
+          </button>
+        )}
+
+        {onOpenToposheet && (
+          <button
+            onClick={onOpenToposheet}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-500/15 border border-emerald-500/30 transition"
+            title="Survey of India 1:50,000 Toposheet Master Sandbox (Contours, Profiles, Grid Ref, Intervisibility)"
+          >
+            <Map className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden xl:inline">{lang === "hi" ? "टोपोशीट" : "Toposheet"}</span>
           </button>
         )}
 
