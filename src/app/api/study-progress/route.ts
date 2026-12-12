@@ -35,14 +35,17 @@ export async function POST(req: Request) {
     {
       userId,
       scope: "study_progress",
-      fallbackKey: (body) =>
-        body?.syllabusTopicId ? `${userId}:${body.syllabusTopicId}:${body.status}` : null,
+      fallbackKey: (body) => {
+        const tid = body?.syllabusTopicId || body?.topicId;
+        return tid ? `${userId}:${tid}:${body.status}` : null;
+      },
     },
     async (body) => {
       try {
         const status = String(body?.status ?? "not_started");
-        if (!body?.syllabusTopicId) {
-          return NextResponse.json({ success: false, error: "syllabusTopicId is required" }, { status: 400 });
+        const topicId = body?.syllabusTopicId || body?.topicId;
+        if (!topicId) {
+          return NextResponse.json({ success: false, error: "syllabusTopicId or topicId is required" }, { status: 400 });
         }
         if (!VALID_STATUS.has(status)) {
           return NextResponse.json(
@@ -53,7 +56,7 @@ export async function POST(req: Request) {
         const confidence = Number(body.confidence ?? 3);
         const row = await store.upsertProgress({
           userId,
-          syllabusTopicId: String(body.syllabusTopicId),
+          syllabusTopicId: String(topicId),
           classGrade: String(body.classGrade ?? "11"),
           status,
           confidence: Number.isFinite(confidence) ? Math.min(5, Math.max(1, confidence)) : 3,

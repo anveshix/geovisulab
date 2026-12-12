@@ -246,3 +246,64 @@ export function unprojectSvgToIndia(
 
   return [Math.round(lat * 100) / 100, Math.round(lng * 100) / 100];
 }
+
+/**
+ * World Geographic Bounding Box for SVG Canvas Mapping
+ * Latitudes: -60° to +75° (covers all populated continents)
+ * Longitudes: -180° to +180°
+ */
+export function projectWorldToSvg(
+  lat: number,
+  lng: number,
+  width: number,
+  height: number,
+  paddingPercent = 0.08
+): [number, number] {
+  const padX = width * paddingPercent;
+  const padY = height * 0.12;
+  const innerW = width - 2 * padX;
+  const innerH = height - 2 * padY;
+
+  const minLat = -60;
+  const maxLat = 75;
+  const minLng = -180;
+  const maxLng = 180;
+
+  const normX = Math.max(0, Math.min(1, (lng - minLng) / (maxLng - minLng)));
+  const normY = Math.max(0, Math.min(1, (lat - minLat) / (maxLat - minLat)));
+
+  const x = padX + normX * innerW;
+  const y = height - (padY + normY * innerH);
+
+  return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+}
+
+/**
+ * Unprojects SVG pixel coordinate back to World geographic latitude/longitude
+ */
+export function unprojectSvgToWorld(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  paddingPercent = 0.08
+): [number, number] {
+  const padX = width * paddingPercent;
+  const padY = height * 0.12;
+  const innerW = width - 2 * padX;
+  const innerH = height - 2 * padY;
+
+  const minLat = -60;
+  const maxLat = 75;
+  const minLng = -180;
+  const maxLng = 180;
+
+  const normX = Math.max(0, Math.min(1, (x - padX) / innerW));
+  const normY = Math.max(0, Math.min(1, (height - padY - y) / innerH));
+
+  const lng = minLng + normX * (maxLng - minLng);
+  const lat = minLat + normY * (maxLat - minLat);
+
+  return [Math.round(lat * 10) / 10, Math.round(lng * 10) / 10];
+}
+
