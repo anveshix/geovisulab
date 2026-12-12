@@ -38,7 +38,21 @@ export async function GET(req: Request) {
         }
       }
     }
-    return NextResponse.json({ success: true, annotations, quizzes: [...assigned, ...quizzes], progress, bookmarks });
+    return NextResponse.json({
+      success: true,
+      user: {
+        id: auth.user.id,
+        name: auth.user.name,
+        email: auth.user.email,
+        role: auth.user.role,
+        classGrade: auth.user.classGrade,
+        schoolName: auth.user.schoolName,
+      },
+      annotations,
+      quizzes: [...assigned, ...quizzes],
+      progress,
+      bookmarks,
+    });
   } catch (error) {
     console.error("GET /api/bootstrap error:", error);
     return NextResponse.json(

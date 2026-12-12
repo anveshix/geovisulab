@@ -17,13 +17,19 @@ export function useClock(duration: number, loop = false) {
     last.current = performance.now();
     const tick = (n: number) => {
       const dt = ((n - last.current) / 1000) * speed; last.current = n;
-      setTime((t) => { const v = t + dt; if (v >= duration) { return loop ? v - duration : duration; } return v; });
+      setTime((t) => {
+        const v = t + dt;
+        if (v >= duration) {
+          if (!loop) setPlaying(false);
+          return loop ? v - duration : duration;
+        }
+        return v;
+      });
       raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
   }, [playing, speed, duration, loop]);
-  useEffect(() => { if (!loop && time >= duration && playing) setPlaying(false); }, [time, duration, loop, playing]);
   const restart = useCallback(() => { setTime(0); setPlaying(true); }, []);
   return { time, setTime, playing, setPlaying, speed, setSpeed, restart, progress: Math.min(1, time / duration) };
 }

@@ -37,6 +37,8 @@ import {
   getCorrectiveDirectionHint,
   projectIndiaToSvg,
   unprojectSvgToIndia,
+  projectWorldToSvg,
+  unprojectSvgToWorld,
   CbseMarkingEvaluation,
   CBSE_MARKING_RULES,
   CBSE_MAP_SCALES,
@@ -163,7 +165,7 @@ export default function CbseMapPracticeEngine({
 
   // Handle map click in Pinpointing Mode
   const handleMapCanvasClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (isAnswerRevealed || !isIndiaCategory || !svgMapRef.current) return;
+    if (isAnswerRevealed || !svgMapRef.current) return;
 
     const rect = svgMapRef.current.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
@@ -175,7 +177,9 @@ export default function CbseMapPracticeEngine({
     const svgX = clickX * scaleX;
     const svgY = clickY * scaleY;
 
-    const [userLat, userLng] = unprojectSvgToIndia(svgX, svgY, 540, 580);
+    const [userLat, userLng] = isIndiaCategory
+      ? unprojectSvgToIndia(svgX, svgY, 540, 580)
+      : unprojectSvgToWorld(svgX, svgY, 540, 580);
     setUserClickCoords({ lat: userLat, lng: userLng });
 
     // Calculate Haversine distance from target
@@ -184,7 +188,8 @@ export default function CbseMapPracticeEngine({
     const distanceKm = calculateHaversineDistanceKm(userLat, userLng, targetLat, targetLng);
 
     // Evaluate against CBSE board ±1.5 mm stencil tolerance
-    const evalResult = evaluateCbseMarkingTolerance(distanceKm, CBSE_MAP_SCALES.BOARD_EXAM_SHEET);
+    const scale = isIndiaCategory ? CBSE_MAP_SCALES.BOARD_EXAM_SHEET : CBSE_MAP_SCALES.PRACTICE_ATLAS;
+    const evalResult = evaluateCbseMarkingTolerance(distanceKm, scale);
     setToleranceEvaluation(evalResult);
     setIsAnswerRevealed(true);
 
@@ -204,7 +209,7 @@ export default function CbseMapPracticeEngine({
 
   // Track hover coordinate
   const handleMapMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (!svgMapRef.current || !isIndiaCategory) return;
+    if (!svgMapRef.current) return;
     const rect = svgMapRef.current.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const clickY = e.clientY - rect.top;
@@ -213,7 +218,9 @@ export default function CbseMapPracticeEngine({
     const svgX = clickX * scaleX;
     const svgY = clickY * scaleY;
 
-    const [lat, lng] = unprojectSvgToIndia(svgX, svgY, 540, 580);
+    const [lat, lng] = isIndiaCategory
+      ? unprojectSvgToIndia(svgX, svgY, 540, 580)
+      : unprojectSvgToWorld(svgX, svgY, 540, 580);
     setHoverCoords({ lat, lng });
   };
 
@@ -280,13 +287,17 @@ export default function CbseMapPracticeEngine({
   }).join(" ") + " Z";
 
   // Coordinates of current landmark projected
-  const [targetSvgX, targetSvgY] = isIndiaCategory && currentItem
-    ? projectIndiaToSvg(currentItem.coordinates[0], currentItem.coordinates[1], 540, 580)
+  const [targetSvgX, targetSvgY] = currentItem
+    ? isIndiaCategory
+      ? projectIndiaToSvg(currentItem.coordinates[0], currentItem.coordinates[1], 540, 580)
+      : projectWorldToSvg(currentItem.coordinates[0], currentItem.coordinates[1], 540, 580)
     : [270, 290];
 
   // User click projected
   const [userSvgX, userSvgY] = userClickCoords
-    ? projectIndiaToSvg(userClickCoords.lat, userClickCoords.lng, 540, 580)
+    ? isIndiaCategory
+      ? projectIndiaToSvg(userClickCoords.lat, userClickCoords.lng, 540, 580)
+      : projectWorldToSvg(userClickCoords.lat, userClickCoords.lng, 540, 580)
     : [0, 0];
 
   // Tolerance radius in SVG pixels:
@@ -688,28 +699,107 @@ export default function CbseMapPracticeEngine({
                   )}
                 </>
               ) : (
-                /* Schematic World Map Mode for Class XI / XII World Categories */
+                /* Interactive Schematic World Map Canvas for Classes XI & XII World */
                 <g>
-                  <rect x="30" y="60" width="480" height="460" rx="12" fill="#1e293b" stroke="#334155" strokeWidth="2" />
-                  <text x="270" y="100" fill="#94a3b8" fontSize="13" fontWeight="bold" textAnchor="middle">
-                    Global Syllabi Projection (Classes XI & XII World)
-                  </text>
-                  <text x="270" y="125" fill="#64748b" fontSize="10" textAnchor="middle">
-                    Trans-Siberian Railway • Suez Canal • Panama Canal • Mid-Atlantic Ridge • Oceanic Currents
-                  </text>
+                  {/* World Ocean Background */}
+                  <rect x="25" y="45" width="490" height="490" rx="14" fill="#0f172a" stroke="#334155" strokeWidth="2" />
 
-                  {/* World Landmark Marker */}
-                  <g transform="translate(270, 280)">
-                    <circle r="16" fill="#f59e0b" stroke="#ffffff" strokeWidth="3" />
-                    <text textAnchor="middle" dominantBaseline="central" fill="#0f172a" fontSize="14" fontWeight="bold">
-                      {isAnswerRevealed ? "✓" : "A"}
-                    </text>
-                  </g>
+                  {/* Equator & Meridians */}
+                  <line x1="25" y1="290" x2="515" y2="290" stroke="#f59e0b" strokeWidth="1" strokeDasharray="4,4" opacity="0.4" />
+                  <text x="35" y="285" fill="#f59e0b" fontSize="8" opacity="0.6">0° Equator</text>
 
+                  <line x1="270" y1="45" x2="270" y2="535" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4,4" opacity="0.4" />
+                  <text x="275" y="60" fill="#38bdf8" fontSize="8" opacity="0.6">0° Prime Meridian</text>
+
+                  {/* Continents (Simplified Geo Schematics) */}
+                  {/* North America */}
+                  <path d="M 60,90 L 170,90 L 160,180 L 120,240 L 90,200 L 60,130 Z" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+                  <text x="110" y="140" fill="#64748b" fontSize="9" textAnchor="middle">North America</text>
+
+                  {/* South America */}
+                  <path d="M 125,270 L 180,280 L 165,390 L 145,430 L 120,330 Z" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+                  <text x="145" y="340" fill="#64748b" fontSize="9" textAnchor="middle">South America</text>
+
+                  {/* Eurasia */}
+                  <path d="M 230,80 L 470,80 L 480,180 L 400,240 L 330,190 L 260,130 Z" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+                  <text x="360" y="130" fill="#64748b" fontSize="9" textAnchor="middle">Eurasia</text>
+
+                  {/* Africa */}
+                  <path d="M 240,200 L 310,210 L 315,350 L 280,390 L 245,280 Z" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+                  <text x="280" y="280" fill="#64748b" fontSize="9" textAnchor="middle">Africa</text>
+
+                  {/* Australia */}
+                  <path d="M 400,340 L 475,340 L 470,410 L 410,410 Z" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+                  <text x="440" y="380" fill="#64748b" fontSize="8" textAnchor="middle">Australia</text>
+
+                  {/* Section E Mode Letter Marker */}
+                  {activeEngineMode === "identify" && !isAnswerRevealed && (
+                    <g transform={`translate(${targetSvgX}, ${targetSvgY})`} className="animate-bounce">
+                      <circle r="14" fill="#f59e0b" stroke="#ffffff" strokeWidth="2.5" className="shadow-lg" />
+                      <text textAnchor="middle" dominantBaseline="central" fill="#0f172a" fontSize="12" fontWeight="900">
+                        A
+                      </text>
+                      <circle r="22" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3,3" opacity="0.8" />
+                    </g>
+                  )}
+
+                  {/* Target Landmark Bullseye & Tolerance Circle (when revealed) */}
                   {isAnswerRevealed && (
-                    <text x="270" y="325" fill="#38bdf8" fontSize="13" fontWeight="bold" textAnchor="middle">
-                      {currentItem.nameEn}
-                    </text>
+                    <g>
+                      <circle
+                        cx={targetSvgX}
+                        cy={targetSvgY}
+                        r={16}
+                        fill="rgba(16, 185, 129, 0.2)"
+                        stroke="#10b981"
+                        strokeWidth="1.8"
+                        strokeDasharray="4,3"
+                      />
+                      <g transform={`translate(${targetSvgX}, ${targetSvgY})`}>
+                        <circle r="7" fill="#10b981" stroke="#ffffff" strokeWidth="2" />
+                        <circle r="2.5" fill="#ffffff" />
+                      </g>
+                      <text
+                        x={targetSvgX + 10}
+                        y={targetSvgY - 8}
+                        fill="#ffffff"
+                        fontSize="11"
+                        fontWeight="bold"
+                        className="drop-shadow"
+                      >
+                        {currentItem.markingRubric?.symbolUnicode || "★"} {currentItem.nameEn}
+                      </text>
+                    </g>
+                  )}
+
+                  {/* User Click Pin & Error Vector for World Map */}
+                  {userClickCoords && (
+                    <g>
+                      <line
+                        x1={userSvgX}
+                        y1={userSvgY}
+                        x2={targetSvgX}
+                        y2={targetSvgY}
+                        stroke="#f43f5e"
+                        strokeWidth="2.2"
+                        strokeDasharray="4,4"
+                      />
+
+                      {toleranceEvaluation && (
+                        <g transform={`translate(${(userSvgX + targetSvgX) / 2}, ${(userSvgY + targetSvgY) / 2})`}>
+                          <rect x="-38" y="-11" width="76" height="22" rx="5" fill="#0f172a" stroke="#f43f5e" strokeWidth="1.2" />
+                          <text textAnchor="middle" dominantBaseline="central" fill="#f43f5e" fontSize="10" fontWeight="bold" fontFamily="monospace">
+                            {toleranceEvaluation.errorOffsetMm}mm ({toleranceEvaluation.errorDistanceKm}km)
+                          </text>
+                        </g>
+                      )}
+
+                      <g transform={`translate(${userSvgX}, ${userSvgY})`}>
+                        <circle r="12" fill="url(#userClickPulse)" />
+                        <circle r="6" fill="#38bdf8" stroke="#ffffff" strokeWidth="2" />
+                        <circle r="2" fill="#0f172a" />
+                      </g>
+                    </g>
                   )}
                 </g>
               )}

@@ -218,8 +218,8 @@ export default function ToposheetMasterSandbox({
   const [gradientHE, setGradientHE] = useState<number>(1200); // 1200 meters horizontal ground distance
 
   // Intervisibility Simulation State
-  const [pointAElevation] = useState<number>(450);
-  const [pointBElevation] = useState<number>(250);
+  const [pointAElevation, setPointAElevation] = useState<number>(450);
+  const [pointBElevation, setPointBElevation] = useState<number>(250);
   const [obstacleElevation, setObstacleElevation] = useState<number>(380);
 
   // Math Calculations
@@ -227,7 +227,9 @@ export default function ToposheetMasterSandbox({
   const slopeAngle = ((Math.atan(gradientVI / (gradientHE || 1)) * 180) / Math.PI).toFixed(1);
   const verticalExaggeration = (50000 / 2000).toFixed(1); // 1:50,000 horizontal vs 1:2,000 vertical = 25x
 
-  const isIntervisible = obstacleElevation < (pointAElevation + pointBElevation) / 2;
+  const midpointSightElevation = (pointAElevation + pointBElevation) / 2;
+  const isIntervisible = obstacleElevation < midpointSightElevation;
+  const elevationClearance = Math.abs(midpointSightElevation - obstacleElevation);
 
   return (
     <div className="flex flex-col h-full bg-slate-950 text-slate-100 select-none overflow-hidden font-sans">
@@ -736,57 +738,122 @@ export default function ToposheetMasterSandbox({
               </div>
 
               {/* Sight Line Diagram */}
-              <div className="h-40 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center p-4">
-                <svg viewBox="0 0 400 120" className="w-full h-full">
-                  {/* Point A */}
-                  <circle cx="40" cy="40" r="5" fill="#10b981" />
-                  <text x="35" y="30" fill="#10b981" fontSize="10" fontWeight="bold">A (450m)</text>
+              <div className="h-44 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center p-3">
+                <svg viewBox="0 0 400 130" className="w-full h-full">
+                  {/* Base Line */}
+                  <line x1="20" y1="110" x2="380" y2="110" stroke="#334155" strokeWidth="1" strokeDasharray="3,3" />
 
                   {/* Obstacle Hill */}
-                  <path
-                    d={`M 140,110 Q 200,${110 - (obstacleElevation - 200) * 0.4} 260,110 Z`}
-                    fill="#334155"
-                    stroke="#64748b"
-                  />
-                  <text x="200" y="115" textAnchor="middle" fill="#94a3b8" fontSize="9">
-                    Intermediate Hill ({obstacleElevation}m)
-                  </text>
+                  {(() => {
+                    const hillPeakY = Math.max(15, 110 - ((obstacleElevation - 100) / 450) * 85);
+                    const ptAY = Math.max(15, 110 - ((pointAElevation - 100) / 450) * 85);
+                    const ptBY = Math.max(15, 110 - ((pointBElevation - 100) / 450) * 85);
+                    return (
+                      <>
+                        <path
+                          d={`M 130,110 Q 200,${hillPeakY} 270,110 Z`}
+                          fill="#1e293b"
+                          stroke={isIntervisible ? "#64748b" : "#f43f5e"}
+                          strokeWidth="2"
+                        />
+                        <text x="200" y={Math.max(22, hillPeakY - 6)} textAnchor="middle" fill="#facc15" fontSize="10" fontWeight="bold">
+                          Hill ({obstacleElevation}m)
+                        </text>
 
-                  {/* Point B */}
-                  <circle cx="360" cy="70" r="5" fill="#38bdf8" />
-                  <text x="355" y="60" fill="#38bdf8" fontSize="10" fontWeight="bold">B (250m)</text>
+                        {/* Point A */}
+                        <circle cx="40" cy={ptAY} r="6" fill="#10b981" stroke="#ffffff" strokeWidth="2" />
+                        <text x="40" y={ptAY - 10} textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">
+                          A ({pointAElevation}m)
+                        </text>
 
-                  {/* Sight Ray */}
-                  <line
-                    x1="40"
-                    y1="40"
-                    x2="360"
-                    y2="70"
-                    stroke={isIntervisible ? "#10b981" : "#ef4444"}
-                    strokeWidth="2"
-                    strokeDasharray={isIntervisible ? "none" : "4 3"}
-                  />
+                        {/* Point B */}
+                        <circle cx="360" cy={ptBY} r="6" fill="#38bdf8" stroke="#ffffff" strokeWidth="2" />
+                        <text x="360" y={ptBY - 10} textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="bold">
+                          B ({pointBElevation}m)
+                        </text>
+
+                        {/* Sight Ray */}
+                        <line
+                          x1="40"
+                          y1={ptAY}
+                          x2="360"
+                          y2={ptBY}
+                          stroke={isIntervisible ? "#10b981" : "#ef4444"}
+                          strokeWidth="2.5"
+                          strokeDasharray={isIntervisible ? "none" : "5 3"}
+                        />
+                      </>
+                    );
+                  })()}
                 </svg>
               </div>
 
-              <div>
-                <div className="flex justify-between font-semibold mb-1">
-                  <span>Intermediate Hill Elevation:</span>
-                  <span className="font-mono text-amber-400 font-bold">{obstacleElevation} m</span>
+              {/* Interactive Elevation Sliders */}
+              <div className="space-y-2.5">
+                <div>
+                  <div className="flex justify-between font-semibold mb-1">
+                    <span className="text-emerald-400">Station A Elevation:</span>
+                    <span className="font-mono text-emerald-400 font-bold">{pointAElevation} m</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="200"
+                    max="550"
+                    step="25"
+                    value={pointAElevation}
+                    onChange={(e) => setPointAElevation(Number(e.target.value))}
+                    className="w-full accent-emerald-500"
+                  />
                 </div>
-                <input
-                  type="range"
-                  min="260"
-                  max="460"
-                  step="10"
-                  value={obstacleElevation}
-                  onChange={(e) => setObstacleElevation(Number(e.target.value))}
-                  className="w-full accent-amber-500"
-                />
+
+                <div>
+                  <div className="flex justify-between font-semibold mb-1">
+                    <span className="text-amber-400">Intermediate Obstacle Hill:</span>
+                    <span className="font-mono text-amber-400 font-bold">{obstacleElevation} m</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="150"
+                    max="500"
+                    step="10"
+                    value={obstacleElevation}
+                    onChange={(e) => setObstacleElevation(Number(e.target.value))}
+                    className="w-full accent-amber-500"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between font-semibold mb-1">
+                    <span className="text-sky-400">Station B Elevation:</span>
+                    <span className="font-mono text-sky-400 font-bold">{pointBElevation} m</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="100"
+                    max="500"
+                    step="25"
+                    value={pointBElevation}
+                    onChange={(e) => setPointBElevation(Number(e.target.value))}
+                    className="w-full accent-sky-500"
+                  />
+                </div>
               </div>
 
-              <div className="p-3 bg-slate-950 rounded-xl text-[11px] text-slate-300 leading-relaxed border border-slate-800">
-                💡 <strong>CBSE Board Rule:</strong> Two stations A and B on a toposheet are intervisible only if no intermediate contour ridge exceeds the elevation of the straight line joining them.
+              <div className="p-3 bg-slate-950 rounded-xl text-[11px] text-slate-300 leading-relaxed border border-slate-800 space-y-1">
+                <div className="flex justify-between font-mono text-[10px] text-slate-400 border-b border-slate-800 pb-1">
+                  <span>Midpoint Sight Line: <strong>{midpointSightElevation.toFixed(0)}m</strong></span>
+                  <span>
+                    Status:{" "}
+                    <strong className={isIntervisible ? "text-emerald-400" : "text-rose-400"}>
+                      {isIntervisible
+                        ? `Clears by ${elevationClearance.toFixed(0)}m`
+                        : `Blocked by ${elevationClearance.toFixed(0)}m`}
+                    </strong>
+                  </span>
+                </div>
+                <div>
+                  💡 <strong>CBSE Board Rule:</strong> Two stations A and B on a toposheet are intervisible only if no intermediate contour ridge exceeds the elevation of the straight line joining them.
+                </div>
               </div>
             </div>
           </div>
