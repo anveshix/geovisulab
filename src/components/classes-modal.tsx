@@ -70,7 +70,7 @@ export default function ClassesModal({ isOpen, onClose, currentUser, quizzes, on
               className="flex gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
-                void run(() => request("/api/classes", { body: { name } }), "Class created");
+                void run(() => request("/api/classes", { body: { name }, idempotencyKey: crypto.randomUUID() }), "Class created");
                 setName("");
               }}
             >
