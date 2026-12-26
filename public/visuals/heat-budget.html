@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-intro="Whole picture (पूरा चित्र)" data-intro-title="Global Heat Budget (पृथ्वी का ऊष्मा बजट)" data-intro-note="Of 100 units of incoming sunlight, 35 Units are reflected, 14 Units warm the air and 51 Units warm the ground, and all of it goes back to space in the end. Press Next to follow each flow.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="GeoVisuLab visual kit">
+<title>Global Heat Budget · GeoVisuLab</title>
+<style>
+:root{--ink:#26303b;--muted:#5d6875;--paper:#faf6ee;--card:#fffdf8;--line:#d9d1c2;--accent:#c2611f;--focus:#1f6fb2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+header{padding:14px 18px 6px}
+h1{margin:0;font:600 22px/1.2 Georgia,"Times New Roman",serif}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:8px 18px 18px}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+svg.sheet{width:100%;height:auto;display:block}
+svg.sheet text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+svg.sheet .lbl{font-size:13px;fill:var(--ink)}
+svg.sheet .sm{font-size:11px;fill:var(--muted)}
+svg.sheet .big{font-size:15px;font-weight:600;fill:var(--ink)}
+svg.sheet [data-step]{transition:opacity .35s}
+svg.sheet.focus [data-step]{opacity:.18}
+svg.sheet.focus [data-step].on{opacity:1}
+svg.sheet [data-step]{cursor:pointer}
+svg.sheet .flow{stroke-dasharray:9 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){svg.sheet .flow{animation:none}svg.sheet [data-step]{transition:none}}
+aside{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step-no{font-size:12px;color:var(--muted)}
+.step-title{font-weight:600;font-size:16px;margin:2px 0 6px}
+.step-note{margin:0;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+ol.steps{margin:0;padding-left:20px}
+ol.steps li{cursor:pointer;padding:2px 0}
+ol.steps li.on{font-weight:600;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:4px 2px;text-align:left}
+td.n,th.n{text-align:right}
+footer{padding:0 18px 16px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Global Heat Budget <span style="font-weight:400">(पृथ्वी का ऊष्मा बजट)</span></h1>
+  <div class="sub">NCERT Class XI · Fundamentals of Physical Geography · Solar Radiation, Heat Balance and Temperature · Not to scale (पैमाने पर नहीं)</div>
+</header>
+<main>
+  <div class="stage">
+    <svg class="sheet" viewBox="0 0 900 540" role="img" aria-label="Global Heat Budget diagram">
+
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="900" height="110" fill="#1e2a44"/>
+<text x="890" y="22" text-anchor="end" class="lbl" style="fill:#e7ecf5">Space</text><text x="890" y="37" text-anchor="end" class="sm" style="fill:#c9d3e4">(अंतरिक्ष)</text>
+<rect x="0" y="110" width="900" height="290" fill="#e4eef7"/>
+<text x="890" y="130" text-anchor="end" class="lbl">Atmosphere</text><text x="890" y="145" text-anchor="end" class="sm">(वायुमंडल)</text>
+<rect x="0" y="400" width="900" height="70" fill="#a7b77f"/>
+<rect x="263" y="400" width="45" height="12" fill="#ffffff"/>
+<text x="890" y="424" text-anchor="end" class="lbl">Earth's surface</text><text x="890" y="439" text-anchor="end" class="sm">(पृथ्वी की सतह)</text>
+<g fill="#ffffff" stroke="#b8c4d0"><ellipse cx="210" cy="196" rx="44" ry="16"/><ellipse cx="192" cy="188" rx="22" ry="13"/></g>
+<g data-step="incoming">
+  <line class="flow" x1="60" y1="6" x2="60" y2="172" stroke="#e0a21b" stroke-width="30.0"/>
+  <polygon points="39,172 81,172 60,196" fill="#e0a21b"/>
+  <text x="60" y="216" text-anchor="middle" class="big">100 Units</text>
+  <text transform="rotate(-90 38 89)" x="38" y="89" text-anchor="middle" class="sm" style="fill:#dfe6f2">Sunlight in (सौर विकिरण)</text>
+</g>
+<g data-step="albedo">
+  <line class="flow" x1="135" y1="210" x2="135" y2="95.2" stroke="#6f7f95" stroke-width="3.0"/>
+  <polygon points="127.5,95.2 142.5,95.2 135,82" fill="#6f7f95"/>
+  <text x="135" y="74" text-anchor="middle" class="big" style="fill:#ffffff">6 Units</text>
+  <text transform="rotate(-90 126.5 152.6)" x="126.5" y="152.6" text-anchor="middle" class="sm">Scattered (प्रकीर्णन)</text>
+</g>
+<g data-step="albedo">
+  <line class="flow" x1="210" y1="182" x2="210" y2="97.24" stroke="#6f7f95" stroke-width="8.1"/>
+  <polygon points="199.95,97.24 220.05,97.24 210,82" fill="#6f7f95"/>
+  <text x="210" y="74" text-anchor="middle" class="big" style="fill:#ffffff">27 Units</text>
+  <text transform="rotate(-90 198.95 139.62)" x="198.95" y="139.62" text-anchor="middle" class="sm">Clouds (बादल)</text>
+</g>
+<g data-step="albedo">
+  <line class="flow" x1="285" y1="400" x2="285" y2="95.2" stroke="#6f7f95" stroke-width="3.0"/>
+  <polygon points="277.5,95.2 292.5,95.2 285,82" fill="#6f7f95"/>
+  <text x="285" y="74" text-anchor="middle" class="big" style="fill:#ffffff">2 Units</text>
+  <text transform="rotate(-90 276.5 247.6)" x="276.5" y="247.6" text-anchor="middle" class="sm">Snow and ice (हिम)</text>
+</g>
+<g data-step="atmosphere">
+  <line class="flow" x1="350" y1="170" x2="350" y2="296.32" stroke="#c2611f" stroke-width="4.2"/>
+  <polygon points="341.9,296.32 358.1,296.32 350,310" fill="#c2611f"/>
+  <text x="350" y="330" text-anchor="middle" class="big">14 Units</text>
+  <text transform="rotate(-90 340.9 233.16)" x="340.9" y="233.16" text-anchor="middle" class="sm">Air absorbs (अवशोषण)</text>
+</g>
+<g data-step="surface">
+  <line class="flow" x1="425" y1="170" x2="425" y2="387.88" stroke="#c2611f" stroke-width="15.3"/>
+  <polygon points="411.35,387.88 438.65,387.88 425,406" fill="#c2611f"/>
+  <text x="425" y="426" text-anchor="middle" class="big">51 Units</text>
+  <text transform="rotate(-90 410.35 278.94)" x="410.35" y="278.94" text-anchor="middle" class="sm">Ground absorbs (अवशोषण)</text>
+</g>
+<g data-step="surfaceout">
+  <line class="flow" x1="505" y1="400" x2="505" y2="96.03999999999999" stroke="#b5483b" stroke-width="5.1"/>
+  <polygon points="496.45,96.03999999999999 513.55,96.03999999999999 505,82" fill="#b5483b"/>
+  <text x="505" y="74" text-anchor="middle" class="big" style="fill:#ffffff">17 Units</text>
+  <text transform="rotate(-90 495.45 248.01999999999998)" x="495.45" y="248.01999999999998" text-anchor="middle" class="sm">Straight to space (अंतरिक्ष)</text>
+</g>
+<g data-step="surfaceout">
+  <line class="flow" x1="565" y1="400" x2="565" y2="263.2" stroke="#b5483b" stroke-width="3.0"/>
+  <polygon points="557.5,263.2 572.5,263.2 565,250" fill="#b5483b"/>
+  <text x="565" y="242" text-anchor="middle" class="big">6 Units</text>
+  <text transform="rotate(-90 556.5 331.6)" x="556.5" y="331.6" text-anchor="middle" class="sm">Absorbed directly (सीधे)</text>
+</g>
+<g data-step="surfaceout">
+  <line class="flow" x1="630" y1="400" x2="630" y2="263.2" stroke="#b5483b" stroke-width="3.0"/>
+  <polygon points="622.5,263.2 637.5,263.2 630,250" fill="#b5483b"/>
+  <text x="630" y="242" text-anchor="middle" class="big">9 Units</text>
+  <text transform="rotate(-90 621.5 331.6)" x="621.5" y="331.6" text-anchor="middle" class="sm">Convection (संवहन)</text>
+</g>
+<g data-step="surfaceout">
+  <line class="flow" x1="700" y1="400" x2="700" y2="264.28" stroke="#b5483b" stroke-width="5.7"/>
+  <polygon points="691.15,264.28 708.85,264.28 700,250" fill="#b5483b"/>
+  <text x="700" y="242" text-anchor="middle" class="big">19 Units</text>
+  <text transform="rotate(-90 690.15 332.14)" x="690.15" y="332.14" text-anchor="middle" class="sm">Latent heat (गुप्त ऊष्मा)</text>
+</g>
+<g data-step="atmosphereout">
+  <line class="flow" x1="785" y1="330" x2="785" y2="99.75999999999999" stroke="#7a4fa3" stroke-width="14.4"/>
+  <polygon points="771.8,99.75999999999999 798.2,99.75999999999999 785,82" fill="#7a4fa3"/>
+  <text x="785" y="74" text-anchor="middle" class="big" style="fill:#ffffff">48 Units</text>
+  <text transform="rotate(-90 770.8 214.88)" x="770.8" y="214.88" text-anchor="middle" class="sm">Air radiates out (विकिरण)</text>
+</g>
+<g data-step="balance">
+  <rect x="10" y="480" width="880" height="54" rx="8" fill="#fffdf8" stroke="#d9d1c2"/>
+  <text x="22" y="501" class="lbl">Albedo (एल्बिडो) 35 = 6 + 27 + 2 · Atmosphere: in 14 + 34 = 48, out 48 · Surface: in 51, out 17 + 34 = 51</text>
+  <text x="22" y="523" class="big">Back to space: 35 + 17 + 48 = 100 Units = incoming 100 Units (ऊष्मा संतुलन)</text>
+</g>
+
+    </svg>
+  </div>
+  <aside>
+    <div class="card" aria-live="polite">
+      <div class="step-no" id="stepno"></div>
+      <div class="step-title" id="steptitle"></div>
+      <p class="step-note" id="stepnote"></p>
+    </div>
+    <div class="card btns">
+      <button id="back" type="button">Back (पीछे)</button>
+      <button id="next" type="button" class="primary">Next (आगे)</button>
+      <button id="play" type="button">Play all (सब चलाएँ)</button>
+      <button id="all" type="button">Whole picture (पूरा चित्र)</button>
+    </div>
+    <div class="card"><ol class="steps" id="steplist"></ol></div>
+    
+  </aside>
+</main>
+<footer>GeoVisuLab · Facts follow the NCERT textbook; the drawing is original to GeoVisuLab. · © PP Creations</footer>
+<script type="application/json" id="steps">[{"id":"incoming","label":"Incoming solar radiation (आगामी सौर विकिरण)","note":"Take the solar radiation reaching the top of the atmosphere as 100 units. It arrives as short waves (लघु तरंगें)."},{"id":"albedo","label":"Albedo: 35 Units reflected (एल्बिडो)","note":"About 35 Units go straight back to space before they can heat anything: 27 are reflected from cloud tops, 2 from snow- and ice-covered ground, and 6 are scattered by the air. This reflected share is the Earth's albedo."},{"id":"atmosphere","label":"14 Units absorbed by the atmosphere (वायुमंडल)","note":"Of the remaining 65 units, 14 Units are absorbed on the way down by water vapour, dust and gases in the atmosphere."},{"id":"surface","label":"51 Units absorbed by the surface (पृथ्वी की सतह)","note":"The other 51 Units reach the Earth's surface and warm it."},{"id":"surfaceout","label":"The surface gives back 51 (पार्थिव विकिरण)","note":"The warm surface returns all 51 units as long-wave terrestrial radiation (पार्थिव विकिरण): 17 go straight to space, and 34 pass to the atmosphere: 6 absorbed directly, 9 by convection and turbulence, and 19 as latent heat of condensation."},{"id":"atmosphereout","label":"The atmosphere radiates 48 (वायुमंडलीय विकिरण)","note":"The atmosphere holds 14 + 34 = 48 units and radiates all 48 to space."},{"id":"balance","label":"The budget balances (ऊष्मा संतुलन)","note":"Out to space: 35 reflected + 17 from the surface + 48 from the atmosphere = 100 units, equal to what came in. That is why the Earth as a whole neither warms nor cools over time.","show":["incoming","albedo","atmosphere","surface","surfaceout","atmosphereout","balance"]}]</script>
+<script type="application/json" id="model">{"incoming":100,"reflected":{"scatteredByAtmosphere":6,"clouds":27,"snowAndIce":2},"absorbedByAtmosphere":14,"absorbedBySurface":51,"surfaceOut":{"toSpace":17,"toAtmosphere":{"absorbedDirectly":6,"convectionTurbulence":9,"latentHeat":19}},"atmosphereToSpace":48}</script>
+<script>
+(function(){
+  var steps = JSON.parse(document.getElementById('steps').textContent);
+  var svg = document.querySelector('svg.sheet');
+  var list = document.getElementById('steplist');
+  var no = document.getElementById('stepno'), title = document.getElementById('steptitle'), note = document.getElementById('stepnote');
+  var back = document.getElementById('back'), next = document.getElementById('next'), play = document.getElementById('play'), all = document.getElementById('all');
+  var at = -1, timer = null;
+  steps.forEach(function(s, i){
+    var li = document.createElement('li'); li.textContent = s.label; li.tabIndex = 0;
+    li.addEventListener('click', function(){ stop(); go(i); });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); go(i); } });
+    list.appendChild(li);
+  });
+  function show(ids){
+    svg.querySelectorAll('[data-step]').forEach(function(el){
+      var mine = el.getAttribute('data-step').split(/\s+/);
+      var on = ids === null || mine.some(function(m){ return ids.indexOf(m) >= 0; });
+      el.classList.toggle('on', on);
+    });
+    svg.classList.toggle('focus', ids !== null);
+  }
+  function go(i){
+    at = Math.max(-1, Math.min(steps.length - 1, i));
+    Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('on', k === at); });
+    if (at < 0) {
+      show(null); no.textContent = document.documentElement.dataset.intro || '';
+      title.textContent = document.documentElement.dataset.introTitle || ''; note.textContent = document.documentElement.dataset.introNote || '';
+    } else {
+      var s = steps[at];
+      show(s.show || [s.id]);
+      no.textContent = 'Step (चरण) ' + (at + 1) + ' / ' + steps.length;
+      title.textContent = s.label; note.textContent = s.note;
+    }
+    back.disabled = at < 0; next.disabled = at >= steps.length - 1;
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; play.textContent = 'Play all (सब चलाएँ)'; } }
+  back.addEventListener('click', function(){ stop(); go(at - 1); });
+  next.addEventListener('click', function(){ stop(); go(at + 1); });
+  all.addEventListener('click', function(){ stop(); go(-1); });
+  play.addEventListener('click', function(){
+    if (timer) { stop(); return; }
+    if (at >= steps.length - 1) go(-1);
+    play.textContent = 'Pause (रोकें)';
+    go(at + 1);
+    timer = setInterval(function(){ if (at >= steps.length - 1) { stop(); return; } go(at + 1); }, 3200);
+  });
+  svg.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-step]') : null; if (!el) return;
+    var first = el.getAttribute('data-step').split(/\s+/)[0];
+    for (var i = 0; i < steps.length; i++) { if (steps[i].id === first) { stop(); go(i); return; } }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.target && e.target.tagName === 'LI') return;
+    if (e.key === 'ArrowRight') { stop(); go(at + 1); }
+    if (e.key === 'ArrowLeft') { stop(); go(at - 1); }
+  });
+  go(-1);
+})();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ import EarthInteriorSimulator from "@/components/visual-labs/earth-interior-simu
 import InsolationHeatBudgetSimulator from "@/components/visual-labs/insolation-heat-budget-simulator";
 import PracticalGeographyLab from "@/components/visual-labs/practical-geography-lab";
 import ToposheetMasterSandbox from "@/components/visual-labs/toposheet-master-sandbox";
-import TinyChartsVisualLab from "@/components/visual-labs/tinycharts-visual-lab";
+import GeoVisualLab from "@/components/visual-labs/geo-visual-lab";
 import LandformEvolutionLab from "@/components/visual-labs/landform-evolution-lab";
 import DemographicTransitionLab from "@/components/visual-labs/demographic-transition-lab";
 import MonsoonCirculationLab from "@/components/visual-labs/monsoon-circulation-lab";
@@ -111,7 +111,7 @@ export default function GeosphereApp() {
   const [isHeatBudgetOpen, setIsHeatBudgetOpen] = useState(false);
   const [isPracticalLabOpen, setIsPracticalLabOpen] = useState(false);
   const [isMapPracticeOpen, setIsMapPracticeOpen] = useState(false);
-  const [isTinyChartsOpen, setIsTinyChartsOpen] = useState(false);
+  const [isGeoVisualsOpen, setIsGeoVisualsOpen] = useState(false);
   const [isAiCopilotOpen, setIsAiCopilotOpen] = useState(false);
   const [isLandformsOpen, setIsLandformsOpen] = useState(false);
   const [isDemographicsOpen, setIsDemographicsOpen] = useState(false);
@@ -239,7 +239,7 @@ export default function GeosphereApp() {
         onOpenHeatBudget={() => setIsHeatBudgetOpen(true)}
         onOpenPracticalLab={() => setIsPracticalLabOpen(true)}
         onOpenMapPractice={() => setIsMapPracticeOpen(true)}
-        onOpenTinyCharts={() => setIsTinyChartsOpen(true)}
+        onOpenGeoVisuals={() => setIsGeoVisualsOpen(true)}
         onOpenAiCopilot={() => setIsAiCopilotOpen(true)}
         onOpenLandforms={() => setIsLandformsOpen(true)}
         onOpenDemographics={() => setIsDemographicsOpen(true)}
@@ -296,7 +296,7 @@ export default function GeosphereApp() {
               else if (type === "heat_budget") setIsHeatBudgetOpen(true);
               else if (type === "practical") setIsPracticalLabOpen(true);
               else if (type === "map_practice") setIsMapPracticeOpen(true);
-              else if (type === "tinycharts") setIsTinyChartsOpen(true);
+              else if (type === "visuals") setIsGeoVisualsOpen(true);
             }}
             onOpenConceptExplanation={(term) => {
               const explanation = getConceptExplanation(term);
@@ -625,18 +625,18 @@ export default function GeosphereApp() {
         </div>
       )}
 
-      {/* TinyCharts Isometric Geography Visuals Modal */}
-      {isTinyChartsOpen && (
+      {/* Geography Visuals Modal (own step-through diagrams) */}
+      {isGeoVisualsOpen && (
         <div className="fixed inset-0 z-[1150] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
           <div className="relative w-full max-w-6xl h-[94vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
             <button
-              onClick={() => setIsTinyChartsOpen(false)}
+              onClick={() => setIsGeoVisualsOpen(false)}
               className="absolute top-3 right-3 z-50 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600 transition"
-              title="Close TinyCharts"
+              title="Close Geography Visuals"
             >
               <X className="w-5 h-5" />
             </button>
-            <TinyChartsVisualLab onClose={() => setIsTinyChartsOpen(false)} lang={lang} />
+            <GeoVisualLab onClose={() => setIsGeoVisualsOpen(false)} lang={lang} />
           </div>
         </div>
       )}
