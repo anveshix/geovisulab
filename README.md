@@ -18,7 +18,7 @@ npm run typecheck && npm run lint && npm test && npm run build
 Shared vocabulary is in [GLOSSARY.md](./GLOSSARY.md); why things are the way they are is in [docs/adr](./docs/adr). Chapter-by-chapter content status: [docs/CHAPTER_COVERAGE.md](./docs/CHAPTER_COVERAGE.md) (`npm run coverage`); topic map: [docs/TOPIC_MAP.md](./docs/TOPIC_MAP.md) (`npm run topics`).
 
 ## Open source
-Published on GitHub only. Code: MIT (`LICENSE`). Data: see `NOTICE.md` (Cliopatria CC BY 4.0 — keep attribution).
+Published on GitHub only. Code and content: proprietary, all rights reserved by Paras Pranav (PP Developers) (`LICENSE`); copies taken while the repo was MIT stay MIT. Data: see `NOTICE.md` (Cliopatria CC BY 4.0 — keep attribution).
 Run it yourself with the commands above; it is a Next.js server app (API routes), so it needs Node 20+, not static hosting.
 
 Optional: `DATABASE_URL` (Postgres) for durable accounts/notes; otherwise a demo file store is used (see `.env.example`).

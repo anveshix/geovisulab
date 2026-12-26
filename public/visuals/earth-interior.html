@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-intro="Whole picture (पूरा चित्र)" data-intro-title="Earth's Interior (पृथ्वी की आंतरिक संरचना)" data-intro-note="Crust, mantle and core are separated by the Mohorovičić, Repetti, Gutenberg and Lehmann discontinuities. Press Next to go from the surface to the centre, then see the seismic shadow zones.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="GeoVisuLab visual kit">
+<title>Earth's Interior · GeoVisuLab</title>
+<style>
+:root{--ink:#26303b;--muted:#5d6875;--paper:#faf6ee;--card:#fffdf8;--line:#d9d1c2;--accent:#c2611f;--focus:#1f6fb2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+header{padding:14px 18px 6px}
+h1{margin:0;font:600 22px/1.2 Georgia,"Times New Roman",serif}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:8px 18px 18px}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+svg.sheet{width:100%;height:auto;display:block}
+svg.sheet text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+svg.sheet .lbl{font-size:13px;fill:var(--ink)}
+svg.sheet .sm{font-size:11px;fill:var(--muted)}
+svg.sheet .big{font-size:15px;font-weight:600;fill:var(--ink)}
+svg.sheet [data-step]{transition:opacity .35s}
+svg.sheet.focus [data-step]{opacity:.18}
+svg.sheet.focus [data-step].on{opacity:1}
+svg.sheet [data-step]{cursor:pointer}
+svg.sheet .flow{stroke-dasharray:9 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){svg.sheet .flow{animation:none}svg.sheet [data-step]{transition:none}}
+aside{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step-no{font-size:12px;color:var(--muted)}
+.step-title{font-weight:600;font-size:16px;margin:2px 0 6px}
+.step-note{margin:0;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+ol.steps{margin:0;padding-left:20px}
+ol.steps li{cursor:pointer;padding:2px 0}
+ol.steps li.on{font-weight:600;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:4px 2px;text-align:left}
+td.n,th.n{text-align:right}
+footer{padding:0 18px 16px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Earth's Interior <span style="font-weight:400">(पृथ्वी की आंतरिक संरचना)</span></h1>
+  <div class="sub">NCERT Class XI · Fundamentals of Physical Geography · Interior of the Earth · Not to scale (पैमाने पर नहीं)</div>
+</header>
+<main>
+  <div class="stage">
+    <svg class="sheet" viewBox="0 0 840 590" role="img" aria-label="Earth's Interior diagram">
+
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+  </marker>
+</defs>
+
+<circle data-step="crust" cx="300" cy="300" r="250" fill="#7d9bc9" stroke="none" stroke-width="0"/>
+<circle data-step="asthenosphere" cx="300" cy="300" r="238" fill="#a9b98c" stroke="none" stroke-width="0"/>
+<circle data-step="mantle" cx="300" cy="300" r="218" fill="#a77f5d" stroke="none" stroke-width="0"/>
+<circle data-step="outer" cx="300" cy="300" r="136" fill="#d0704f" stroke="none" stroke-width="0"/>
+<circle data-step="inner" cx="300" cy="300" r="48" fill="#efc35a" stroke="none" stroke-width="0"/>
+<circle data-step="moho" cx="300" cy="300" r="238" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 4"/>
+<circle data-step="repetti" cx="300" cy="300" r="205" fill="none" stroke="#f2e4c8" stroke-width="3" stroke-dasharray="6 4"/>
+<circle data-step="gutenberg" cx="300" cy="300" r="136" fill="none" stroke="#fbe3d4" stroke-width="3" stroke-dasharray="6 4"/>
+<circle data-step="lehmann" cx="300" cy="300" r="48" fill="none" stroke="#fff6dc" stroke-width="3" stroke-dasharray="6 4"/>
+<g data-step="crust"><line x1="414.6" y1="84.6" x2="575" y2="50" stroke="#7a8592" stroke-width="1"/>
+<circle cx="414.6" cy="84.6" r="3" fill="#26303b"/>
+<text x="580" y="48" class="lbl">Crust</text><text x="580" y="63" class="sm">(भूपर्पटी) · 0 to about 35 km</text></g>
+<g data-step="moho"><line x1="446.5" y1="112.5" x2="575" y2="96" stroke="#7a8592" stroke-width="1"/>
+<circle cx="446.5" cy="112.5" r="3" fill="#26303b"/>
+<text x="580" y="94" class="lbl">Mohorovičić Discontinuity</text><text x="580" y="109" class="sm">(मोहो असांतत्य) · about 35 km</text></g>
+<g data-step="asthenosphere"><line x1="469.4" y1="147.4" x2="575" y2="142" stroke="#7a8592" stroke-width="1"/>
+<circle cx="469.4" cy="147.4" r="3" fill="#26303b"/>
+<text x="580" y="140" class="lbl">Asthenosphere</text><text x="580" y="155" class="sm">(दुर्बलता मंडल) · down to about 400 km</text></g>
+<g data-step="repetti"><line x1="473.8" y1="191.4" x2="575" y2="188" stroke="#7a8592" stroke-width="1"/>
+<circle cx="473.8" cy="191.4" r="3" fill="#26303b"/>
+<text x="580" y="186" class="lbl">Repetti Discontinuity</text><text x="580" y="201" class="sm">(रेपेटी असांतत्य) · about 700 km</text></g>
+<g data-step="mantle"><line x1="459.7" y1="241.9" x2="575" y2="240" stroke="#7a8592" stroke-width="1"/>
+<circle cx="459.7" cy="241.9" r="3" fill="#26303b"/>
+<text x="580" y="238" class="lbl">Lower Mantle</text><text x="580" y="253" class="sm">(निचला प्रावार) · about 700 to 2,900 km</text></g>
+<g data-step="gutenberg"><line x1="434.7" y1="281.1" x2="575" y2="292" stroke="#7a8592" stroke-width="1"/>
+<circle cx="434.7" cy="281.1" r="3" fill="#26303b"/>
+<text x="580" y="290" class="lbl">Gutenberg Discontinuity</text><text x="580" y="305" class="sm">(गुटेनबर्ग असांतत्य) · 2,900 km</text></g>
+<g data-step="outer"><line x1="391.5" y1="309.6" x2="575" y2="344" stroke="#7a8592" stroke-width="1"/>
+<circle cx="391.5" cy="309.6" r="3" fill="#26303b"/>
+<text x="580" y="342" class="lbl">Outer Core</text><text x="580" y="357" class="sm">(बाह्य क्रोड) · 2,900 to about 5,150 km</text></g>
+<g data-step="lehmann"><line x1="345.1" y1="316.4" x2="575" y2="396" stroke="#7a8592" stroke-width="1"/>
+<circle cx="345.1" cy="316.4" r="3" fill="#26303b"/>
+<text x="580" y="394" class="lbl">Lehmann Discontinuity</text><text x="580" y="409" class="sm">(लेहमैन असांतत्य) · about 5,150 km</text></g>
+<g data-step="inner"><line x1="315.3" y1="312.9" x2="575" y2="448" stroke="#7a8592" stroke-width="1"/>
+<circle cx="315.3" cy="312.9" r="3" fill="#26303b"/>
+<text x="580" y="446" class="lbl">Inner Core</text><text x="580" y="461" class="sm">(आंतरिक क्रोड) · about 5,150 to 6,371 km</text></g>
+<g data-step="pwave swave">
+  <circle cx="300" cy="50" r="7" fill="#c2271f"/>
+  <text x="312" y="42" class="lbl">Epicentre (अधिकेंद्र)</text>
+</g>
+<g data-step="pwave">
+  <path d="M551.1,367.3 A260,260 0 0 1 449.1,513.0" fill="none" stroke="#1f6fb2" stroke-width="9"/>
+  <path d="M48.9,367.3 A260,260 0 0 0 150.9,513.0" fill="none" stroke="#1f6fb2" stroke-width="9"/>
+  <path class="flow" d="M300,50 Q450,280 546.2,343.4" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+  <path class="flow" d="M300,50 L425.0,516.5" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="590" y="500" class="lbl" style="fill:#1f6fb2">P-wave shadow zone: 105°-145°</text><text x="590" y="515" class="sm">(P-तरंग छाया क्षेत्र)</text>
+</g>
+<g data-step="swave">
+  <path d="M564.7,370.9 A274,274 0 0 1 300.0,574.0" fill="none" stroke="#8a2be2" stroke-width="7"/>
+  <path d="M35.3,370.9 A274,274 0 0 0 300.0,574.0" fill="none" stroke="#8a2be2" stroke-width="7"/>
+  <text x="590" y="545" class="lbl" style="fill:#8a2be2">S-wave shadow zone: 105°-180°</text><text x="590" y="560" class="sm">(S-तरंग छाया क्षेत्र)</text>
+</g>
+<text x="300" y="304" text-anchor="middle" class="sm">centre 6,371 km</text>
+
+    </svg>
+  </div>
+  <aside>
+    <div class="card" aria-live="polite">
+      <div class="step-no" id="stepno"></div>
+      <div class="step-title" id="steptitle"></div>
+      <p class="step-note" id="stepnote"></p>
+    </div>
+    <div class="card btns">
+      <button id="back" type="button">Back (पीछे)</button>
+      <button id="next" type="button" class="primary">Next (आगे)</button>
+      <button id="play" type="button">Play all (सब चलाएँ)</button>
+      <button id="all" type="button">Whole picture (पूरा चित्र)</button>
+    </div>
+    <div class="card"><ol class="steps" id="steplist"></ol></div>
+    
+  </aside>
+</main>
+<footer>GeoVisuLab · Facts follow the NCERT textbook; the drawing is original to GeoVisuLab. · © PP Creations</footer>
+<script type="application/json" id="steps">[{"id":"crust","label":"Crust (भूपर्पटी)","note":"0 to about 35 km · solid. The thin outer shell. Oceanic crust is about 5 km thick and is made of basalt (sima, सिमा); continental crust is about 30 km thick, and up to 70 km under the Himalayas, and is made of granite (sial, सियाल). Mean density is about 3 g/cm³."},{"id":"moho","label":"Mohorovičić Discontinuity (मोहो असांतत्य)","note":"about 35 km · boundary. The base of the crust. Seismic waves suddenly speed up here, which shows that the rock below is denser."},{"id":"asthenosphere","label":"Asthenosphere (दुर्बलता मंडल)","note":"down to about 400 km · partly molten, plastic. The upper part of the mantle. It is weak and can flow slowly; it is the main source of magma that reaches the surface in volcanoes."},{"id":"repetti","label":"Repetti Discontinuity (रेपेटी असांतत्य)","note":"about 700 km · boundary. Separates the upper mantle from the lower mantle."},{"id":"mantle","label":"Lower Mantle (निचला प्रावार)","note":"about 700 to 2,900 km · solid. The mantle reaches from the Moho down to 2,900 km. Its density, about 3.4 g/cm³ near the top, is higher than that of the crust."},{"id":"gutenberg","label":"Gutenberg Discontinuity (गुटेनबर्ग असांतत्य)","note":"2,900 km · boundary. The core-mantle boundary. S-waves cannot pass into the liquid outer core, and P-waves slow down and bend here."},{"id":"outer","label":"Outer Core (बाह्य क्रोड)","note":"2,900 to about 5,150 km · liquid. Made mostly of nickel and iron (nife, निफ़े). Density is about 5 g/cm³ at the boundary and rises with depth."},{"id":"lehmann","label":"Lehmann Discontinuity (लेहमैन असांतत्य)","note":"about 5,150 km · boundary. Separates the liquid outer core from the solid inner core."},{"id":"inner","label":"Inner Core (आंतरिक क्रोड)","note":"about 5,150 to 6,371 km · solid. Solid nickel and iron under enormous pressure; density reaches about 13 g/cm³ at the centre."},{"id":"pwave","label":"P-wave shadow zone (P-तरंग छाया क्षेत्र)","note":"Seismographs between 105°-145° from the epicentre record no direct P-waves: the waves bend (refract) as they enter the core and miss this belt."},{"id":"swave","label":"S-wave shadow zone (S-तरंग छाया क्षेत्र)","note":"S-waves cannot travel through liquid, so beyond 105° from the epicentre (the whole 105°-180° belt) no S-waves arrive. This is how we know the outer core is liquid."}]</script>
+<script type="application/json" id="model">{"radiusKm":6371,"discontinuities":[{"name":"Mohorovičić","depthKm":35},{"name":"Repetti","depthKm":700},{"name":"Gutenberg","depthKm":2900},{"name":"Lehmann","depthKm":5150}],"shadow":{"p":[105,145],"s":[105,180]}}</script>
+<script>
+(function(){
+  var steps = JSON.parse(document.getElementById('steps').textContent);
+  var svg = document.querySelector('svg.sheet');
+  var list = document.getElementById('steplist');
+  var no = document.getElementById('stepno'), title = document.getElementById('steptitle'), note = document.getElementById('stepnote');
+  var back = document.getElementById('back'), next = document.getElementById('next'), play = document.getElementById('play'), all = document.getElementById('all');
+  var at = -1, timer = null;
+  steps.forEach(function(s, i){
+    var li = document.createElement('li'); li.textContent = s.label; li.tabIndex = 0;
+    li.addEventListener('click', function(){ stop(); go(i); });
+    li.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); go(i); } });
+    list.appendChild(li);
+  });
+  function show(ids){
+    svg.querySelectorAll('[data-step]').forEach(function(el){
+      var mine = el.getAttribute('data-step').split(/\s+/);
+      var on = ids === null || mine.some(function(m){ return ids.indexOf(m) >= 0; });
+      el.classList.toggle('on', on);
+    });
+    svg.classList.toggle('focus', ids !== null);
+  }
+  function go(i){
+    at = Math.max(-1, Math.min(steps.length - 1, i));
+    Array.prototype.forEach.call(list.children, function(li, k){ li.classList.toggle('on', k === at); });
+    if (at < 0) {
+      show(null); no.textContent = document.documentElement.dataset.intro || '';
+      title.textContent = document.documentElement.dataset.introTitle || ''; note.textContent = document.documentElement.dataset.introNote || '';
+    } else {
+      var s = steps[at];
+      show(s.show || [s.id]);
+      no.textContent = 'Step (चरण) ' + (at + 1) + ' / ' + steps.length;
+      title.textContent = s.label; note.textContent = s.note;
+    }
+    back.disabled = at < 0; next.disabled = at >= steps.length - 1;
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; play.textContent = 'Play all (सब चलाएँ)'; } }
+  back.addEventListener('click', function(){ stop(); go(at - 1); });
+  next.addEventListener('click', function(){ stop(); go(at + 1); });
+  all.addEventListener('click', function(){ stop(); go(-1); });
+  play.addEventListener('click', function(){
+    if (timer) { stop(); return; }
+    if (at >= steps.length - 1) go(-1);
+    play.textContent = 'Pause (रोकें)';
+    go(at + 1);
+    timer = setInterval(function(){ if (at >= steps.length - 1) { stop(); return; } go(at + 1); }, 3200);
+  });
+  svg.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-step]') : null; if (!el) return;
+    var first = el.getAttribute('data-step').split(/\s+/)[0];
+    for (var i = 0; i < steps.length; i++) { if (steps[i].id === first) { stop(); go(i); return; } }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.target && e.target.tagName === 'LI') return;
+    if (e.key === 'ArrowRight') { stop(); go(at + 1); }
+    if (e.key === 'ArrowLeft') { stop(); go(at - 1); }
+  });
+  go(-1);
+})();
+</script>
+</body>
+</html>

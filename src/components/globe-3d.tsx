@@ -981,6 +981,15 @@ export default function Globe3D({
         <span>Scroll to Zoom</span>
         <span>•</span>
         <span>Click 3D beacon to inspect NCERT notes</span>
+        <span>•</span>
+        <a
+          href="https://www.solarsystemscope.com/textures/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-slate-200 underline-offset-2 hover:underline"
+        >
+          Earth textures: Solar System Scope, CC BY 4.0
+        </a>
       </div>
     </div>
   );

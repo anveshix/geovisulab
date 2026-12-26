@@ -43,7 +43,7 @@ interface NavbarProps {
   onOpenHeatBudget: () => void;
   onOpenPracticalLab: () => void;
   onOpenMapPractice: () => void;
-  onOpenTinyCharts?: () => void;
+  onOpenGeoVisuals?: () => void;
   onOpenAiCopilot?: () => void;
   onOpenLandforms?: () => void;
   onOpenDemographics?: () => void;
@@ -75,7 +75,7 @@ export default function Navbar({
   onOpenHeatBudget,
   onOpenPracticalLab,
   onOpenMapPractice,
-  onOpenTinyCharts,
+  onOpenGeoVisuals,
   onOpenAiCopilot,
   onOpenLandforms,
   onOpenDemographics,
@@ -259,14 +259,14 @@ export default function Navbar({
           </button>
         )}
 
-        {onOpenTinyCharts && (
+        {onOpenGeoVisuals && (
           <button
-            onClick={onOpenTinyCharts}
+            onClick={onOpenGeoVisuals}
             className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-amber-500/15 border border-amber-500/30 transition"
-            title="TinyCharts Hand-Drawn Isometric Geography Visuals (Hydrological Cycle, Earth Shells, Heat Budget)"
+            title="Geography Visuals: step-through diagrams (Hydrological Cycle, Earth's Interior, Heat Budget)"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span className="hidden xl:inline">{lang === "hi" ? "आइसोमेट्रिक" : "TinyCharts"}</span>
+            <span className="hidden xl:inline">{lang === "hi" ? "भूगोल चित्र" : "Visuals"}</span>
           </button>
         )}
       </div>
